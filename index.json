@@ -55,7 +55,7 @@
     },
     {
       "slug": "crossword",
-      "version": 1,
+      "version": 2,
       "title": "Mini Crossword",
       "title_es": "Minicrucigrama",
       "description": "Bite-size 5×5 and 7×7 crosswords with original clues, plus a daily puzzle.",
@@ -74,10 +74,10 @@
       "accent_bottom": "#5A3B00",
       "play_url": "https://4gus71n.github.io/cartridge-games/crossword/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/crossword.zip",
-      "package_sha256": "7384af69eb986c5351f4cdc8142dfa8018e88361c4e74cc85ab3d4c5c6208268",
-      "package_bytes": 10250946,
+      "package_sha256": "a730745f9e48eec5102d92bef6db23ea05ddb6e7bf35f036e446c126a5a2b027",
+      "package_bytes": 10256449,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/crossword/poster.png?v=37e77da371",
-      "updated_at": "2026-10-17T09:00:27+00:00"
+      "updated_at": "2026-12-17T17:54:58+00:00"
     },
     {
       "slug": "delve",
