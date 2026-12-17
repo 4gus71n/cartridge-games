@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartridge Creators</title>
+<body style="background:#0B0B0F;color:#fff;font:16px system-ui;padding:32px">
+<p id="m">Opening the creator portal…</p>
+<script>
+// Stable address for the portal: the API moves on every restart (quick tunnel), config.json follows it.
+fetch('../config.json?' + Date.now()).then(r => r.json())
+  .then(c => location.replace(c.api_base_url + '/portal' + location.hash))
+  .catch(() => { document.getElementById('m').textContent = 'The creator portal is offline right now. Try again later.'; });
+</script>
