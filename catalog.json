@@ -270,11 +270,11 @@
    "accent_top": "#0B0E18",
    "author": "Cartridge Studio",
    "bundled": false,
-   "description": "Bite-size 5×5 and 7×7 crosswords with original clues, plus a daily puzzle.",
+   "description": "Bite-size 5×5 and 7×7 crosswords, 109 bigger classics, and a daily puzzle.",
    "description_es": "Crucigramas de bolsillo de 5×5 y 7×7 con pistas originales y uno nuevo cada día.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "a730745f9e48eec5102d92bef6db23ea05ddb6e7bf35f036e446c126a5a2b027",
+   "package_sha256": "17a559a6efc8c26b957616d145e1959388dfc3ed7e91f69907d23c2c9155baea",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/crossword.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/crossword/index.html",
    "poster_style": "TAP",
@@ -286,8 +286,8 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/crossword/poster.png?v=37e77da371",
    "title": "Mini Crossword",
    "title_es": "Minicrucigrama",
-   "updated_at": "2026-12-17T17:55:11.083880",
-   "version": 2
+   "updated_at": "2026-12-19T12:41:01.872987",
+   "version": 3
   },
   {
    "accent_bottom": "#5A2E08",
@@ -410,6 +410,6 @@
    "version": 2
   }
  ],
- "generated_at": "2026-12-17T17:55:11+00:00",
- "sha256": "67ca37541eac37f87df2a2c8a568201c457a0707ce93a55e33eac5a1287a09da"
+ "generated_at": "2026-12-19T12:41:02+00:00",
+ "sha256": "e1259b440a066dcb580e5aca0d05489e11bee6e54b7f621f32cc17163917a62a"
 }
