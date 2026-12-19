@@ -286,7 +286,7 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/crossword/poster.png?v=21d4215c6e",
    "title": "Classic Crossword",
    "title_es": "Minicrucigrama",
-   "updated_at": "2026-12-19T14:21:15.059588",
+   "updated_at": "2026-12-19T20:26:47.584309",
    "version": 4
   },
   {
@@ -410,6 +410,6 @@
    "version": 2
   }
  ],
- "generated_at": "2026-12-19T14:21:15+00:00",
- "sha256": "63bb43434884801e9b4e90014355d3b17a1b7dfe7b4f14d25c1141ab6f3d933b"
+ "generated_at": "2026-12-19T20:26:47+00:00",
+ "sha256": "12e648fd94258af821d29e3c65c7beb5b3938cf05d4b558a2566e5e507bc3612"
 }
