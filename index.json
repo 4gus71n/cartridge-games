@@ -184,11 +184,11 @@
     },
     {
       "slug": "right-of-way",
-      "version": 2,
+      "version": 3,
       "title": "Right of Way",
       "title_es": "Prioridad",
-      "description": "Read the sign, pick the move before the timer runs out. 95 European road signs.",
-      "description_es": "Lee la señal y elige qué hacer antes de que se acabe el tiempo. 95 señales europeas.",
+      "description": "Read the sign, pick the move before the timer runs out. 227 road signs from around the world.",
+      "description_es": "Lee la señal y elige qué hacer antes de que se acabe el tiempo. 227 señales de todo el mundo.",
       "author": "Cartridge Studio",
       "license": "All rights reserved",
       "orientation": "portrait",
@@ -203,10 +203,10 @@
       "accent_bottom": "#4A3200",
       "play_url": "https://4gus71n.github.io/cartridge-games/right-of-way/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/right-of-way.zip",
-      "package_sha256": "f4364f9eae906b42f906dc2cf59cb5a8900320f6d629d3e5e7f9bfe2de5bd042",
-      "package_bytes": 10292000,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/right-of-way/poster.png?v=3f0d40e8ab",
-      "updated_at": "2026-10-22T16:05:56+00:00"
+      "package_sha256": "49eb1c0495aa68108aba86100d056386c5a55677c6f4a0e9643dbbc9f390e3c8",
+      "package_bytes": 14051883,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/right-of-way/poster.png?v=82680f8566",
+      "updated_at": "2026-12-21T20:03:02+00:00"
     },
     {
       "slug": "sudoku",
