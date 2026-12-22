@@ -130,6 +130,30 @@
       "updated_at": "2026-10-21T07:47:27+00:00"
     },
     {
+      "slug": "fizz",
+      "version": 1,
+      "title": "Fizz",
+      "title_es": "Burbujas",
+      "description": "Aim, bounce and pop bubbles in groups of three.",
+      "description_es": "Apunta, rebota y revienta burbujas de tres en tres.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "puzzle",
+        "arcade"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#0F1115",
+      "accent_bottom": "#5C1B4D",
+      "play_url": "https://4gus71n.github.io/cartridge-games/fizz/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/fizz.zip",
+      "package_sha256": "75fd1a2ed48511586d4fd0893177a9a1cbf47477be26aac8606504ab10d445f4",
+      "package_bytes": 10975,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fizz/poster.png?v=5bc2c61d3a",
+      "updated_at": "2026-12-22T20:31:31+00:00"
+    },
+    {
       "slug": "fuse",
       "version": 1,
       "title": "Fuse",
