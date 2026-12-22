@@ -184,13 +184,13 @@
    "poster_style": "TAP",
    "slug": "pentaprism",
    "source_url": "",
-   "status": "verified",
+   "status": "taken_down",
    "tags": "puzzle,arcade,falling-blocks",
-   "taken_down": false,
+   "taken_down": true,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/pentaprism/poster.png?v=43456965cb",
    "title": "Pentaprism",
    "title_es": "Pentaprisma",
-   "updated_at": "2026-10-21T16:09:19.076431",
+   "updated_at": "2026-12-22T20:14:03.363753",
    "version": 2
   },
   {
@@ -410,6 +410,6 @@
    "version": 2
   }
  ],
- "generated_at": "2026-12-22T18:38:42+00:00",
- "sha256": "f20741d7903e46acf6bcbbb65deb9dd0311233c65e01750ce0110e376ed3f8b1"
+ "generated_at": "2026-12-22T20:14:03+00:00",
+ "sha256": "9a0785b7ba8928f66a6a4ecc03bd30ef6a0e2b6bbbf42827b1e2a3cc52c2d640"
 }
