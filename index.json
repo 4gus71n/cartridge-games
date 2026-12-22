@@ -155,6 +155,30 @@
       "updated_at": "2026-10-21T07:46:30+00:00"
     },
     {
+      "slug": "orbital",
+      "version": 1,
+      "title": "Orbital",
+      "title_es": "Orbital",
+      "description": "Tap to break orbit and slingshot from planet to planet.",
+      "description_es": "Toca para salir de órbita y saltar de planeta en planeta.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "arcade",
+        "one-tap"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#05060A",
+      "accent_bottom": "#173A6B",
+      "play_url": "https://4gus71n.github.io/cartridge-games/orbital/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/orbital.zip",
+      "package_sha256": "a000d030dcfac29d0186a0f2f2124d643b38fb472739293f054ba299b9c885e8",
+      "package_bytes": 9450,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=f27b12a769",
+      "updated_at": "2026-12-22T20:31:25+00:00"
+    },
+    {
       "slug": "pinpoint",
       "version": 2,
       "title": "Pinpoint",
