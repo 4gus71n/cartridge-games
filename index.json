@@ -131,31 +131,6 @@
       "updated_at": "2026-10-21T07:46:30+00:00"
     },
     {
-      "slug": "pentaprism",
-      "version": 2,
-      "title": "Pentaprism",
-      "title_es": "Pentaprisma",
-      "description": "Pentominoes lock rigid: match 5 gems, clear rows, crack the rising stone.",
-      "description_es": "Los pentominós caen rígidos: junta 5 gemas, limpia filas, rompe la piedra que sube.",
-      "author": "Cartridge Studio",
-      "license": "All rights reserved",
-      "orientation": "portrait",
-      "tags": [
-        "puzzle",
-        "arcade",
-        "falling-blocks"
-      ],
-      "poster_style": "TAP",
-      "accent_top": "#0D0B1E",
-      "accent_bottom": "#3A1F6B",
-      "play_url": "https://4gus71n.github.io/cartridge-games/pentaprism/index.html",
-      "package_url": "https://4gus71n.github.io/cartridge-games/packages/pentaprism.zip",
-      "package_sha256": "c453071b7bdc778e8c8f1ecce24a89af3f685e13b853c02bfb24126389c8ad27",
-      "package_bytes": 10260945,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/pentaprism/poster.png?v=43456965cb",
-      "updated_at": "2026-10-21T16:08:14+00:00"
-    },
-    {
       "slug": "pinpoint",
       "version": 2,
       "title": "Pinpoint",
