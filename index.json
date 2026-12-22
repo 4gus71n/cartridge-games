@@ -259,6 +259,30 @@
       "package_bytes": 10280160,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/trajectory/poster.png?v=92c2220cb2",
       "updated_at": "2026-10-21T07:46:43+00:00"
+    },
+    {
+      "slug": "tubes",
+      "version": 1,
+      "title": "Tubes",
+      "title_es": "Tubos",
+      "description": "Sort the coloured balls so every tube holds one colour.",
+      "description_es": "Ordena las bolas para que cada tubo tenga un solo color.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "puzzle",
+        "relaxing"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#0F1115",
+      "accent_bottom": "#1B4D5C",
+      "play_url": "https://4gus71n.github.io/cartridge-games/tubes/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/tubes.zip",
+      "package_sha256": "1493c03d15f1b50cddcda9d71dc53dc2a95134b5d9aceb26ac42ff6189bef4db",
+      "package_bytes": 9191,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=13e9718dc9",
+      "updated_at": "2026-12-22T20:31:19+00:00"
     }
   ]
 }
