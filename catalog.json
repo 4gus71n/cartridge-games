@@ -418,7 +418,7 @@
    "description_es": "Gira los cables hasta encender todas las lámparas.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "cf50ce40b6cc4d61fc890dd263ae7e3e9c810837799d4db1c90481cc6c998efc",
+   "package_sha256": "c0b0bd3613535ccd309300ca4dde7116184708298187439a9df61fb6a2cc876a",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/circuit.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/circuit/index.html",
    "poster_style": "TAP",
@@ -427,11 +427,11 @@
    "status": "verified",
    "tags": "puzzle,logic",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=9e1db73679",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=d04f54e8f7",
    "title": "Circuit",
    "title_es": "Circuito",
-   "updated_at": "2026-12-22T20:31:37.131916",
-   "version": 1
+   "updated_at": "2026-12-24T18:25:19.653372",
+   "version": 2
   },
   {
    "accent_bottom": "#5C1B4D",
@@ -442,7 +442,7 @@
    "description_es": "Apunta, rebota y revienta burbujas de tres en tres.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "75fd1a2ed48511586d4fd0893177a9a1cbf47477be26aac8606504ab10d445f4",
+   "package_sha256": "0419eb98aae135896b6b4474b466ed159178dc1fb9f3e29a1f19b4802690cd17",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/fizz.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/fizz/index.html",
    "poster_style": "TAP",
@@ -451,11 +451,11 @@
    "status": "verified",
    "tags": "puzzle,arcade",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fizz/poster.png?v=5bc2c61d3a",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fizz/poster.png?v=9cc90c4b7b",
    "title": "Fizz",
    "title_es": "Burbujas",
-   "updated_at": "2026-12-22T20:31:37.131917",
-   "version": 1
+   "updated_at": "2026-12-24T18:25:19.653412",
+   "version": 2
   },
   {
    "accent_bottom": "#6B2D12",
@@ -466,7 +466,7 @@
    "description_es": "Pon bombas, vuela cajas y atrapa a cada bicho en la explosión.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "d5e41d0adc2a4b9f0f338bef436ed9b2c526640eeda607f7c4819bfa94d70f22",
+   "package_sha256": "e39b6eeebb9033c14305d5162e222be0c0fb264ecac30132507a49d354e77aef",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/fuse.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/fuse/index.html",
    "poster_style": "TAP",
@@ -475,11 +475,11 @@
    "status": "verified",
    "tags": "arcade,action,maze",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fuse/poster.png?v=3152ba6d47",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fuse/poster.png?v=038cbbcb4e",
    "title": "Fuse",
    "title_es": "Mecha",
-   "updated_at": "2026-12-22T20:31:37.131918",
-   "version": 1
+   "updated_at": "2026-12-24T18:25:19.653412",
+   "version": 2
   },
   {
    "accent_bottom": "#173A6B",
@@ -490,7 +490,7 @@
    "description_es": "Toca para salir de órbita y saltar de planeta en planeta.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "a000d030dcfac29d0186a0f2f2124d643b38fb472739293f054ba299b9c885e8",
+   "package_sha256": "e26bf1475fe84434f1e38588629721ca15f9dcc3edaea394ecd93c55f17d2231",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/orbital.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/orbital/index.html",
    "poster_style": "TAP",
@@ -499,11 +499,11 @@
    "status": "verified",
    "tags": "arcade,one-tap",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=f27b12a769",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=858ef2cb12",
    "title": "Orbital",
    "title_es": "Orbital",
-   "updated_at": "2026-12-22T20:31:37.131919",
-   "version": 1
+   "updated_at": "2026-12-24T18:25:19.653413",
+   "version": 2
   },
   {
    "accent_bottom": "#1B4D5C",
@@ -514,7 +514,7 @@
    "description_es": "Ordena las bolas para que cada tubo tenga un solo color.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "1493c03d15f1b50cddcda9d71dc53dc2a95134b5d9aceb26ac42ff6189bef4db",
+   "package_sha256": "3db7e778c7d876db183a40cfe3763d03264d2e63e998ca3d73a2e92e437f5e9f",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/tubes.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/tubes/index.html",
    "poster_style": "TAP",
@@ -523,13 +523,13 @@
    "status": "verified",
    "tags": "puzzle,relaxing",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=13e9718dc9",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=f2b1ec2d38",
    "title": "Tubes",
    "title_es": "Tubos",
-   "updated_at": "2026-12-22T20:31:37.131919",
-   "version": 1
+   "updated_at": "2026-12-24T18:25:19.653413",
+   "version": 2
   }
  ],
- "generated_at": "2026-12-22T20:31:37+00:00",
- "sha256": "1da807797073491ec995a513e93fed00382404b397168fc7cf986aafe8905b3a"
+ "generated_at": "2026-12-24T18:25:24+00:00",
+ "sha256": "7c7a13969ff274b35e79bedaf8a855dbea3fe58c3c403498f95912fd7dfa4f0e"
 }
