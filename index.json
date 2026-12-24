@@ -205,7 +205,7 @@
     },
     {
       "slug": "orbital",
-      "version": 1,
+      "version": 2,
       "title": "Orbital",
       "title_es": "Orbital",
       "description": "Tap to break orbit and slingshot from planet to planet.",
@@ -222,10 +222,10 @@
       "accent_bottom": "#173A6B",
       "play_url": "https://4gus71n.github.io/cartridge-games/orbital/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/orbital.zip",
-      "package_sha256": "a000d030dcfac29d0186a0f2f2124d643b38fb472739293f054ba299b9c885e8",
-      "package_bytes": 9450,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=f27b12a769",
-      "updated_at": "2026-12-22T20:31:25+00:00"
+      "package_sha256": "e26bf1475fe84434f1e38588629721ca15f9dcc3edaea394ecd93c55f17d2231",
+      "package_bytes": 14545,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=858ef2cb12",
+      "updated_at": "2026-12-24T18:25:02+00:00"
     },
     {
       "slug": "pinpoint",
