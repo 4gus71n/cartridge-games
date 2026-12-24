@@ -122,7 +122,7 @@
    "version": 1
   },
   {
-   "accent_bottom": "#3A1424",
+   "accent_bottom": "#2A1F5C",
    "accent_top": "#0B0E18",
    "author": "Cartridge Studio",
    "bundled": false,
@@ -130,7 +130,7 @@
    "description_es": "Buscaminas sin adivinar: todos los tableros se resuelven con lógica.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "f9d4cb38997522efd482b3951e3f6a606ce9d65dc7ce4ebf5ab8eae56277e11a",
+   "package_sha256": "a1fb3e7956a5abd7c4c3cf10581595cae43f9405611da7179a87c53f438e6846",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/minefield.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/minefield/index.html",
    "poster_style": "MINE",
@@ -139,11 +139,11 @@
    "status": "verified",
    "tags": "puzzle,logic,classic",
    "taken_down": false,
-   "thumbnail_url": "",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/minefield/poster.png?v=7d1abc5c6c",
    "title": "Minefield",
    "title_es": "Buscaminas",
-   "updated_at": "2026-10-21T07:47:41.772954",
-   "version": 2
+   "updated_at": "2026-12-24T21:26:19.881556",
+   "version": 3
   },
   {
    "accent_bottom": "#4A2E0C",
@@ -528,8 +528,56 @@
    "title_es": "Tubos",
    "updated_at": "2026-12-24T19:09:54.421706",
    "version": 3
+  },
+  {
+   "accent_bottom": "#E45C10",
+   "accent_top": "#200058",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "A trivia quest: answer fast to slay monsters across four realms.",
+   "description_es": "Una aventura de preguntas: responde rápido y vence monstruos en cuatro reinos. En inglés.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "1f87e26088f3ec6f7d0497c061f2efb66d8e02d37d682092a393fee67f7d5ca8",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/brainsword.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/brainsword/index.html",
+   "poster_style": "TAP",
+   "slug": "brainsword",
+   "source_url": "",
+   "status": "verified",
+   "tags": "trivia,rpg,quiz",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/brainsword/poster.png?v=66dd878086",
+   "title": "Brainsword",
+   "title_es": "Brainsword",
+   "updated_at": "2026-12-24T21:26:19.882490",
+   "version": 1
+  },
+  {
+   "accent_bottom": "#3A0A4A",
+   "accent_top": "#000000",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Fly a delivery drone through the city and dock at lit windows before time runs out.",
+   "description_es": "Pilotea un dron de reparto por la ciudad y entrega en ventanas encendidas antes de que se acabe el tiempo.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "6956a5505e67ca4e4c58cfa2ae563ea454a02a2a1047259a090648ee8f4bf7c7",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/drop-shift.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/drop-shift/index.html",
+   "poster_style": "TAP",
+   "slug": "drop-shift",
+   "source_url": "",
+   "status": "verified",
+   "tags": "arcade,flying,physics",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/drop-shift/poster.png?v=96f00fd9d7",
+   "title": "Drop Shift",
+   "title_es": "Turno de Entrega",
+   "updated_at": "2026-12-24T21:26:19.882491",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-24T19:53:00+00:00",
- "sha256": "47dd2d86ca3f8d9d80d8d7cd18237d35ecad4e0b4b2363db6e76d71da555314d"
+ "generated_at": "2026-12-24T21:26:20+00:00",
+ "sha256": "3e57fa1eac09ce0875040bcca6fec486296de86ba348a901211d158af8f19490"
 }
