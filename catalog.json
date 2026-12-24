@@ -418,7 +418,7 @@
    "description_es": "Gira los cables hasta encender todas las lámparas.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "c0b0bd3613535ccd309300ca4dde7116184708298187439a9df61fb6a2cc876a",
+   "package_sha256": "28aa966203a3edb1025d5dc66edefe6a2efd3d80517d20c22fa038e192d45c14",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/circuit.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/circuit/index.html",
    "poster_style": "TAP",
@@ -430,8 +430,8 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=d04f54e8f7",
    "title": "Circuit",
    "title_es": "Circuito",
-   "updated_at": "2026-12-24T18:25:19.653372",
-   "version": 2
+   "updated_at": "2026-12-24T19:09:54.421700",
+   "version": 3
   },
   {
    "accent_bottom": "#5C1B4D",
@@ -442,7 +442,7 @@
    "description_es": "Apunta, rebota y revienta burbujas de tres en tres.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "0419eb98aae135896b6b4474b466ed159178dc1fb9f3e29a1f19b4802690cd17",
+   "package_sha256": "82ad52fbbdf534fa7abd136a8621641e3c92608e743ac1215331fa1f0614f103",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/fizz.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/fizz/index.html",
    "poster_style": "TAP",
@@ -454,8 +454,8 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fizz/poster.png?v=9cc90c4b7b",
    "title": "Fizz",
    "title_es": "Burbujas",
-   "updated_at": "2026-12-24T18:25:19.653412",
-   "version": 2
+   "updated_at": "2026-12-24T19:09:54.421705",
+   "version": 3
   },
   {
    "accent_bottom": "#6B2D12",
@@ -466,7 +466,7 @@
    "description_es": "Pon bombas, vuela cajas y atrapa a cada bicho en la explosión.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "e39b6eeebb9033c14305d5162e222be0c0fb264ecac30132507a49d354e77aef",
+   "package_sha256": "d7844c2191191f48932fc484f270e81497c83ee566bd9ac1029e8ff6d9d96895",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/fuse.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/fuse/index.html",
    "poster_style": "TAP",
@@ -478,8 +478,8 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fuse/poster.png?v=038cbbcb4e",
    "title": "Fuse",
    "title_es": "Mecha",
-   "updated_at": "2026-12-24T18:25:19.653412",
-   "version": 2
+   "updated_at": "2026-12-24T19:09:54.421705",
+   "version": 3
   },
   {
    "accent_bottom": "#173A6B",
@@ -490,7 +490,7 @@
    "description_es": "Toca para salir de órbita y saltar de planeta en planeta.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "e26bf1475fe84434f1e38588629721ca15f9dcc3edaea394ecd93c55f17d2231",
+   "package_sha256": "1d1132c93c73e1ad6f7bf949eb481a2a1c04792d0a408db3269484405d794080",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/orbital.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/orbital/index.html",
    "poster_style": "TAP",
@@ -502,8 +502,8 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/orbital/poster.png?v=858ef2cb12",
    "title": "Orbital",
    "title_es": "Orbital",
-   "updated_at": "2026-12-24T18:25:19.653413",
-   "version": 2
+   "updated_at": "2026-12-24T19:09:54.421706",
+   "version": 3
   },
   {
    "accent_bottom": "#1B4D5C",
@@ -514,7 +514,7 @@
    "description_es": "Ordena las bolas para que cada tubo tenga un solo color.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "3db7e778c7d876db183a40cfe3763d03264d2e63e998ca3d73a2e92e437f5e9f",
+   "package_sha256": "6c9d110949b33561633b4f203194d510c31fa56e4fbaac681e9090cd6de6e4bf",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/tubes.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/tubes/index.html",
    "poster_style": "TAP",
@@ -526,10 +526,10 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=f2b1ec2d38",
    "title": "Tubes",
    "title_es": "Tubos",
-   "updated_at": "2026-12-24T18:25:19.653413",
-   "version": 2
+   "updated_at": "2026-12-24T19:09:54.421706",
+   "version": 3
   }
  ],
- "generated_at": "2026-12-24T18:25:24+00:00",
- "sha256": "7c7a13969ff274b35e79bedaf8a855dbea3fe58c3c403498f95912fd7dfa4f0e"
+ "generated_at": "2026-12-24T19:09:54+00:00",
+ "sha256": "b1d75150e41f2ce78242b7f3010686f4c993cac845f1bc39d1c4eaa2c0b034c0"
 }
