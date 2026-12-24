@@ -29,7 +29,7 @@
     },
     {
       "slug": "circuit",
-      "version": 1,
+      "version": 2,
       "title": "Circuit",
       "title_es": "Circuito",
       "description": "Rotate the wires until every lamp lights up.",
@@ -46,10 +46,10 @@
       "accent_bottom": "#3D2C6B",
       "play_url": "https://4gus71n.github.io/cartridge-games/circuit/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/circuit.zip",
-      "package_sha256": "cf50ce40b6cc4d61fc890dd263ae7e3e9c810837799d4db1c90481cc6c998efc",
-      "package_bytes": 9045,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=9e1db73679",
-      "updated_at": "2026-12-22T20:31:22+00:00"
+      "package_sha256": "c0b0bd3613535ccd309300ca4dde7116184708298187439a9df61fb6a2cc876a",
+      "package_bytes": 12931,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=d04f54e8f7",
+      "updated_at": "2026-12-24T18:25:12+00:00"
     },
     {
       "slug": "colossal-cave",
