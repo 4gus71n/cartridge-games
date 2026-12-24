@@ -28,6 +28,31 @@
       "updated_at": "2026-10-21T07:47:41+00:00"
     },
     {
+      "slug": "brainsword",
+      "version": 1,
+      "title": "Brainsword",
+      "title_es": "Brainsword",
+      "description": "A trivia quest: answer fast to slay monsters across four realms.",
+      "description_es": "Una aventura de preguntas: responde rápido y vence monstruos en cuatro reinos. En inglés.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "trivia",
+        "rpg",
+        "quiz"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#200058",
+      "accent_bottom": "#E45C10",
+      "play_url": "https://4gus71n.github.io/cartridge-games/brainsword/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/brainsword.zip",
+      "package_sha256": "1f87e26088f3ec6f7d0497c061f2efb66d8e02d37d682092a393fee67f7d5ca8",
+      "package_bytes": 58036,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/brainsword/poster.png?v=66dd878086",
+      "updated_at": "2026-12-24T21:25:57+00:00"
+    },
+    {
       "slug": "circuit",
       "version": 4,
       "title": "Circuit",

@@ -1,0 +1,19 @@
+{
+  "slug": "brainsword",
+  "version": 1,
+  "title": "Brainsword",
+  "title_es": "Brainsword",
+  "description": "A trivia quest: answer fast to slay monsters across four realms.",
+  "description_es": "Una aventura de preguntas: responde rápido y vence monstruos en cuatro reinos. En inglés.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "trivia",
+    "rpg",
+    "quiz"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#200058",
+  "accent_bottom": "#E45C10"
+}
