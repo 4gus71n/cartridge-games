@@ -230,7 +230,7 @@
     },
     {
       "slug": "minefield",
-      "version": 2,
+      "version": 3,
       "title": "Minefield",
       "title_es": "Buscaminas",
       "description": "No-guess minesweeper: every board can be cleared with pure logic.",
@@ -245,13 +245,13 @@
       ],
       "poster_style": "MINE",
       "accent_top": "#0B0E18",
-      "accent_bottom": "#3A1424",
+      "accent_bottom": "#2A1F5C",
       "play_url": "https://4gus71n.github.io/cartridge-games/minefield/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/minefield.zip",
-      "package_sha256": "f9d4cb38997522efd482b3951e3f6a606ce9d65dc7ce4ebf5ab8eae56277e11a",
-      "package_bytes": 10225222,
-      "thumbnail_url": "",
-      "updated_at": "2026-10-21T07:46:30+00:00"
+      "package_sha256": "a1fb3e7956a5abd7c4c3cf10581595cae43f9405611da7179a87c53f438e6846",
+      "package_bytes": 10240056,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/minefield/poster.png?v=7d1abc5c6c",
+      "updated_at": "2026-12-24T21:26:09+00:00"
     },
     {
       "slug": "orbital",
