@@ -359,7 +359,7 @@
     },
     {
       "slug": "tubes",
-      "version": 2,
+      "version": 3,
       "title": "Tubes",
       "title_es": "Tubos",
       "description": "Sort the coloured balls so every tube holds one colour.",
@@ -376,10 +376,10 @@
       "accent_bottom": "#1B4D5C",
       "play_url": "https://4gus71n.github.io/cartridge-games/tubes/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/tubes.zip",
-      "package_sha256": "3db7e778c7d876db183a40cfe3763d03264d2e63e998ca3d73a2e92e437f5e9f",
-      "package_bytes": 13671,
+      "package_sha256": "6c9d110949b33561633b4f203194d510c31fa56e4fbaac681e9090cd6de6e4bf",
+      "package_bytes": 18255,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=f2b1ec2d38",
-      "updated_at": "2026-12-24T18:25:06+00:00"
+      "updated_at": "2026-12-24T19:09:43+00:00"
     }
   ]
 }
