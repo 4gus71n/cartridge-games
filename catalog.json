@@ -418,7 +418,7 @@
    "description_es": "Gira los cables hasta encender todas las lámparas.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "28aa966203a3edb1025d5dc66edefe6a2efd3d80517d20c22fa038e192d45c14",
+   "package_sha256": "1950aea18cd2c3caacee4b82db4e770d2e6761f1186a7069da800e10714d5853",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/circuit.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/circuit/index.html",
    "poster_style": "TAP",
@@ -427,11 +427,11 @@
    "status": "verified",
    "tags": "puzzle,logic",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=d04f54e8f7",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/circuit/poster.png?v=6a860cb824",
    "title": "Circuit",
    "title_es": "Circuito",
-   "updated_at": "2026-12-24T19:09:54.421700",
-   "version": 3
+   "updated_at": "2026-12-24T19:53:00.911305",
+   "version": 4
   },
   {
    "accent_bottom": "#5C1B4D",
@@ -530,6 +530,6 @@
    "version": 3
   }
  ],
- "generated_at": "2026-12-24T19:09:54+00:00",
- "sha256": "b1d75150e41f2ce78242b7f3010686f4c993cac845f1bc39d1c4eaa2c0b034c0"
+ "generated_at": "2026-12-24T19:53:00+00:00",
+ "sha256": "47dd2d86ca3f8d9d80d8d7cd18237d35ecad4e0b4b2363db6e76d71da555314d"
 }
