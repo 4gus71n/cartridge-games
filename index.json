@@ -131,7 +131,7 @@
     },
     {
       "slug": "fizz",
-      "version": 2,
+      "version": 3,
       "title": "Fizz",
       "title_es": "Burbujas",
       "description": "Aim, bounce and pop bubbles in groups of three.",
@@ -148,10 +148,10 @@
       "accent_bottom": "#5C1B4D",
       "play_url": "https://4gus71n.github.io/cartridge-games/fizz/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/fizz.zip",
-      "package_sha256": "0419eb98aae135896b6b4474b466ed159178dc1fb9f3e29a1f19b4802690cd17",
-      "package_bytes": 14845,
+      "package_sha256": "82ad52fbbdf534fa7abd136a8621641e3c92608e743ac1215331fa1f0614f103",
+      "package_bytes": 19450,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fizz/poster.png?v=9cc90c4b7b",
-      "updated_at": "2026-12-24T18:25:15+00:00"
+      "updated_at": "2026-12-24T19:09:52+00:00"
     },
     {
       "slug": "fuse",
