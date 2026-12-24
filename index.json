@@ -155,7 +155,7 @@
     },
     {
       "slug": "fuse",
-      "version": 2,
+      "version": 3,
       "title": "Fuse",
       "title_es": "Mecha",
       "description": "Drop bombs, blast crates, catch every critter in the blast.",
@@ -173,10 +173,10 @@
       "accent_bottom": "#6B2D12",
       "play_url": "https://4gus71n.github.io/cartridge-games/fuse/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/fuse.zip",
-      "package_sha256": "e39b6eeebb9033c14305d5162e222be0c0fb264ecac30132507a49d354e77aef",
-      "package_bytes": 15137,
+      "package_sha256": "d7844c2191191f48932fc484f270e81497c83ee566bd9ac1029e8ff6d9d96895",
+      "package_bytes": 19700,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/fuse/poster.png?v=038cbbcb4e",
-      "updated_at": "2026-12-24T18:25:09+00:00"
+      "updated_at": "2026-12-24T19:09:46+00:00"
     },
     {
       "slug": "minefield",
