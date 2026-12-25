@@ -180,6 +180,31 @@
       "updated_at": "2026-12-24T21:25:54+00:00"
     },
     {
+      "slug": "echo",
+      "version": 1,
+      "title": "Echo",
+      "title_es": "Eco",
+      "description": "Watch the pads light up, then play the pattern back.",
+      "description_es": "Mira cómo se encienden los botones y repite el patrón.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "memory",
+        "music",
+        "arcade"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#000000",
+      "accent_bottom": "#004040",
+      "play_url": "https://4gus71n.github.io/cartridge-games/echo/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/echo.zip",
+      "package_sha256": "2f8f5b6616e2923d93827a87c50e4b796b4d38539a669ee8c837c7eb72bcc4d6",
+      "package_bytes": 21527,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/echo/poster.png?v=07a318b54d",
+      "updated_at": "2026-12-25T15:09:25+00:00"
+    },
+    {
       "slug": "fizz",
       "version": 3,
       "title": "Fizz",
