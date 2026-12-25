@@ -356,6 +356,32 @@
       "updated_at": "2026-12-22T18:36:26+00:00"
     },
     {
+      "slug": "root-access",
+      "version": 1,
+      "title": "Root Access",
+      "title_es": "Acceso Root",
+      "description": "Hacking career sim: bounce through relays, crack servers, wipe your logs, outrun the trace.",
+      "description_es": "Simulador de hacker: rebota por relés, rompe servidores, borra tus rastros y escapa del rastreo. En inglés.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "simulation",
+        "hacking",
+        "strategy",
+        "story"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#000000",
+      "accent_bottom": "#005800",
+      "play_url": "https://4gus71n.github.io/cartridge-games/root-access/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/root-access.zip",
+      "package_sha256": "5f3d7c68d8f4bbc427289979ac585d0728af8a4e86763825eb4931b2c5336ed7",
+      "package_bytes": 43790,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/root-access/poster.png?v=8a867121bb",
+      "updated_at": "2026-12-25T15:10:16+00:00"
+    },
+    {
       "slug": "sudoku",
       "version": 1,
       "title": "Sudoku",
