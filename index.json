@@ -254,6 +254,31 @@
       "updated_at": "2026-12-25T15:09:25+00:00"
     },
     {
+      "slug": "find-the-clown",
+      "version": 1,
+      "title": "Find the Clown",
+      "title_es": "Busca al Payaso",
+      "description": "Pip the clown is hiding in the crowd. Can you spot Pip?",
+      "description_es": "Pip el payaso se esconde en la multitud. ¿Lo encuentras?",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "seek-and-find",
+        "casual"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#0F1115",
+      "accent_bottom": "#A81000",
+      "play_url": "https://4gus71n.github.io/cartridge-games/find-the-clown/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/find-the-clown.zip",
+      "package_sha256": "77302f00a3ac33d412abbe5a830b3353d5bb72fda920424f79c50786961e85e4",
+      "package_bytes": 22325,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/find-the-clown/poster.png?v=c055cc63c8",
+      "updated_at": "2026-12-26T22:54:05+00:00"
+    },
+    {
       "slug": "fizz",
       "version": 3,
       "title": "Fizz",
