@@ -377,6 +377,31 @@
       "updated_at": "2026-12-24T19:09:41+00:00"
     },
     {
+      "slug": "patchwork",
+      "version": 1,
+      "title": "Patchwork",
+      "title_es": "Retazos",
+      "description": "A new pixel-art jigsaw every day. Drag the pieces into place.",
+      "description_es": "Un rompecabezas de pixel art nuevo cada día. Arrastra las piezas.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "jigsaw",
+        "puzzle",
+        "daily"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#000000",
+      "accent_bottom": "#004058",
+      "play_url": "https://4gus71n.github.io/cartridge-games/patchwork/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/patchwork.zip",
+      "package_sha256": "5d0e3752a17797f204c6f41575728c773a721d8763d3d5e5dba92629e8d88286",
+      "package_bytes": 29404,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/patchwork/poster.png?v=70727f5d5f",
+      "updated_at": "2026-12-26T20:30:58+00:00"
+    },
+    {
       "slug": "pinpoint",
       "version": 2,
       "title": "Pinpoint",
