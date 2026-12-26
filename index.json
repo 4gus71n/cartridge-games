@@ -303,6 +303,32 @@
       "updated_at": "2026-12-24T19:09:46+00:00"
     },
     {
+      "slug": "hamster-maze",
+      "version": 1,
+      "title": "Hamster Home",
+      "title_es": "Hámster a casa",
+      "description": "Tap the path to help a little hamster find its way home.",
+      "description_es": "Toca el camino para llevar al hámster a su casita.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "maze",
+        "puzzle",
+        "casual"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#005800",
+      "accent_bottom": "#E45C10",
+      "play_url": "https://4gus71n.github.io/cartridge-games/hamster-maze/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/hamster-maze.zip",
+      "package_sha256": "da49092bf8b8847e97d305c966c8cd05a4db42efd40a5954d0fdd57081d10b17",
+      "package_bytes": 21864,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hamster-maze/poster.png?v=dcc5a6de82",
+      "updated_at": "2026-12-26T22:54:04+00:00"
+    },
+    {
       "slug": "hunch",
       "version": 1,
       "title": "Hunch",
