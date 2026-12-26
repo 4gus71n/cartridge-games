@@ -52,6 +52,31 @@
       "updated_at": "2026-10-21T07:47:41+00:00"
     },
     {
+      "slug": "bloom",
+      "version": 1,
+      "title": "Bloom",
+      "title_es": "Bloom",
+      "description": "Spell words from 7 petals. Use the centre letter, find the pangram.",
+      "description_es": "Forma palabras con 7 pétalos. Usa la letra central y busca el pangrama.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "word",
+        "puzzle",
+        "daily"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#000000",
+      "accent_bottom": "#58004c",
+      "play_url": "https://4gus71n.github.io/cartridge-games/bloom/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/bloom.zip",
+      "package_sha256": "0bdd417a455cd68240e2e066d6e01dd891e65c28445bbc675e5ac3894ca46730",
+      "package_bytes": 88254,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/bloom/poster.png?v=deca2cc8de",
+      "updated_at": "2026-12-26T20:30:51+00:00"
+    },
+    {
       "slug": "brainsword",
       "version": 1,
       "title": "Brainsword",
