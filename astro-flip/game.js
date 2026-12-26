@@ -201,8 +201,9 @@
   }
   const DM = typeof DeviceMotionEvent !== 'undefined' ? DeviceMotionEvent : null;
   if (DM) addEventListener('devicemotion', onMotion);
-  // Silent after a second and the browser has a permission API (iOS): offer the opt-in button.
-  if (DM && typeof DM.requestPermission === 'function') setTimeout(() => {
+  // iOS gates motion behind requestPermission() from a tap: offer an opt-in button there. Android's WebView
+  // also has the function but grants silently and fires anyway, so no button.
+  if (DM && typeof DM.requestPermission === 'function' && !/Android/i.test(navigator.userAgent)) setTimeout(() => {
     if (sensed) return;
     const btn = $('nudge'); btn.hidden = false; btn.textContent = t.nudgeOff;
     btn.onclick = e => {
