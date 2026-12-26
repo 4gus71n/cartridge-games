@@ -634,7 +634,7 @@
    "description_es": "Pinball espacial retro: usa los flippers, enciende C-O-M-E-T y desata la multibola.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "70b6d3b12771d6862b37d2753d6c000852f24f24497c4b60def0a894cdfe88a3",
+   "package_sha256": "952125f774e992588f27214ddec91e6cb00600385736a06b5db3de1989124453",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/astro-flip.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/astro-flip/index.html",
    "poster_style": "TAP",
@@ -646,10 +646,10 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/astro-flip/poster.png?v=f4325eaea3",
    "title": "Astro Flip",
    "title_es": "Astro Flip",
-   "updated_at": "2026-12-26T20:17:19.655009",
+   "updated_at": "2026-12-26T20:20:23.633568",
    "version": 1
   }
  ],
- "generated_at": "2026-12-26T20:17:23+00:00",
- "sha256": "26544459fdc7ebe1b4832f63956b95f5bc7a24898765998b84126c7d78ac4631"
+ "generated_at": "2026-12-26T20:20:23+00:00",
+ "sha256": "7ead922a27af85fb790e4cfd795dadc33e90e735085fb1bd2f723c0216f852b8"
 }
