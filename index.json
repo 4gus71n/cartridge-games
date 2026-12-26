@@ -278,6 +278,31 @@
       "updated_at": "2026-12-24T19:09:46+00:00"
     },
     {
+      "slug": "hunch",
+      "version": 1,
+      "title": "Hunch",
+      "title_es": "Corazonada",
+      "description": "Guess the hidden 5-letter word in 6 tries. New one daily.",
+      "description_es": "Adivina la palabra oculta de 5 letras en 6 intentos. Una nueva cada día.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "word",
+        "puzzle",
+        "daily"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#000000",
+      "accent_bottom": "#503000",
+      "play_url": "https://4gus71n.github.io/cartridge-games/hunch/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/hunch.zip",
+      "package_sha256": "318e2794a227ee18bcd61096a7d4fa7f40f0776b8c20319b608fbf1c8eb68d9d",
+      "package_bytes": 44274,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hunch/poster.png?v=197d9c2c15",
+      "updated_at": "2026-12-26T20:30:48+00:00"
+    },
+    {
       "slug": "minefield",
       "version": 3,
       "title": "Minefield",
