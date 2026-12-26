@@ -1,6 +1,30 @@
 {
   "games": [
     {
+      "slug": "astro-flip",
+      "version": 1,
+      "title": "Astro Flip",
+      "title_es": "Astro Flip",
+      "description": "Retro space pinball: flip, light C-O-M-E-T, start multiball.",
+      "description_es": "Pinball espacial retro: usa los flippers, enciende C-O-M-E-T y desata la multibola.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "arcade",
+        "pinball"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#05001A",
+      "accent_bottom": "#58004C",
+      "play_url": "https://4gus71n.github.io/cartridge-games/astro-flip/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/astro-flip.zip",
+      "package_sha256": "70b6d3b12771d6862b37d2753d6c000852f24f24497c4b60def0a894cdfe88a3",
+      "package_bytes": 24788,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/astro-flip/poster.png?v=f4325eaea3",
+      "updated_at": "2026-12-26T20:17:02+00:00"
+    },
+    {
       "slug": "babel-ear",
       "version": 1,
       "title": "Babel Ear",
