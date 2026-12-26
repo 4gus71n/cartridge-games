@@ -624,8 +624,32 @@
    "title_es": "Acceso Root",
    "updated_at": "2026-12-25T15:10:37.502010",
    "version": 1
+  },
+  {
+   "accent_bottom": "#58004C",
+   "accent_top": "#05001A",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Retro space pinball: flip, light C-O-M-E-T, start multiball.",
+   "description_es": "Pinball espacial retro: usa los flippers, enciende C-O-M-E-T y desata la multibola.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "70b6d3b12771d6862b37d2753d6c000852f24f24497c4b60def0a894cdfe88a3",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/astro-flip.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/astro-flip/index.html",
+   "poster_style": "TAP",
+   "slug": "astro-flip",
+   "source_url": "",
+   "status": "verified",
+   "tags": "arcade,pinball",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/astro-flip/poster.png?v=f4325eaea3",
+   "title": "Astro Flip",
+   "title_es": "Astro Flip",
+   "updated_at": "2026-12-26T20:17:19.655009",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-25T16:24:46+00:00",
- "sha256": "7b1629da4582f6c9875942f216dfaf64ff2b0274999e7451d053fd0b849b34c5"
+ "generated_at": "2026-12-26T20:17:23+00:00",
+ "sha256": "26544459fdc7ebe1b4832f63956b95f5bc7a24898765998b84126c7d78ac4631"
 }
