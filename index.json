@@ -605,6 +605,32 @@
       "package_bytes": 18255,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/tubes/poster.png?v=f2b1ec2d38",
       "updated_at": "2026-12-24T19:09:43+00:00"
+    },
+    {
+      "slug": "wrenfield",
+      "version": 1,
+      "title": "Wrenfield House",
+      "title_es": "La casa Wrenfield",
+      "description": "1926 survival horror: switch moods to sneak, kick, leap and search a mansion where time stopped.",
+      "description_es": "Terror de supervivencia de 1926: cambia de ánimo para escabullirte, patear, saltar y buscar en una mansión donde el tiempo se detuvo.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "adventure",
+        "horror",
+        "3d",
+        "story"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#0A0806",
+      "accent_bottom": "#3A1A10",
+      "play_url": "https://4gus71n.github.io/cartridge-games/wrenfield/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/wrenfield.zip",
+      "package_sha256": "1e1274118a727397c00bb219e39ae0441e87e1a8d0baf2cf72ba53ddd624e048",
+      "package_bytes": 10297433,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/wrenfield/poster.png?v=5e1ed5701e",
+      "updated_at": "2026-12-26T20:35:07+00:00"
     }
   ]
 }
