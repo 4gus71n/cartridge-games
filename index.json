@@ -102,6 +102,31 @@
       "updated_at": "2026-12-24T21:25:57+00:00"
     },
     {
+      "slug": "bubble-pop-farm",
+      "version": 1,
+      "title": "Bubble Pop Farm",
+      "title_es": "Granja de Burbujas",
+      "description": "Pop the bubbles to free the farm animals. For little ones.",
+      "description_es": "Revienta las burbujas y libera a los animales. Para los más chicos.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "toddler",
+        "casual"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#3CBCFC",
+      "accent_bottom": "#00A800",
+      "play_url": "https://4gus71n.github.io/cartridge-games/bubble-pop-farm/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/bubble-pop-farm.zip",
+      "package_sha256": "d9cdabeac1a43196d969b7a487eed9b73ac42d0465de5184c72f95aec7271657",
+      "package_bytes": 23052,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/bubble-pop-farm/poster.png?v=38009328f6",
+      "updated_at": "2026-12-27T01:10:50+00:00"
+    },
+    {
       "slug": "circuit",
       "version": 4,
       "title": "Circuit",
