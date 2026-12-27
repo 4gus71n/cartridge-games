@@ -529,6 +529,31 @@
       "updated_at": "2026-12-26T20:30:58+00:00"
     },
     {
+      "slug": "peekaboo",
+      "version": 1,
+      "title": "Peekaboo",
+      "title_es": "Cucú",
+      "description": "For little ones: tap the bushes, doors and boxes to find the hiding animals.",
+      "description_es": "Para peques: toca arbustos, puertas y cajas para encontrar a los animales escondidos.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "toddler",
+        "casual"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#9FD8FF",
+      "accent_bottom": "#5FB04A",
+      "play_url": "https://4gus71n.github.io/cartridge-games/peekaboo/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/peekaboo.zip",
+      "package_sha256": "809de8f561921dea70732a1d3db0541959b1b53d55a4c4e66bce3f1ef25c996c",
+      "package_bytes": 10378044,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/peekaboo/poster.png?v=3af60b1646",
+      "updated_at": "2026-12-27T01:13:58+00:00"
+    },
+    {
       "slug": "pinpoint",
       "version": 2,
       "title": "Pinpoint",
