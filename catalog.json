@@ -880,13 +880,13 @@
    "poster_style": "TAP",
    "slug": "hungry-monster",
    "source_url": "",
-   "status": "verified",
+   "status": "taken_down",
    "tags": "kids,toddler,colors,shapes",
-   "taken_down": false,
+   "taken_down": true,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hungry-monster/poster.png?v=be08572ac4",
    "title": "Hungry Monster",
    "title_es": "Monstruo Hambriento",
-   "updated_at": "2026-12-27T01:18:22.644833",
+   "updated_at": "2026-12-27T11:24:09.075171",
    "version": 1
   },
   {
@@ -960,8 +960,32 @@
    "title_es": "Protocolo Carroñero",
    "updated_at": "2026-12-27T11:12:09.442996",
    "version": 1
+  },
+  {
+   "accent_bottom": "#ac7c00",
+   "accent_top": "#101830",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Feed Homero the Siamese cat the food he's dreaming of. For little ones.",
+   "description_es": "",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "32038ab2ad0988693b5fa0265ecceb4f0b097aacd3bf53077b42b578428ccc95",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/feed-homero.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/feed-homero/index.html",
+   "poster_style": "TAP",
+   "slug": "feed-homero",
+   "source_url": "",
+   "status": "verified",
+   "tags": "kids,toddler,colors,shapes,cat",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=699ba2c9be",
+   "title": "Feed Homero",
+   "title_es": "",
+   "updated_at": "2026-12-27T11:24:08.768799",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:22:30+00:00",
- "sha256": "4c7afb0ee30ff5fdde6974341ec5e4395a88c44f09cb1186d63aeb85f8b473e4"
+ "generated_at": "2026-12-27T11:24:09+00:00",
+ "sha256": "be27944694116e52105ec4527a50a9d739873924f6cd5e1d60784953d1634f21"
 }
