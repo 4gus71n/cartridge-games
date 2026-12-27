@@ -429,6 +429,32 @@
       "updated_at": "2026-12-26T20:30:48+00:00"
     },
     {
+      "slug": "hungry-monster",
+      "version": 1,
+      "title": "Hungry Monster",
+      "title_es": "Monstruo Hambriento",
+      "description": "Feed the fuzzy monster the food it's dreaming of. For little ones.",
+      "description_es": "Dale al monstruo peludo la comida que está soñando. Para los más chicos.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "toddler",
+        "colors",
+        "shapes"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#001818",
+      "accent_bottom": "#008888",
+      "play_url": "https://4gus71n.github.io/cartridge-games/hungry-monster/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/hungry-monster.zip",
+      "package_sha256": "f39a74cddebd667a8febccfc3d0bc1579c670b3ca2527479b5cfa164772a2b5d",
+      "package_bytes": 22569,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hungry-monster/poster.png?v=be08572ac4",
+      "updated_at": "2026-12-27T01:12:16+00:00"
+    },
+    {
       "slug": "minefield",
       "version": 3,
       "title": "Minefield",
