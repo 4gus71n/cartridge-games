@@ -890,28 +890,28 @@
    "version": 1
   },
   {
-   "accent_bottom": "#5DBB63",
-   "accent_top": "#7CC8F8",
+   "accent_bottom": "#f8b800",
+   "accent_top": "#000058",
    "author": "Cartridge Studio",
    "bundled": false,
-   "description": "Tap a paint pot, tap a car: paint the train and send it off with a toot. For little ones.",
-   "description_es": "Toca un bote de pintura y luego un vagón: pinta el tren y despídelo con un ¡tuu! Para peques.",
+   "description": "Paint the wagons to match their balloons, numbers and letters, then send the train off with a toot. For little ones.",
+   "description_es": "Pinta los vagones según sus globos, números y letras, y despide al tren con un ¡tuu! Para peques.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "4c8ead8c86d03b5382dfed6bf3b07f4bc8f4fd36e1d707c82e5856928e0ed8cd",
+   "package_sha256": "7a685bd7c202740661031857af70bf73a30a1c95844ab34733ea8d35e1fdddc6",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/rainbow-train.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/index.html",
    "poster_style": "TAP",
    "slug": "rainbow-train",
    "source_url": "",
    "status": "verified",
-   "tags": "kids,toddler,colors,casual",
+   "tags": "kids,toddler,colors,numbers,letters",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/poster.png?v=a6170f9979",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/poster.png?v=6a5feb6f90",
    "title": "Rainbow Train",
    "title_es": "Tren arcoíris",
-   "updated_at": "2026-12-27T01:18:22.644833",
-   "version": 1
+   "updated_at": "2026-12-27T11:32:33.513258",
+   "version": 2
   },
   {
    "accent_bottom": "#5FB04A",
@@ -967,7 +967,7 @@
    "author": "Cartridge Studio",
    "bundled": false,
    "description": "Feed Homero the Siamese cat the food he's dreaming of. For little ones.",
-   "description_es": "",
+   "description_es": "Dale a Homero, el gato siamés, la comida que está soñando. Para los más chicos.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
    "package_sha256": "32038ab2ad0988693b5fa0265ecceb4f0b097aacd3bf53077b42b578428ccc95",
@@ -981,11 +981,11 @@
    "taken_down": false,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=699ba2c9be",
    "title": "Feed Homero",
-   "title_es": "",
-   "updated_at": "2026-12-27T11:24:08.768799",
+   "title_es": "Dale de comer a Homero",
+   "updated_at": "2026-12-27T11:32:33.513889",
    "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:24:09+00:00",
- "sha256": "be27944694116e52105ec4527a50a9d739873924f6cd5e1d60784953d1634f21"
+ "generated_at": "2026-12-27T11:32:33+00:00",
+ "sha256": "1a986a8d9fea880ba1937365ba8f2c4a4dcaf7f1fea0a9b20a5549cc918b9c3d"
 }
