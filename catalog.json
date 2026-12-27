@@ -802,7 +802,7 @@
    "description_es": "Toca el camino para llevar al hámster a su casita.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "da49092bf8b8847e97d305c966c8cd05a4db42efd40a5954d0fdd57081d10b17",
+   "package_sha256": "40fa8ea128a90843fcbe15f4db4fb1de941649ab9cc3aae42c7b6907d78e4fa0",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/hamster-maze.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/hamster-maze/index.html",
    "poster_style": "TAP",
@@ -811,11 +811,11 @@
    "status": "verified",
    "tags": "kids,maze,puzzle,casual",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hamster-maze/poster.png?v=dcc5a6de82",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hamster-maze/poster.png?v=1ab9114afe",
    "title": "Hamster Home",
    "title_es": "Hámster a casa",
-   "updated_at": "2026-12-27T00:28:08.450300",
-   "version": 1
+   "updated_at": "2026-12-27T11:22:30.922026",
+   "version": 2
   },
   {
    "accent_bottom": "#00A800",
@@ -962,6 +962,6 @@
    "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:17:03+00:00",
- "sha256": "54236ac232cf84d2b685c6ccb514e3d99cdc1c3e06f000bdff1d0003dca810bb"
+ "generated_at": "2026-12-27T11:22:30+00:00",
+ "sha256": "4c7afb0ee30ff5fdde6974341ec5e4395a88c44f09cb1186d63aeb85f8b473e4"
 }
