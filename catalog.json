@@ -832,13 +832,13 @@
    "poster_style": "TAP",
    "slug": "bubble-pop-farm",
    "source_url": "",
-   "status": "verified",
+   "status": "taken_down",
    "tags": "kids,toddler,casual",
-   "taken_down": false,
+   "taken_down": true,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/bubble-pop-farm/poster.png?v=38009328f6",
    "title": "Bubble Pop Farm",
    "title_es": "Granja de Burbujas",
-   "updated_at": "2026-12-27T01:18:22.644829",
+   "updated_at": "2026-12-27T11:16:59.297759",
    "version": 1
   },
   {
@@ -856,13 +856,13 @@
    "poster_style": "TAP",
    "slug": "dress-the-hamster",
    "source_url": "",
-   "status": "verified",
+   "status": "taken_down",
    "tags": "kids,toddler,dress-up",
-   "taken_down": false,
+   "taken_down": true,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/dress-the-hamster/poster.png?v=0de681b10c",
    "title": "Dress the Hamster",
    "title_es": "Viste al hámster",
-   "updated_at": "2026-12-27T01:18:22.644832",
+   "updated_at": "2026-12-27T11:16:59.297798",
    "version": 1
   },
   {
@@ -928,13 +928,13 @@
    "poster_style": "TAP",
    "slug": "peekaboo",
    "source_url": "",
-   "status": "verified",
+   "status": "taken_down",
    "tags": "kids,toddler,casual",
-   "taken_down": false,
+   "taken_down": true,
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/peekaboo/poster.png?v=3af60b1646",
    "title": "Peekaboo",
    "title_es": "Cucú",
-   "updated_at": "2026-12-27T01:18:22.644834",
+   "updated_at": "2026-12-27T11:16:59.297799",
    "version": 1
   },
   {
@@ -962,6 +962,6 @@
    "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:12:14+00:00",
- "sha256": "3256bf1e66c2204016b3b60fed4d86610fc59607fae9dab4f8bf5c772dc5f5d4"
+ "generated_at": "2026-12-27T11:17:03+00:00",
+ "sha256": "54236ac232cf84d2b685c6ccb514e3d99cdc1c3e06f000bdff1d0003dca810bb"
 }
