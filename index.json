@@ -229,6 +229,31 @@
       "updated_at": "2026-10-21T07:47:27+00:00"
     },
     {
+      "slug": "dress-the-hamster",
+      "version": 1,
+      "title": "Dress the Hamster",
+      "title_es": "Viste al hámster",
+      "description": "Hats, glasses, capes and boots for a dancing hamster. Snap photos!",
+      "description_es": "Sombreros, gafas, capas y botas para un hámster bailarín. ¡Saca fotos!",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "toddler",
+        "dress-up"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#3CBCFC",
+      "accent_bottom": "#E45C10",
+      "play_url": "https://4gus71n.github.io/cartridge-games/dress-the-hamster/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/dress-the-hamster.zip",
+      "package_sha256": "527da3341d4030721d51b1f58be5ba6b03269507ab18454ed2d7a9a55435e27d",
+      "package_bytes": 25020,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/dress-the-hamster/poster.png?v=0de681b10c",
+      "updated_at": "2026-12-27T01:12:11+00:00"
+    },
+    {
       "slug": "drop-shift",
       "version": 1,
       "title": "Drop Shift",
