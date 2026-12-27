@@ -508,11 +508,11 @@
     },
     {
       "slug": "rainbow-train",
-      "version": 1,
+      "version": 2,
       "title": "Rainbow Train",
       "title_es": "Tren arcoíris",
-      "description": "Tap a paint pot, tap a car: paint the train and send it off with a toot. For little ones.",
-      "description_es": "Toca un bote de pintura y luego un vagón: pinta el tren y despídelo con un ¡tuu! Para peques.",
+      "description": "Paint the wagons to match their balloons, numbers and letters, then send the train off with a toot. For little ones.",
+      "description_es": "Pinta los vagones según sus globos, números y letras, y despide al tren con un ¡tuu! Para peques.",
       "author": "Cartridge Studio",
       "license": "All rights reserved",
       "orientation": "portrait",
@@ -520,17 +520,18 @@
         "kids",
         "toddler",
         "colors",
-        "casual"
+        "numbers",
+        "letters"
       ],
       "poster_style": "TAP",
-      "accent_top": "#7CC8F8",
-      "accent_bottom": "#5DBB63",
+      "accent_top": "#000058",
+      "accent_bottom": "#f8b800",
       "play_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/rainbow-train.zip",
-      "package_sha256": "4c8ead8c86d03b5382dfed6bf3b07f4bc8f4fd36e1d707c82e5856928e0ed8cd",
-      "package_bytes": 10260252,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/poster.png?v=a6170f9979",
-      "updated_at": "2026-12-27T01:13:28+00:00"
+      "package_sha256": "7a685bd7c202740661031857af70bf73a30a1c95844ab34733ea8d35e1fdddc6",
+      "package_bytes": 21016,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/rainbow-train/poster.png?v=6a5feb6f90",
+      "updated_at": "2026-12-27T11:32:05+00:00"
     },
     {
       "slug": "right-of-way",
