@@ -984,8 +984,32 @@
    "title_es": "Dale de comer a Homero",
    "updated_at": "2026-12-27T11:32:33.513889",
    "version": 1
+  },
+  {
+   "accent_bottom": "#0088d8",
+   "accent_top": "#000000",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Pull the lever and pop the bubble with the same number or colour. For little ones.",
+   "description_es": "Tira de la palanca y revienta la burbuja con el mismo número o color. Para los más chicos.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "6a1284ea4f6531c5fa96c6f9fe43dea226ee053feba15e3c62498377526177c2",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/salvador-bubbles.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/salvador-bubbles/index.html",
+   "poster_style": "TAP",
+   "slug": "salvador-bubbles",
+   "source_url": "",
+   "status": "verified",
+   "tags": "kids,toddler,numbers,colors,bubbles",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/salvador-bubbles/poster.png?v=24bb779d5c",
+   "title": "Salvador's Bubbles",
+   "title_es": "Las burbujas de Salvador",
+   "updated_at": "2026-12-27T11:42:36.166631",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:32:33+00:00",
- "sha256": "1a986a8d9fea880ba1937365ba8f2c4a4dcaf7f1fea0a9b20a5549cc918b9c3d"
+ "generated_at": "2026-12-27T11:42:36+00:00",
+ "sha256": "acd2be48d754be95fcacf26ba21f5541532b7319beee93826eaece76be0a4148"
 }
