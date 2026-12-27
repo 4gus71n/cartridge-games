@@ -936,8 +936,32 @@
    "title_es": "Cucú",
    "updated_at": "2026-12-27T01:18:22.644834",
    "version": 1
+  },
+  {
+   "accent_bottom": "#1f5a1c",
+   "accent_top": "#000000",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Code your drone in Python, send it into the ruins, keep your bunker fed.",
+   "description_es": "Programa tu dron en Python, mándalo a las ruinas y no te quedes sin comida.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "028ca8bb00a8d2ad7dc8602b27130d9c99cc8f52f43b31a9bad47cc414122a07",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/scavenger.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/scavenger/index.html",
+   "poster_style": "TAP",
+   "slug": "scavenger",
+   "source_url": "",
+   "status": "verified",
+   "tags": "programming,roguelite,strategy",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/scavenger/poster.png?v=3d0b880717",
+   "title": "Scavenger Protocol",
+   "title_es": "Protocolo Carroñero",
+   "updated_at": "2026-12-27T11:12:09.442996",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-27T01:18:22+00:00",
- "sha256": "90e3b7fcffda9142c71cbfafe93e763099f6ea142f82a0a4ca83ee35d45c775e"
+ "generated_at": "2026-12-27T11:12:14+00:00",
+ "sha256": "3256bf1e66c2204016b3b60fed4d86610fc59607fae9dab4f8bf5c772dc5f5d4"
 }
