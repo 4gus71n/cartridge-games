@@ -970,7 +970,7 @@
    "description_es": "Dale a Homero, el gato siamés, la comida que está soñando. Para los más chicos.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "32038ab2ad0988693b5fa0265ecceb4f0b097aacd3bf53077b42b578428ccc95",
+   "package_sha256": "22a25642526839f5c812cac3a9228b9f17aaefa810fc28b4da61ed086e127739",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/feed-homero.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/feed-homero/index.html",
    "poster_style": "TAP",
@@ -979,10 +979,10 @@
    "status": "verified",
    "tags": "kids,toddler,colors,shapes,cat",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=699ba2c9be",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=5b239e8f18",
    "title": "Feed Homero",
    "title_es": "Dale de comer a Homero",
-   "updated_at": "2026-12-27T11:32:33.513889",
+   "updated_at": "2026-12-27T13:31:17.165715",
    "version": 1
   },
   {
@@ -1010,6 +1010,6 @@
    "version": 1
   }
  ],
- "generated_at": "2026-12-27T11:42:36+00:00",
- "sha256": "acd2be48d754be95fcacf26ba21f5541532b7319beee93826eaece76be0a4148"
+ "generated_at": "2026-12-27T13:33:12+00:00",
+ "sha256": "6275771dfb87c3e102ab4aeb474a5c5dde6a18a8f29f3e59d49748cbd5cc9f3d"
 }
