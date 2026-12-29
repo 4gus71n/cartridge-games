@@ -1032,8 +1032,32 @@
    "title_es": "Ladrón Escondido",
    "updated_at": "2026-12-29T15:34:21.514330",
    "version": 1
+  },
+  {
+   "accent_bottom": "#0058f8",
+   "accent_top": "#005800",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Everyone's gone. The water and power are next. Learn to survive on your own.",
+   "description_es": "No queda nadie. El agua y la luz son las siguientes. Aprende a sobrevivir solo.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "6e661b5e780f1f3dc841ebd8284c7e6e4c74b40ff627211cf214fbdec967e99c",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/quiet-town.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/quiet-town/index.html",
+   "poster_style": "TAP",
+   "slug": "quiet-town",
+   "source_url": "",
+   "status": "verified",
+   "tags": "survival,sandbox,chill,crafting",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/quiet-town/poster.png?v=27355a3cc7",
+   "title": "Quiet Town",
+   "title_es": "Pueblo Callado",
+   "updated_at": "2026-12-29T17:56:23.133873",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-29T15:35:25+00:00",
- "sha256": "0de85eaeab577b56cb08f24fa8c0e354018429a409fb994195aa426affa40175"
+ "generated_at": "2026-12-29T17:56:23+00:00",
+ "sha256": "4f391244884ac14875e1113cacce7812dc367af2aa90968cceec055901e11996"
 }
