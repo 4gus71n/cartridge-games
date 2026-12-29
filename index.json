@@ -533,7 +533,7 @@
     },
     {
       "slug": "quiet-town",
-      "version": 4,
+      "version": 5,
       "title": "Quiet Town",
       "title_es": "Pueblo Callado",
       "description": "Everyone's gone. The water and power are next. Learn to survive on your own.",
@@ -552,10 +552,10 @@
       "accent_bottom": "#0058f8",
       "play_url": "https://4gus71n.github.io/cartridge-games/quiet-town/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/quiet-town.zip",
-      "package_sha256": "5e43904ccc678f2b4ab1f6a0ac20e20f33597da191263bcbe05a2aedb896de96",
-      "package_bytes": 41565,
+      "package_sha256": "fb20fe980caedadf32e7ce4446b8f5a27f5a567d4bde8c8d8900c2fe79bca011",
+      "package_bytes": 42213,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/quiet-town/poster.png?v=27355a3cc7",
-      "updated_at": "2026-12-29T18:51:46+00:00"
+      "updated_at": "2026-12-29T18:57:13+00:00"
     },
     {
       "slug": "rainbow-train",
