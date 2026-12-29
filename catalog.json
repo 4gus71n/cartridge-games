@@ -1042,7 +1042,7 @@
    "description_es": "No queda nadie. El agua y la luz son las siguientes. Aprende a sobrevivir solo.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "5e43904ccc678f2b4ab1f6a0ac20e20f33597da191263bcbe05a2aedb896de96",
+   "package_sha256": "015b85c976efc8c6d722147259653c6213ea84446ae73772071189b291cfa5f6",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/quiet-town.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/quiet-town/index.html",
    "poster_style": "TAP",
@@ -1054,10 +1054,10 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/quiet-town/poster.png?v=27355a3cc7",
    "title": "Quiet Town",
    "title_es": "Pueblo Callado",
-   "updated_at": "2026-12-29T18:56:28.879032",
-   "version": 4
+   "updated_at": "2026-12-29T19:06:31.840861",
+   "version": 8
   }
  ],
- "generated_at": "2026-12-29T18:56:28+00:00",
- "sha256": "76808d1124310b66bb25bb9ea4c3616e8610e19d7f57574583304294e86f4d85"
+ "generated_at": "2026-12-29T19:06:31+00:00",
+ "sha256": "4e34faa4c219cf38f276abc2fd6e04770b8d49bf8162e500a26439ca1725cdb0"
 }
