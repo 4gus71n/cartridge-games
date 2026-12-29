@@ -1008,8 +1008,32 @@
    "title_es": "Las burbujas de Salvador",
    "updated_at": "2026-12-27T13:37:39.640289",
    "version": 1
+  },
+  {
+   "accent_bottom": "#e45c10",
+   "accent_top": "#0000a8",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "A robber hides in the furniture. Spot his eyes and chase him out!",
+   "description_es": "Un ladrón se esconde en los muebles. ¡Busca sus ojos y sácalo!",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "8ca30405711f185725b1dd841712d3b33485a07bc83c4177514c460481f2a8d8",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/hide-and-sneak.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/hide-and-sneak/index.html",
+   "poster_style": "TAP",
+   "slug": "hide-and-sneak",
+   "source_url": "",
+   "status": "verified",
+   "tags": "kids,hide-and-seek,casual",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/hide-and-sneak/poster.png?v=30052a763e",
+   "title": "Hide & Sneak",
+   "title_es": "Ladrón Escondido",
+   "updated_at": "2026-12-29T15:34:21.514330",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-27T13:43:15+00:00",
- "sha256": "23bf900406b24bee49af42687dc58f83acf86764ea9eb486626a9446f227f865"
+ "generated_at": "2026-12-29T15:35:25+00:00",
+ "sha256": "0de85eaeab577b56cb08f24fa8c0e354018429a409fb994195aa426affa40175"
 }
