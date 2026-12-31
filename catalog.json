@@ -1104,8 +1104,32 @@
    "title_es": "Undervolt",
    "updated_at": "2026-12-31T19:49:41.527640",
    "version": 1
+  },
+  {
+   "accent_bottom": "#F8B800",
+   "accent_top": "#102B26",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Walk with Homero, match six treasures, open the gate and reach Mum and Dad's car.",
+   "description_es": "Camina con Homero, empareja seis tesoros, abre la puerta y llega al coche de mamá y papá.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "ee0e175e7b2180923053f7091f0aa80ef3bce53621c33833dea5762b6b795226",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/salvador-goes-home.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/index.html",
+   "poster_style": "TAP",
+   "slug": "salvador-goes-home",
+   "source_url": "",
+   "status": "verified",
+   "tags": "kids,adventure,numbers,letters,colors,pixel",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/poster.png?v=67e5dfaf12",
+   "title": "Salvador Goes Home",
+   "title_es": "Salvador vuelve a casa",
+   "updated_at": "2026-12-31T23:19:05.423547",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-31T23:16:06+00:00",
- "sha256": "93db1ccc603d9077a3c9e7cf7afb26bc8534d08a89a70e5ce32a8eff595acb91"
+ "generated_at": "2026-12-31T23:19:13+00:00",
+ "sha256": "cc65cd2dba9c9c80eaceca6f2282a624cf0fcc2f767525bddc42fa0bb93082c2"
 }
