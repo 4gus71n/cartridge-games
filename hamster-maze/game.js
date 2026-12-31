@@ -1,4 +1,4 @@
-// Hamster Home renderer: a garden hedge maze of 12-px tiles, the whole maze width on screen, camera follows the hamster.
+// Hamster Home renderer: a garden hedge maze of 12-px tiles, scaled up so the whole maze fits on screen.
 // Rules (maze, taps, paths) live in logic.js. Look: games/DESIGN.md.
 (() => {
   const T = { en: { yay: 'Yay!' }, es: { yay: '¡Bien!' } };
@@ -6,7 +6,7 @@
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
 
   const $ = id => document.getElementById(id), C = Pixel.C;
-  const TS = 12, MIN_VIEW = 9, STEP_MS = 110;
+  const TS = 12, MIN_VIEW = 5, STEP_MS = 110;
   const KEY = 'hamster-maze.';
   const cv = $('c'), g = cv.getContext('2d'), fx = Pixel.particles();
 
@@ -94,10 +94,10 @@
   function fit() {
     const box = $('board').getBoundingClientRect();
     const cols = Math.max(MIN_VIEW, m.W);
-    view.k = box.width / (cols * TS);
-    view.w = cols * TS; view.h = Math.max(TS * 5, Math.min(m.H * TS, Math.floor(box.height / view.k)));
+    view.k = Math.min(box.width / (cols * TS), box.height / (m.H * TS));
+    view.w = cols * TS; view.h = m.H * TS;
     cv.width = view.w; cv.height = view.h;
-    cv.style.width = box.width + 'px'; cv.style.height = view.h * view.k + 'px';
+    cv.style.width = view.w * view.k + 'px'; cv.style.height = view.h * view.k + 'px';
     g.imageSmoothingEnabled = false;
   }
   addEventListener('resize', () => { if (m) { fit(); snapCam(); } });

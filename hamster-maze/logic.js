@@ -11,9 +11,9 @@
     };
   }
 
-  // Level 1 is a tiny 4×5-cell maze; each level adds a row, every other level a column (capped 10×16).
+  // Toddlers get a tiny 2×3-cell maze first, growing slowly to only 3×5 cells so tiles and sprites stay big.
   function size(level) {
-    return { cw: Math.min(4 + ((level - 1) >> 1), 10), ch: Math.min(5 + (level - 1), 16) };
+    return { cw: Math.min(2 + ((level - 1) >> 2), 3), ch: Math.min(3 + ((level - 1) >> 1), 5) };
   }
 
   function create(level) {
