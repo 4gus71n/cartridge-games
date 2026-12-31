@@ -1,7 +1,6 @@
 // Feed Homero: drag (or tap) the food Homero the Siamese cat is thinking of into his mouth.
 // Rules live in logic.js; look and feel in here: 16-bit console style (200-px-wide canvas, smooth hue-shifted
 // shading in 15-bit colour, soft coloured outlines, layered daytime scene). No words on screen, no fail state.
-// (was: pixel kit + juice kit). No words on screen, no fail state.
 (() => {
   const { C, RAMPS } = Pixel;
   const cv = document.getElementById('cv');
@@ -12,18 +11,18 @@
   const mute = document.getElementById('mute');
   const syncMute = () => { mute.textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
-  mute.onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
+  mute.onclick = () => { stopPurr(); Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
 
   // ---------- layout (pixel units) ----------
-  let L = {}, body = null;
+  let L = {}, cat = null;
   const px = Pixel.screen(cv, 200, p => {
     const { w, h } = p;
     const R = Math.round(Math.min(w * 0.3, h * 0.16));
     L = { s: w / 138, w, h, R, mx: w >> 1, my: Math.round(h * 0.53), ground: Math.round(h * 0.76),
       foodY: Math.round(h * 0.87), bx: Math.round(w * 0.6), by: Math.round(h * 0.17),
       br: Math.round(Math.min(w * 0.2, h * 0.09)) };
-    L.mouthY = L.my + Math.round(R * 0.38);
-    body = null; // rebuild the cat sprite at the new size
+    L.mouthY = L.my + Math.round(R * 0.12);
+    cat = null; // rebuild the cat sprites at the new size
   });
   const g = px.g;
 
@@ -136,114 +135,161 @@
     g.drawImage(img, Math.round(x - w / 2), Math.round(y - h / 2), w, h);
   }
 
-  // ---------- Homero: a round seal-point Siamese cat (cream fur, dark mask, ears, paws and tail; blue eyes) ----------
-  const FUR = tones('#e8d0a8'), MASK = tones('#6a4430');
-  function buildBody(R) {
-    const pad = Math.round(R * 0.6), n = 2 * (R + pad) + 1, c = document.createElement('canvas');
+  // ---------- Homero: a seated seal-point Siamese with a small head, long body and dark points ----------
+  const FUR = tones('#ead4ae'), MASK = tones('#684a3a'), EAR = tones('#b97b80');
+  const PINK = tones('#f080a8'), IRIS = tones('#3890f8');
+  const mon = { bob: 0, sx: 1, sy: 1, sway: 0, mouth: 0.05, mouthTo: 0.05, face: 'normal', blink: 0, nextBlink: 2,
+    look: [0, 0], dance: 0, bleh: 0, chew: 0, pet: 0, petTo: 0, lean: 0, leanTo: 0 };
+
+  // One cached pixel sprite for the torso and one for the head. Both use the same local coordinates,
+  // so they squash together around the paws while the head can independently lean into a pat.
+  function catSprite(R, part) {
+    const pad = Math.round(R * 0.45), n = 2 * (R + pad) + 1, c = document.createElement('canvas');
     c.width = c.height = n;
     const s = c.getContext('2d'), o = R + pad;
-    const ear = side => [[side * 0.95, -0.35], [side * 0.78, -1.45], [side * 0.22, -0.88]];
-    const inEar = (side, x, y) => inPoly(ear(side), x, y);
+    const ell = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+    const ear = side => [[side * 0.68, -0.48], [side * 0.54, -1.28], [side * 0.14, -0.73]];
+    const innerEar = side => [[side * 0.58, -0.6], [side * 0.52, -1.08], [side * 0.27, -0.75]];
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const nx = (x - o) / R, ny = (y - o) / R, d = Math.hypot(nx * 0.94, ny * 1.04);
-      const ears = inEar(-1, nx, ny) || inEar(1, nx, ny);
-      if (d > 1 && !ears) continue;
-      // light from the top-left, dithered
-      let v = 0.98 - 0.38 * Math.hypot(nx + 0.35, ny + 0.45);
-      if (d > 0.9 && !ears) v -= (d - 0.9) * 1.2; // round falloff
-      if (d > 0.82 && nx < -0.2 && ny < 0.3) v += 0.12; // rim light
-      if ((x * 7 + y * 3) % 23 === 0 || (x * 3 + y * 13) % 29 === 0) v -= 0.07; // soft fur strands
-      // Siamese points: dark ears and a mask over the eyes, nose and mouth, fading out at the edge
-      const mask = ((nx * nx) / 0.5 + ((ny - 0.18) ** 2) / 0.42);
-      const k = ears ? 1 : Math.max(0, Math.min(1, (0.95 - mask) / 0.4)); // smooth blend into the mask
-      if (ears) { // pink inside each ear, shaded
-        const side = nx < 0 ? -1 : 1, inner = [[side * 0.85, -0.45], [side * 0.76, -1.22], [side * 0.36, -0.86]];
-        if (inPoly(inner, nx, ny)) { s.fillStyle = tone(PINK, 0.75 - ny * 0.25); s.fillRect(x, y, 1, 1); continue; }
+      const nx = (x - o) / R, ny = (y - o) / R;
+      let v = 0.98 - 0.32 * Math.hypot(nx + 0.3, ny + 0.25);
+      if ((x * 7 + y * 3) % 23 === 0 || (x * 3 + y * 13) % 29 === 0) v -= 0.055; // short fur flecks
+      if (part === 'head') {
+        const side = nx < 0 ? -1 : 1, inEar = inPoly(ear(side), nx, ny);
+        const face = ell(nx, ny, 0, -0.3, 0.68, 0.62) || ell(nx, ny, -0.27, -0.08, 0.38, 0.35) ||
+          ell(nx, ny, 0.27, -0.08, 0.38, 0.35) || ell(nx, ny, 0, 0.02, 0.34, 0.26);
+        if (!face && !inEar) continue;
+        if (inEar) {
+          const inner = inPoly(innerEar(side), nx, ny);
+          s.fillStyle = tone(inner ? EAR : MASK, v + (inner ? 0.1 : -0.15));
+        } else {
+          // Seal-point mask: chocolate over the eyes, nose and chin, fading to cream cheeks.
+          const d = (nx / 0.58) ** 2 + ((ny + 0.26) / 0.61) ** 2;
+          const k = Math.max(0, Math.min(1, (1.12 - d) * 1.65));
+          const vi = Math.max(1, Math.min(7, Math.round(v * 7))), mi = Math.max(1, Math.min(3, vi - 2));
+          s.fillStyle = k >= 1 ? MASK[mi] : k <= 0 ? FUR[vi] : mix(FUR[vi], MASK[mi], k);
+        }
+      } else {
+        // A narrow chest, rounded seated haunches, two straight forelegs and four distinct paws.
+        const torso = ell(nx, ny, 0, 0.52, 0.55, 0.76);
+        const haunch = ell(nx, ny, -0.43, 0.87, 0.42, 0.4) || ell(nx, ny, 0.43, 0.87, 0.42, 0.4);
+        const leg = ell(nx, ny, -0.23, 0.72, 0.18, 0.55) || ell(nx, ny, 0.23, 0.72, 0.18, 0.55);
+        const frontPaw = ell(nx, ny, -0.25, 1.18, 0.19, 0.15) || ell(nx, ny, 0.25, 1.18, 0.19, 0.15);
+        const backPaw = ell(nx, ny, -0.62, 1.1, 0.17, 0.14) || ell(nx, ny, 0.62, 1.1, 0.17, 0.14);
+        const darkLeg = ny > 0.94 && (ell(nx, ny, -0.23, 1, 0.15, 0.22) || ell(nx, ny, 0.23, 1, 0.15, 0.22));
+        const point = frontPaw || backPaw || darkLeg;
+        if (!torso && !haunch && !leg && !frontPaw && !backPaw) continue;
+        if (Math.abs(nx) < 0.34 && ny < 0.52) v += 0.12; // pale bib
+        if (ny > 0.45 && Math.abs(Math.abs(nx) - 0.23) < 0.12) v += 0.07; // front-leg highlights
+        if (ny > 0.65 && Math.abs(nx) > 0.35) v -= 0.08; // shaded haunches
+        s.fillStyle = tone(point ? MASK : FUR, v - (point ? 0.15 : 0));
       }
-      const vi = Math.max(1, Math.min(7, Math.round(v * 7)));
-      s.fillStyle = k >= 1 ? MASK[vi] : k <= 0 ? FUR[vi] : mix(FUR[vi], MASK[Math.max(1, vi - 1)], k);
       s.fillRect(x, y, 1, 1);
     }
-    // soft coloured outline (darkest mask tone) around the whole silhouette
+    // Soft chocolate outline around each silhouette.
     const img = s.getImageData(0, 0, n, n).data, filled = (x, y) => x >= 0 && y >= 0 && x < n && y < n && img[(y * n + x) * 4 + 3] > 0;
     s.fillStyle = MASK[0];
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       if (filled(x, y) && (!filled(x - 1, y) || !filled(x + 1, y) || !filled(x, y - 1) || !filled(x, y + 1))) s.fillRect(x, y, 1, 1);
     }
+    if (part === 'body') {
+      // Tiny toe creases make the dark feet read as paws rather than shoes.
+      for (const side of [-1, 1]) for (const toe of [-1, 1]) {
+        s.fillRect(Math.round(o + side * R * 0.25 + toe * R * 0.055), Math.round(o + R * 1.16), 1, Math.max(1, Math.round(R * 0.06)));
+      }
+    }
     return { c, o };
   }
 
-  const PINK = tones('#f080a8'), IRIS = tones('#3890f8');
-  const mon = { bob: 0, sx: 1, sy: 1, sway: 0, mouth: 0.25, mouthTo: 0.25, face: 'normal', blink: 0, nextBlink: 2,
-    look: [0, 0], dance: 0, bleh: 0, chew: 0 };
-
   function drawTail(cx, cy, now) {
-    const { R } = L, swish = Math.sin(now / (mon.dance > 0 ? 120 : 600)) * 0.5;
-    for (let i = 0; i <= 24; i++) {
-      const t = i / 24, a = -0.2 - t * 2.2 + swish * t;
-      const x = cx + R * 0.7 + Math.cos(a) * R * 0.55 * t * 1.6, y = cy + R * 0.85 - Math.sin(-a) * R * 0.9 * t;
-      ellipse(x, y, R * 0.13, R * 0.13, MASK[0]);
-      ellipse(x - 0.5, y - 0.5, R * 0.1, R * 0.1, t > 0.55 ? MASK[3] : FUR[4]);
+    const { R } = L, quick = mon.dance > 0 || mon.pet > 0.2;
+    const swish = Math.sin(now / (quick ? 170 : 680)) * (0.25 + mon.pet * 0.45);
+    // A long tapered tail curls around the seated body and lifts its tip while he is petted.
+    const points = [];
+    for (let i = 0; i <= 34; i++) {
+      const t = i / 34, u = 1 - t;
+      const tipX = 0.88 + swish * 0.35, tipY = 0.36 - mon.pet * 0.15 + Math.abs(swish) * 0.08;
+      const x = cx + R * (u * u * 0.42 + 2 * u * t * 1.15 + t * t * tipX);
+      const y = cy + R * (u * u * 0.78 + 2 * u * t * 1.45 + t * t * tipY);
+      points.push([x, y, R * (0.13 - t * 0.045), t]);
+    }
+    // Paint the full outline first, then the full inner fur: no accordion stripes at segment joins.
+    for (const [x, y, rr] of points) ellipse(x, y, rr + 1, rr + 1, MASK[0]);
+    for (const [x, y, rr, t] of points) ellipse(x - 0.5, y - 0.5, rr, rr, MASK[t > 0.7 ? 4 : 3]);
+  }
+
+  function drawCatPart(part, cx, baseY, sx, sy, lean = 0) {
+    const w = Math.round(part.c.width * sx), h = Math.round(part.c.height * sy);
+    g.drawImage(part.c, Math.round(cx + lean - part.o * sx), Math.round(baseY - (part.o + L.R * 1.3) * sy), w, h);
+  }
+
+  function drawEye(ex, ey, er, side) {
+    if (mon.face === 'happy' || mon.pet > 0.45) { arc(ex, ey + 2 * L.s, er * 0.85, FUR[6], true); return; }
+    if (mon.face === 'bleh') { cross(ex, ey, er * 0.7, side); return; }
+    const ry = er * 0.78;
+    if (mon.blink > 0) {
+      arc(ex, ey + 1, er * 0.8, FUR[5], false);
+      return;
+    }
+    ellipse(ex, ey, er + 1, ry + 1, MASK[0]);
+    ellipse(ex, ey, er, ry, '#d8ecf8');
+    const [lx, ly] = mon.look, m = Math.hypot(lx - ex, ly - ey) || 1, ir = Math.max(3, Math.round(er * 0.78));
+    const pxx = ex + ((lx - ex) / m) * Math.max(1, er - ir) * 0.65;
+    const pyy = ey + ((ly - ey) / m) * Math.max(1, ry - ir * 0.7) * 0.5;
+    ellipse(pxx, pyy, ir, ir * 0.92, IRIS[1]);
+    ellipse(pxx, pyy + 1, ir - 1, ir * 0.82, IRIS[4]);
+    ellipse(pxx, pyy + ir * 0.32, ir * 0.65, ir * 0.38, IRIS[6]);
+    ellipse(pxx, pyy, Math.max(1, ir * 0.27), ir * 0.78, '#101828');
+    ellipse(pxx - ir * 0.42, pyy - ir * 0.4, ir * 0.24, ir * 0.24, '#ffffff');
+    g.fillStyle = '#ffffff'; g.fillRect(Math.round(pxx + ir * 0.35), Math.round(pyy + ir * 0.25), 1, 1);
+    // A dark upper lid turns the round highlight into a feline almond shape.
+    g.fillStyle = MASK[0];
+    for (let x = -er; x <= er; x++) {
+      const yy = Math.round(Math.sqrt(Math.max(0, 1 - (x * x) / (er * er))) * ry);
+      g.fillRect(Math.round(ex + x), Math.round(ey - yy), 1, 1);
     }
   }
 
-  function drawMonster(now) {
+  function drawCat(now) {
     const { R, mx, my } = L;
-    if (!body) body = buildBody(R);
-    const cx = mx + mon.sway, cy = my + mon.bob;
-    ellipse(mx, my + R + 3 * L.s, R * 0.95, 3 * L.s, '#2c6020'); // shadow on the grass
+    if (!cat) cat = { body: catSprite(R, 'body'), head: catSprite(R, 'head') };
+    const cx = mx + mon.sway + mon.lean * 0.25, cy = my + mon.bob;
+    const hx = cx + mon.lean * 0.75, hy = cy + mon.pet * R * 0.025;
+    ellipse(mx + mon.lean * 0.15, my + R * 1.31, R * 0.88, 3 * L.s, '#2c6020');
     drawTail(cx, cy, now);
-    // squash/stretch anchored at the bottom
-    const bw = body.c.width * mon.sx, bh = body.c.height * mon.sy;
-    g.drawImage(body.c, Math.round(cx - bw / 2), Math.round(cy + body.c.height - body.o - bh), Math.round(bw), Math.round(bh));
-    // dark front paws; they wave while dancing
-    for (const side of [-1, 1]) {
-      const up = mon.dance > 0 ? Math.round((Math.sin(now / 90 + side) * 4 - 4) * L.s) : 0;
-      ellipse(cx + side * R * 0.42, my + R - 1 + up, R * 0.23, R * 0.14, MASK[0]);
-      ellipse(cx + side * R * 0.42, my + R - 2 + up, R * 0.2, R * 0.11, MASK[3]);
-      ellipse(cx + side * R * 0.42 - 1, my + R - 4 + up, R * 0.1, R * 0.04, MASK[5]);
-    }
-    // whiskers
+    drawCatPart(cat.body, cx, cy + R * 1.3, mon.sx, mon.sy);
+    drawCatPart(cat.head, cx, cy + R * 1.3, mon.sx, mon.sy, mon.lean * 0.75);
+
+    const ey = hy - R * 0.4 * mon.sy, er = Math.round(R * 0.19);
+    for (const side of [-1, 1]) drawEye(hx + side * R * 0.29 * mon.sx, ey, er, side);
+
+    // Two softer whisker pads, a tiny rose nose and a small mouth (not a giant circular maw).
+    const my2 = hy + R * 0.12 * mon.sy;
+    ellipse(hx - R * 0.1 * mon.sx, hy + R * 0.035 * mon.sy, R * 0.17, R * 0.12, MASK[4]);
+    ellipse(hx + R * 0.1 * mon.sx, hy + R * 0.035 * mon.sy, R * 0.17, R * 0.12, MASK[4]);
     for (const side of [-1, 1]) for (const k of [-1, 0, 1]) {
-      for (let i = 0; i < R * 0.55; i++) {
-        g.fillStyle = i > R * 0.4 ? FUR[5] : '#ffffff';
-        g.fillRect(Math.round(cx + side * (R * 0.5 + i)), Math.round(L.mouthY + mon.bob - R * 0.12 + k * 3 * L.s + (i * k) / 6), 1, 1);
+      for (let i = 0; i < R * 0.48; i++) {
+        g.fillStyle = i > R * 0.36 ? FUR[4] : '#fff8e8';
+        g.fillRect(Math.round(hx + side * (R * 0.18 + i) * mon.sx), Math.round(hy + R * 0.035 * mon.sy + k * 2.5 * L.s + (i * k) / 7), 1, 1);
       }
     }
-    // big blue Siamese eyes
-    const ey = cy - R * 0.22, er = Math.round(R * 0.22);
-    for (const side of [-1, 1]) {
-      const ex = cx + side * R * 0.38;
-      if (mon.face === 'happy') { arc(ex, ey + 2 * L.s, er * 0.8, MASK[0], true); continue; }
-      if (mon.face === 'bleh') { cross(ex, ey, er * 0.7, side); continue; }
-      ellipse(ex, ey, er + 1, er + 1, MASK[0]);
-      ellipse(ex, ey, er, er, '#f0f8ff');
-      ellipse(ex, ey + er * 0.25, er * 0.9, er * 0.7, '#d0e0f0'); // shaded lower white
-      if (mon.blink > 0) { ellipse(ex, ey, er + 1, er + 1, MASK[2]); g.fillStyle = MASK[0]; g.fillRect(Math.round(ex - er), Math.round(ey), er * 2 + 1, 1); continue; }
-      const [lx, ly] = mon.look, m = Math.hypot(lx - ex, ly - ey) || 1, ir = Math.max(3, Math.round(er * 0.75));
-      const pxx = ex + ((lx - ex) / m) * (er - ir) * 0.8, pyy = ey + ((ly - ey) / m) * (er - ir) * 0.8;
-      ellipse(pxx, pyy, ir, ir, IRIS[1]);
-      ellipse(pxx, pyy + 1, ir - 1, ir - 1, IRIS[4]);
-      ellipse(pxx, pyy + ir * 0.35, ir * 0.6, ir * 0.4, IRIS[6]);
-      ellipse(pxx, pyy, Math.max(1, ir * 0.3), ir * 0.8, '#101828'); // slit pupil
-      ellipse(pxx - ir * 0.45, pyy - ir * 0.45, ir * 0.25, ir * 0.25, '#ffffff');
-      g.fillStyle = '#ffffff'; g.fillRect(Math.round(pxx + ir * 0.35), Math.round(pyy + ir * 0.3), 1, 1);
+    const ny = hy - R * 0.065 * mon.sy, nw = Math.max(2, Math.round(R * 0.07));
+    for (let i = 0; i <= nw; i++) {
+      g.fillStyle = i ? PINK[3] : PINK[5];
+      g.fillRect(Math.round(hx - nw + i), Math.round(ny + i), (nw - i) * 2 + 1, 1);
     }
-    // little pink nose
-    const ny = L.mouthY + mon.bob - R * 0.2, nw = Math.max(2, Math.round(R * 0.09));
-    for (let i = 0; i <= nw; i++) { g.fillStyle = i ? PINK[4] : PINK[6]; g.fillRect(Math.round(cx - nw + i), Math.round(ny + i), (nw - i) * 2 + 1, 1); }
-    drawMouth(cx, L.mouthY + mon.bob, now);
+    drawMouth(hx, my2, now);
   }
 
-  function arc(cx, cy, r, color, up) { // ^ shaped happy eye
+  function arc(cx, cy, r, color, up) { // curved happy eyelid or cat mouth
     g.fillStyle = color;
     for (let x = -Math.round(r); x <= Math.round(r); x++) {
-      const y = Math.round(Math.sqrt(Math.max(0, r * r - x * x)) * 0.7);
+      const y = Math.round(Math.sqrt(Math.max(0, r * r - x * x)) * 0.55);
       g.fillRect(Math.round(cx + x), Math.round(cy - (up ? y : -y)), 1, 2);
     }
   }
   function cross(cx, cy, r, side) { // > < squint
-    g.fillStyle = C.ink;
+    g.fillStyle = FUR[6];
     for (let i = -Math.round(r); i <= Math.round(r); i++) {
       const x = Math.round(cx + side * (Math.abs(i) - r * 0.5));
       g.fillRect(x, Math.round(cy + i), 2, 1);
@@ -251,27 +297,29 @@
   }
 
   function drawMouth(cx, cy, now) {
-    const { R } = L, w = R * 0.42;
+    const { R } = L, w = R * 0.3;
     if (mon.face === 'bleh') { // wavy frown + tongue out
-      g.fillStyle = '#580000';
+      g.fillStyle = '#58252c';
       for (let x = -Math.round(w); x <= Math.round(w); x++) g.fillRect(Math.round(cx + x), Math.round(cy + Math.sin(x * 0.8 + now / 60) * 1.2), 1, 2);
-      ellipse(cx + Math.sin(now / 70) * 2, cy + 5 * L.s, R * 0.14, R * 0.16, PINK[4]);
-      g.fillStyle = '#a8006c'; g.fillRect(Math.round(cx + Math.sin(now / 70) * 2), Math.round(cy + 2), 1, Math.round(R * 0.2));
+      ellipse(cx + Math.sin(now / 70) * 2, cy + 5 * L.s, R * 0.12, R * 0.14, PINK[4]);
+      g.fillStyle = '#a8006c'; g.fillRect(Math.round(cx + Math.sin(now / 70) * 2), Math.round(cy + 2), 1, Math.round(R * 0.16));
       return;
     }
     const open = mon.mouth;
-    if (open < 0.12) { // cat mouth: a little "w"
+    if (open < 0.12) { // the little "w" of a relaxed cat
       arc(cx - w * 0.3, cy - 3, w * 0.3, MASK[0], false); arc(cx + w * 0.3, cy - 3, w * 0.3, MASK[0], false); return;
     }
-    const ry = Math.max(2, R * 0.34 * open);
+    const ry = Math.max(2, R * 0.27 * open);
     ellipse(cx, cy, w + 1, ry + 1, MASK[0]);
-    ellipse(cx, cy, w, ry, '#580000');
+    ellipse(cx, cy, w, ry, '#58252c');
     ellipse(cx, cy + ry * 0.55, w * 0.62, ry * 0.42, PINK[3]);
     ellipse(cx, cy + ry * 0.5, w * 0.45, ry * 0.25, PINK[5]);
-    g.fillStyle = '#ffffff'; // two little cat fangs
-    const tw = Math.max(2, Math.round(R * 0.08)), th = Math.max(2, Math.round(ry * 0.35));
-    g.fillRect(Math.round(cx - w * 0.5), Math.round(cy - ry + 1), tw, th);
-    g.fillRect(Math.round(cx + w * 0.5 - tw), Math.round(cy - ry + 1), tw, th);
+    if (open > 0.55) {
+      g.fillStyle = '#fff8e8';
+      const tw = Math.max(1, Math.round(R * 0.045)), th = Math.max(1, Math.round(ry * 0.25));
+      g.fillRect(Math.round(cx - w * 0.5), Math.round(cy - ry + 1), tw, th);
+      g.fillRect(Math.round(cx + w * 0.5 - tw), Math.round(cy - ry + 1), tw, th);
+    }
   }
 
   // ---------- thought bubble (trail rises from the top of his head) ----------
@@ -282,8 +330,8 @@
       const ex = pass === 0 ? 1 : 0, dy = pass === 2 ? -br * k * 0.12 : 0, sk = pass === 2 ? 0.86 : 1;
       ellipse(bx + ox * br, by + oy * br + dy, br * k * sk + ex, br * k * 0.85 * sk + ex, ['#6878a8', '#c8d8f0', '#ffffff'][pass]);
     }
-    // trail of little bubbles down to the monster's head
-    const hx = mx + R * 0.1, hy = my - R - 4;
+    // trail of little bubbles down to the cat's ears
+    const hx = mx + R * 0.1, hy = my - R * 1.35;
     for (const [k, rr] of [[0.3, 2], [0.6, 3]]) {
       const tx = hx + (bx - hx) * k, ty = hy + (by + br - hy) * (k + 0.06);
       ellipse(tx, ty, rr * L.s + 1, rr * L.s + 1, '#6878a8'); ellipse(tx, ty, rr * L.s, rr * L.s, '#ffffff');
@@ -358,19 +406,76 @@
     foods = round.foods.map((f, slot) => ({ ...f, slot, x: 0, y: 0, mode: 'home', scale: 0, anim: null, born: performance.now() + slot * 90 }));
     foods.forEach(f => { [f.x, f.y] = home(f); });
     busy = false; idleSince = performance.now();
-    mon.face = 'normal'; mon.mouthTo = 0.25;
+    mon.face = 'normal'; mon.mouthTo = 0.05;
     setTimeout(() => Juice.sfx('pop', { pitch: 1.3, volume: 0.6 }), 120);
   }
 
   function animate(f, to, dur, ease, done) { f.anim = { from: [f.x, f.y], to, t: 0, dur, ease, done }; }
 
   const toPx = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / px.P, (e.clientY - r.top) / px.P]; };
-  let drag = null;
+  let drag = null, pet = null, purr = null, purrContext = null;
+
+  // A quiet two-tone rumble, amplitude-modulated like a purr. It exists only while a finger is on Homero.
+  function startPurr() {
+    if (purr || Juice.muted) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    purrContext = purrContext || new AC();
+    const ac = purrContext, t = ac.currentTime;
+    if (ac.state === 'suspended') ac.resume();
+    const out = ac.createGain(), tremolo = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.linearRampToValueAtTime(0.035, t + 0.09);
+    tremolo.gain.value = 0.68;
+    lfo.frequency.value = 23;
+    depth.gain.value = 0.28;
+    lfo.connect(depth); depth.connect(tremolo.gain);
+    const low = ac.createOscillator(), high = ac.createOscillator(), highGain = ac.createGain();
+    low.type = 'triangle'; low.frequency.value = 82;
+    high.type = 'sine'; high.frequency.value = 164; highGain.gain.value = 0.25;
+    low.connect(tremolo); high.connect(highGain); highGain.connect(tremolo);
+    tremolo.connect(out); out.connect(ac.destination);
+    low.start(t); high.start(t); lfo.start(t);
+    purr = { out, nodes: [low, high, lfo] };
+  }
+
+  function stopPurr() {
+    if (!purr) return;
+    const current = purr, t = purrContext.currentTime;
+    purr = null;
+    current.out.gain.cancelScheduledValues(t);
+    current.out.gain.setValueAtTime(Math.max(0.0001, current.out.gain.value), t);
+    current.out.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    for (const node of current.nodes) node.stop(t + 0.14);
+  }
+
+  function endPet() {
+    if (!pet) return;
+    pet = null;
+    mon.petTo = 0; mon.leanTo = 0;
+    stopPurr();
+  }
+
+  const catHit = (x, y) => {
+    const head = ((x - L.mx) / (L.R * 0.95)) ** 2 + ((y - (L.my - L.R * 0.25)) / (L.R * 1.1)) ** 2 < 1;
+    const torso = ((x - L.mx) / (L.R * 0.85)) ** 2 + ((y - (L.my + L.R * 0.62)) / (L.R * 0.78)) ** 2 < 1;
+    return y < L.ground && (head || torso);
+  };
+
   cv.addEventListener('pointerdown', e => {
-    if (busy || drag) return;
+    if (busy || drag || pet) return;
     const [x, y] = toPx(e);
-    if (y < L.ground - foodR() * 2.2) { // pet Homero: he meows and wiggles
-      if (Math.hypot(x - L.mx, y - L.my) < L.R) { Juice.sfx('meow', { pitch: 0.9 + Math.random() * 0.4 }); mon.sx = 1.1; mon.sy = 0.9; hearts.push({ x: L.mx, y: L.my - L.R, t: 0 }); }
+    if (y < L.ground - foodR() * 2.2) {
+      if (catHit(x, y)) {
+        cv.setPointerCapture(e.pointerId);
+        pet = { id: e.pointerId, x, y, distance: 0 };
+        mon.petTo = 1; mon.leanTo = Math.max(-4 * L.s, Math.min(4 * L.s, (x - L.mx) * 0.08));
+        mon.blink = 0.28; mon.sx = 1.04; mon.sy = 0.96;
+        Juice.sfx('meow', { pitch: 1.15 + Math.random() * 0.15, volume: 0.32 });
+        startPurr(); Juice.haptic('light');
+        hearts.push({ x, y: y - L.R * 0.25, t: 0 });
+        idleSince = performance.now();
+      }
       return;
     }
     // whole column under a food is its hit area: huge targets for little fingers
@@ -383,12 +488,32 @@
     idleSince = performance.now();
   });
   cv.addEventListener('pointermove', e => {
+    if (pet && e.pointerId === pet.id) {
+      const [x, y] = toPx(e);
+      if (catHit(x, y)) {
+        startPurr();
+        pet.distance += Math.hypot(x - pet.x, y - pet.y);
+        mon.leanTo = Math.max(-4 * L.s, Math.min(4 * L.s, (x - L.mx) * 0.08));
+        if (pet.distance > L.R * 0.45) {
+          pet.distance = 0;
+          hearts.push({ x, y: y - L.R * 0.2, t: 0 });
+          mon.sx = 1.035; mon.sy = 0.965;
+        }
+      } else {
+        mon.leanTo = 0;
+        stopPurr();
+      }
+      pet.x = x; pet.y = y;
+      idleSince = performance.now();
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     const [x, y] = toPx(e);
     drag.moved = Math.max(drag.moved, Math.hypot(x - drag.x0, y - drag.y0));
     drag.f.x = x + drag.dx * 0.5; drag.f.y = y + drag.dy * 0.5 - 6 * L.s; // lift it above the finger
   });
   const release = e => {
+    if (pet && e.pointerId === pet.id) { endPet(); return; }
     if (!drag || e.pointerId !== drag.id) return;
     const { f, moved } = drag;
     drag = null;
@@ -398,7 +523,10 @@
     else goHome(f);
   };
   cv.addEventListener('pointerup', release);
-  cv.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) { const f = drag.f; drag = null; goHome(f); } });
+  cv.addEventListener('pointercancel', e => {
+    if (pet && e.pointerId === pet.id) endPet();
+    if (drag && e.pointerId === drag.id) { const f = drag.f; drag = null; goHome(f); }
+  });
 
   function goHome(f) {
     f.mode = 'back';
@@ -407,6 +535,7 @@
 
   // Bring the food to the mouth, then eat it or spit it back.
   function offer(f) {
+    endPet();
     busy = true;
     f.mode = 'fly';
     mon.mouthTo = 1;
@@ -471,9 +600,11 @@
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    // monster motion
+    // cat motion: soft squash, a contented lean, and a tail that moves faster during pats
     mon.mouth += (mon.mouthTo - mon.mouth) * Math.min(1, dt * 18);
     mon.sx += (1 - mon.sx) * Math.min(1, dt * 10); mon.sy += (1 - mon.sy) * Math.min(1, dt * 10);
+    mon.pet += (mon.petTo - mon.pet) * Math.min(1, dt * (mon.petTo > mon.pet ? 10 : 4));
+    mon.lean += (mon.leanTo - mon.lean) * Math.min(1, dt * 12);
     if (mon.dance > 0) {
       mon.dance -= dt;
       mon.sway = Math.round(Math.sin(now / 120) * 4 * L.s);
@@ -489,14 +620,17 @@
     }
     if ((mon.nextBlink -= dt) <= 0) { mon.blink = 0.12; mon.nextBlink = 2 + Math.random() * 3; }
     mon.blink = Math.max(0, mon.blink - dt);
-    // open wide when a food comes near; eyes follow the held food (or the thought bubble)
+    // open wide when a food comes near; eyes follow the held food, a patting finger, or the thought bubble
     const held = drag && drag.f;
-    if (held && !busy) {
+    if (pet) {
+      mon.mouthTo = 0.04;
+      mon.look = [pet.x, pet.y];
+    } else if (held && !busy) {
       const d = Math.hypot(held.x - L.mx, held.y - L.mouthY);
       mon.mouthTo = d < L.R * 2.2 ? 1 : 0.45;
       mon.look = [held.x, held.y];
     } else if (!busy) {
-      mon.mouthTo = 0.25;
+      mon.mouthTo = 0.05;
       mon.look = (now / 2500 | 0) % 2 ? [L.bx, L.by] : [L.mx, L.foodY];
     } else if (foods.some(o => o.mode === 'fly' || o.mode === 'back')) {
       const o = foods.find(o => o.mode === 'fly' || o.mode === 'back');
@@ -519,7 +653,7 @@
     // draw
     background(now);
     drawBubble(now);
-    drawMonster(now);
+    drawCat(now);
     const r = foodR(), idle = !busy && !drag && now - idleSince > 6000;
     for (const f of foods) {
       if (f.mode === 'eaten' || f === held) continue;
