@@ -1056,8 +1056,32 @@
    "title_es": "Pueblo Callado",
    "updated_at": "2026-12-29T19:16:34.919295",
    "version": 9
+  },
+  {
+   "accent_bottom": "#004040",
+   "accent_top": "#200058",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Flip the power grid, fight patrol bots and bring six rooftop relays online.",
+   "description_es": "Cambia la corriente, combate a los robots y activa seis antenas en las azoteas.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "ad3c797a3d7ca77f9c4d36321054cc745306e9943242fdaf4b33683083ab50b3",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/night-relay.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/night-relay/index.html",
+   "poster_style": "TAP",
+   "slug": "night-relay",
+   "source_url": "",
+   "status": "verified",
+   "tags": "roguelike,strategy,rpg",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/night-relay/poster.png?v=2b2d1cac08",
+   "title": "Night Relay",
+   "title_es": "Relevo nocturno",
+   "updated_at": "2026-12-31T18:55:00.250819",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-29T19:16:34+00:00",
- "sha256": "85b97d569f6404d35abf9326890b4501c5c8b5e330c39b352440e4db592dca2d"
+ "generated_at": "2026-12-31T18:55:05+00:00",
+ "sha256": "7bc68d0a2101fd795dd1755d55b604d94a3704c8f47cf2108ea0bb1655e17c41"
 }
