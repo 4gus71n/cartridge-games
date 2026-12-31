@@ -1,0 +1,22 @@
+{
+  "slug": "salvador-goes-home",
+  "version": 1,
+  "title": "Salvador Goes Home",
+  "title_es": "Salvador vuelve a casa",
+  "description": "Walk with Homero, match six treasures, open the gate and reach Mum and Dad's car.",
+  "description_es": "Camina con Homero, empareja seis tesoros, abre la puerta y llega al coche de mamá y papá.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "kids",
+    "adventure",
+    "numbers",
+    "letters",
+    "colors",
+    "pixel"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#102B26",
+  "accent_bottom": "#F8B800"
+}

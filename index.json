@@ -689,6 +689,34 @@
       "updated_at": "2026-12-27T13:37:37+00:00"
     },
     {
+      "slug": "salvador-goes-home",
+      "version": 1,
+      "title": "Salvador Goes Home",
+      "title_es": "Salvador vuelve a casa",
+      "description": "Walk with Homero, match six treasures, open the gate and reach Mum and Dad's car.",
+      "description_es": "Camina con Homero, empareja seis tesoros, abre la puerta y llega al coche de mamá y papá.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "kids",
+        "adventure",
+        "numbers",
+        "letters",
+        "colors",
+        "pixel"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#102B26",
+      "accent_bottom": "#F8B800",
+      "play_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/salvador-goes-home.zip",
+      "package_sha256": "ee0e175e7b2180923053f7091f0aa80ef3bce53621c33833dea5762b6b795226",
+      "package_bytes": 29566,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/poster.png?v=67e5dfaf12",
+      "updated_at": "2026-12-31T23:18:58+00:00"
+    },
+    {
       "slug": "scavenger",
       "version": 1,
       "title": "Scavenger Protocol",
