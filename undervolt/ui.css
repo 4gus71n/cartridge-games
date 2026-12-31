@@ -1,0 +1,33 @@
+body { container-type:size; display:grid; place-items:center; --accent:#00e8d8; }
+main { width:min(100cqw, (100cqh - 192px)*9/var(--rows,11), 620px); }
+#goal { color:#f8b800; text-align:center; height:26px; }
+button { border:0; background:black; color:white; font:inherit; cursor:pointer; min-height:48px; min-width:48px; padding:0 3px; }
+button:active { color:var(--accent); transform:translateY(2px); }
+button:disabled { color:#7c7c7c; }
+header,footer,.row { display:flex; gap:5px; align-items:center; justify-content:space-between; }
+header { padding-left:12%; height:56px; }
+#stats { flex:1; text-align:left; }
+#stats i { display:block; height:6px; margin-top:3px; background:#1c1c1c; }
+#stats i:before { content:''; display:block; width:var(--value); height:100%; background:#58d854; }
+#stats #energy:before { background:var(--accent); }
+#floor { text-align:right; color:var(--accent); }
+#help { font-size:24px; }
+#view { position:relative; border-block:2px solid var(--accent); }
+#scene { width:100%; display:block; touch-action:none; }
+#mini { position:absolute; top:4px; right:4px; width:14%; opacity:.8; pointer-events:none; }
+#log { display:grid; place-items:center; height:50px; text-align:center; color:#fce0a8; }
+footer button { flex:1; border:2px solid #7c7c7c; font-size:clamp(11px,3.2vw,16px); padding:0; }
+#burst,#action { border-color:var(--accent); }
+.overlay { background:rgba(0,0,0,.8); padding:8px; overflow-y:auto; justify-content:safe center; }
+.panel { width:min(96%,430px); padding:14px; display:grid; gap:10px; border-color:var(--accent); }
+.panel h2 { font-size:24px; }
+.panel p { margin:auto; line-height:1.35; white-space:pre-line; }
+.panel button { border:2px solid #7c7c7c; }
+.panel .primary { background:var(--accent); color:black; border:none; }
+.row button { flex:1; }
+.art { display:block; width:100%; }
+.map { width:min(100%,48vh); margin:auto; }
+.item { display:flex; align-items:center; justify-content:space-around; }
+.item canvas { width:38px; }
+@media(max-width:410px),(max-height:710px) { body,.panel p { font-size:14px; } }
+@media(max-width:335px) { body,.panel p { font-size:12px; } }

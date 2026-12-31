@@ -1,0 +1,19 @@
+{
+  "slug": "undervolt",
+  "version": 1,
+  "title": "Undervolt",
+  "title_es": "Undervolt",
+  "description": "Descend beneath a neon city, raid hidden clinics and cut power to three machine lords.",
+  "description_es": "Baja bajo la ciudad de neón, explora clínicas secretas y derrota a tres jefes mecánicos.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "roguelike",
+    "rpg",
+    "adventure"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#200058",
+  "accent_bottom": "#004040"
+}

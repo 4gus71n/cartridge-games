@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Undervolt</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<link rel="stylesheet" href="ui.css">
+<body>
+<main hidden>
+  <header><button id="stats"><span id="hp"></span><i id="life"></i><i id="energy"></i></button><span id="floor"></span><button id="help">?</button></header>
+  <aside id="goal"></aside>
+  <div id="view"><canvas width="144" height="176" id="scene"></canvas><canvas width="27" height="36" id="mini"></canvas></div>
+  <div id="log" aria-live="polite"></div>
+  <footer><button id="bag"></button><button id="burst"></button><button id="action"></button><button id="scan"></button><button id="map"></button></footer>
+</main>
+<section class="overlay"><div class="panel" id="menu"></div></section>
+<script src="juice.js"></script><script src="pixel.js"></script><script src="logic.js"></script>
+<script src="art.js"></script><script src="game.js"></script>
+</body></html>
