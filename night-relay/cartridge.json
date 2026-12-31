@@ -1,0 +1,19 @@
+{
+  "slug": "night-relay",
+  "version": 1,
+  "title": "Night Relay",
+  "title_es": "Relevo nocturno",
+  "description": "Flip the power grid, fight patrol bots and bring six rooftop relays online.",
+  "description_es": "Cambia la corriente, combate a los robots y activa seis antenas en las azoteas.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "roguelike",
+    "strategy",
+    "rpg"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#200058",
+  "accent_bottom": "#004040"
+}

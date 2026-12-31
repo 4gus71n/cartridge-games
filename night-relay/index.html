@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Night Relay</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+body { display:grid; place-items:center; container-type:size; }
+main { width:min(100cqw, (100cqh - 180px)*7/9, 580px); text-align:center; }
+header,nav,aside { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+header { padding:0 6px 0 12%; }
+header .btn { font-size:22px; }
+aside { padding:5px; color:var(--accent); }
+#hp { color:#b8f8b8; background:#000; padding:3px; }
+canvas { display:block; width:100%; touch-action:none; }
+#city { position:fixed; top:0; left:0; height:100%; z-index:-1; }
+body { isolation:isolate; }
+#log { height:46px; display:grid; place-items:center; color:#fce0a8; }
+nav { padding:0 8px 6px 4px; }
+.btn { padding:0 5px; cursor:pointer; }
+nav button { flex:1; }
+.overlay { padding:10px; overflow:auto; justify-content:safe center; }
+.panel { width:min(95%,420px); padding:20px 14px; display:grid; gap:14px; justify-items:center; }
+.panel button { width:90%; }
+.panel p { line-height:1.35; white-space:pre-line; }
+.panel h2 { font-size:24px; }
+.panel nav { width:100%; }
+#banner { width:100%; }
+@media(max-width:370px),(max-height:665px) { main,.btn,.panel p { font-size:14px; } }
+</style>
+<body>
+<canvas id="city" width="154" height="300"></canvas>
+<main>
+  <header><span id="level"></span><span id="hp"></span><button class="btn ghost" id="help">?</button></header>
+  <aside><span id="grid"></span><span id="goal"></span></aside>
+  <canvas id="board" width="112" height="144"></canvas>
+  <div id="log" aria-live="polite"></div>
+  <nav><button class="btn" id="flip"></button><button class="btn ghost" id="heal"></button><button class="btn ghost" id="wait"></button></nav>
+</main>
+<section class="overlay" id="overlay"><div class="panel" id="panel"></div></section>
+<script src="juice.js"></script><script src="pixel.js"></script><script src="logic.js"></script><script src="game.js"></script>
+</body></html>
