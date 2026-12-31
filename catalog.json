@@ -1080,8 +1080,32 @@
    "title_es": "Relevo nocturno",
    "updated_at": "2026-12-31T18:55:00.250819",
    "version": 1
+  },
+  {
+   "accent_bottom": "#004040",
+   "accent_top": "#200058",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Descend beneath a neon city, raid hidden clinics and cut power to three machine lords.",
+   "description_es": "Baja bajo la ciudad de neón, explora clínicas secretas y derrota a tres jefes mecánicos.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "2f6532167d799660f6278a12377688f5a31dd4d3242252d7e0781d0fbfa18764",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/undervolt.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/undervolt/index.html",
+   "poster_style": "TAP",
+   "slug": "undervolt",
+   "source_url": "",
+   "status": "verified",
+   "tags": "roguelike,rpg,adventure",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/undervolt/poster.png?v=75c7d319d2",
+   "title": "Undervolt",
+   "title_es": "Undervolt",
+   "updated_at": "2026-12-31T19:49:41.527640",
+   "version": 1
   }
  ],
- "generated_at": "2026-12-31T18:55:05+00:00",
- "sha256": "7bc68d0a2101fd795dd1755d55b604d94a3704c8f47cf2108ea0bb1655e17c41"
+ "generated_at": "2026-12-31T19:49:45+00:00",
+ "sha256": "14994ac9869acff6b7aeaf0e9da7ebd6e6f91d957332fd26bdf9313b8afb742c"
 }
