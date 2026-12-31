@@ -966,11 +966,11 @@
    "accent_top": "#101830",
    "author": "Cartridge Studio",
    "bundled": false,
-   "description": "Feed Homero the Siamese cat the food he's dreaming of. For little ones.",
-   "description_es": "Dale a Homero, el gato siamés, la comida que está soñando. Para los más chicos.",
+   "description": "Feed and pet Homero the Siamese cat. For little ones.",
+   "description_es": "Dale de comer y acaricia a Homero, el gato siamés. Para los más chicos.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "22a25642526839f5c812cac3a9228b9f17aaefa810fc28b4da61ed086e127739",
+   "package_sha256": "b8a5aa8fe0bde7b748c869dd28ce9b0154d3b45581d6bace36dbc197eab719ba",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/feed-homero.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/feed-homero/index.html",
    "poster_style": "TAP",
@@ -979,10 +979,10 @@
    "status": "verified",
    "tags": "kids,toddler,colors,shapes,cat",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=5b239e8f18",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/feed-homero/poster.png?v=cc68ca8e4d",
    "title": "Feed Homero",
    "title_es": "Dale de comer a Homero",
-   "updated_at": "2026-12-27T13:31:17.165715",
+   "updated_at": "2026-12-31T23:32:33.144543",
    "version": 1
   },
   {
@@ -1130,6 +1130,6 @@
    "version": 1
   }
  ],
- "generated_at": "2026-12-31T23:19:13+00:00",
- "sha256": "cc65cd2dba9c9c80eaceca6f2282a624cf0fcc2f767525bddc42fa0bb93082c2"
+ "generated_at": "2026-12-31T23:32:41+00:00",
+ "sha256": "c15ca767a6b9618bc8da1589a18d230067c8d500c1a1e16bed5e88309ad2baa3"
 }
