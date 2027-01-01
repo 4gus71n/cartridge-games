@@ -1152,8 +1152,32 @@
    "title_es": "Ring Rumble",
    "updated_at": "2027-01-01T23:46:05.884692",
    "version": 1
+  },
+  {
+   "accent_bottom": "#a8006c",
+   "accent_top": "#200058",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "You fell asleep in a mall massage chair. Now it's locked. Point, click, get out.",
+   "description_es": "Te dormiste en un sillón masajeador del mall. Ahora está cerrado. Apuntá, tocá y escapá.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "b23a948f35f2577b450123f516bc4439cd3c6aab7d5c3833bfe9f146581ab6b3",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/closing-time.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/closing-time/index.html",
+   "poster_style": "TAP",
+   "slug": "closing-time",
+   "source_url": "",
+   "status": "verified",
+   "tags": "adventure,point-and-click,puzzle,story",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/closing-time/poster.png?v=39fb8ad218",
+   "title": "Closing Time",
+   "title_es": "Hora de Cierre",
+   "updated_at": "2027-01-01T23:53:24.810506",
+   "version": 1
   }
  ],
- "generated_at": "2027-01-01T23:46:05+00:00",
- "sha256": "689e3f03d6fa44f94e053979dbc51c7d71a264738edf87e4a9c116b647b8be79"
+ "generated_at": "2027-01-01T23:54:30+00:00",
+ "sha256": "7ac8989271038c1cbf13c67afe18a76e4d024e6b2e718ddd625da2df85892ecb"
 }
