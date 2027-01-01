@@ -1128,8 +1128,32 @@
    "title_es": "Salvador vuelve a casa",
    "updated_at": "2027-01-01T23:08:36.720061",
    "version": 1
+  },
+  {
+   "accent_bottom": "#e45c10",
+   "accent_top": "#005800",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "12 drop in, 1 walks out. Loot, fight and outrun the closing ring.",
+   "description_es": "Caen 12, sale 1. Junta armas, pelea y escapa del anillo que se cierra.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "014057ffc87cdfdee4a6eff1a3b586273ef7b2d5f6646e43511ff610848c85f3",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/ring-rumble.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/ring-rumble/index.html",
+   "poster_style": "TAP",
+   "slug": "ring-rumble",
+   "source_url": "",
+   "status": "verified",
+   "tags": "action,shooter,battle-royale",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/ring-rumble/poster.png?v=c0b1f77404",
+   "title": "Ring Rumble",
+   "title_es": "Ring Rumble",
+   "updated_at": "2027-01-01T23:46:05.884692",
+   "version": 1
   }
  ],
- "generated_at": "2027-01-01T23:08:36+00:00",
- "sha256": "108d2272fdb41e7174196bb79f0fcb33ebd7c1babfea5cfcd7838c17d91396d0"
+ "generated_at": "2027-01-01T23:46:05+00:00",
+ "sha256": "689e3f03d6fa44f94e053979dbc51c7d71a264738edf87e4a9c116b647b8be79"
 }
