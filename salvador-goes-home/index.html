@@ -3,62 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#102b26">
+<meta name="theme-color" content="#161a4a">
 <title>Salvador Goes Home</title>
 <link rel="stylesheet" href="juice.css">
 <link rel="stylesheet" href="pixel.css">
 <style>
-  :root { --accent: #f8b800; --bg: #102b26; --panel: #102b26; --text: #fcfcfc; --muted: #b8f8b8; }
-  html, body { overflow: hidden; background: #102b26; }
+  :root { --accent: #f5b52c; --bg: #161a4a; --text: #fffdf0; --muted: #b8d4ff; --rim: #f0cf8a; --edge: #1a1238; --win: linear-gradient(#4668c4, #2a3f94 35%, #1c2468); }
+  html, body { overflow: hidden; background: #123f3a; }
   body { font-family: 'Cartridge Pixel', monospace; }
-  #app { position: fixed; inset: 0; overflow: hidden; background: #102b26; }
+  #app { position: fixed; inset: 0; overflow: hidden; }
   #stage { position: absolute; inset: 70px 0 104px; touch-action: none; }
   #game { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; }
-  #topbar { position: absolute; z-index: 5; inset: 0 0 auto; min-height: 70px; display: flex; align-items: center;
-    gap: 7px; padding: 8px 10px; background: #102b26; border-bottom: 3px solid #005800; }
-  #brand { color: #fce0a8; font-size: 16px; line-height: 1.2; flex: 1; white-space: nowrap; }
-  #countBox { min-width: 55px; text-align: center; color: #b8f8b8; font-size: 10px; line-height: 1.25; }
-  #count { display: block; color: #fcfcfc; font-size: 24px; }
-  .topbtn { min-width: 48px; width: 48px; min-height: 48px; height: 48px; padding: 0; font-size: 16px; }
-  #mute { font-size: 28px; }
-  #bottom { position: absolute; z-index: 5; inset: auto 0 0; min-height: 104px; display: flex; align-items: center;
-    gap: 7px; padding: 9px 9px 10px; background: #102b26; border-top: 3px solid #005800; }
+  /* Blue windows with a gilded rim, as in 16-bit adventures. */
+  #topbar, #bottom, #toast, #finish .panel, .btn, .btn.ghost { background: var(--win); border: 3px solid var(--rim); border-radius: 8px;
+    box-shadow: 0 0 0 3px var(--edge), inset 0 0 0 2px var(--edge); color: var(--text); text-shadow: 2px 2px 0 var(--edge); }
+  #topbar { position: absolute; z-index: 5; inset: 3px 3px auto; height: 64px; display: flex; align-items: center; gap: 9px; padding: 0 10px 0 14px; }
+  #brand { color: #ffe27a; font-size: 16px; line-height: 1.2; flex: 1; white-space: nowrap; }
+  #countBox { min-width: 55px; text-align: center; color: var(--muted); font-size: 8px; line-height: 1.25; }
+  #count { display: block; color: var(--text); font-size: 24px; }
+  .topbtn { min-width: 44px; width: 44px; min-height: 44px; height: 44px; padding: 0; font-size: 16px; }
+  #mute { font-size: 24px; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--edge), inset 0 0 0 2px var(--edge); filter: brightness(1.2); }
+  #bottom { position: absolute; z-index: 5; inset: auto 3px 3px; height: 98px; display: flex; align-items: center; gap: 8px; padding: 0 9px; }
   #satchel { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1; min-width: 0; }
-  .slot { position: relative; width: 44px; min-width: 38px; height: 62px; min-height: 56px; padding: 3px 0 0;
-    background: #071b18; color: #7c7c7c; border: 2px solid #285548; box-shadow: 3px 3px 0 #003800;
-    font-family: inherit; font-size: 24px; line-height: 38px; }
-  .slot[data-kind="key"] { line-height: 42px; }
-  .slot.held { color: #fcfcfc; background: #244438; border-color: var(--slot-color, #f8b800); }
-  .slot.done { color: #b8f8b8; border-color: #58d854; background: #17452a; }
-  .slot.done::after { content: '✓'; position: absolute; right: 1px; top: -5px; color: #fcfcfc; font-size: 16px; }
-  .slot:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #003800; }
-  .slot .minikey { transform: scale(.8); }
-  #guide { flex: 0 0 83px; min-width: 78px; min-height: 66px; padding: 4px 3px; font-size: 12px; line-height: 1.1;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fce0a8; }
-  #guide .guideIcon { display: flex; align-items: center; gap: 5px; color: #503000; font-size: 22px; line-height: 1; }
-  #guide .guideArrow { font-size: 26px; }
-  #toast { position: absolute; z-index: 6; left: 50%; bottom: 116px; transform: translateX(-50%); max-width: calc(100% - 30px);
-    padding: 8px 12px; background: #071b18; color: #fcfcfc; border: 2px solid #fce0a8; box-shadow: 4px 4px 0 #003800;
-    font-size: 14px; line-height: 1.3; text-align: center; pointer-events: none; white-space: normal; }
-  #finish { z-index: 20; background: rgba(7,27,24,.94); }
-  #finish .panel { width: min(92%, 420px); padding: 28px 20px 24px; background: #102b26; border: 4px solid #fce0a8;
-    box-shadow: 8px 8px 0 #005800; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  #finish h1 { margin: 0; color: #fce0a8; font-size: 32px; line-height: 1.25; text-align: center; }
-  #finishArt { width: 160px; height: 100px; image-rendering: pixelated; }
-  #finishText { margin: 0; max-width: 320px; color: #fcfcfc; font-size: 16px; line-height: 1.5; text-align: center; }
+  .slot { position: relative; flex: 1 1 0; max-width: 64px; min-width: 0; height: 62px; padding: 0; display: grid; place-items: center;
+    background: #141a50; border: 2px solid #5b78cc; border-radius: 6px; }
+  .slot canvas { width: 100%; max-width: 52px; image-rendering: pixelated; opacity: .5; }
+  .slot.held { background: #4a5fc0; border-color: #ffe27a; box-shadow: 0 0 0 2px #ffe27a; }
+  .slot.done { background: #1c6a52; border-color: #94e574; } .slot.held canvas, .slot.done canvas { opacity: 1; }
+  .slot.done::after { content: '\e00e'; font-family: 'Cartridge Pixel', monospace; position: absolute; right: -2px; top: -6px; color: #d8ffb0; font-size: 16px; text-shadow: 2px 2px 0 var(--edge), -1px -1px 0 var(--edge); }
+  .slot:active { transform: translateY(2px); }
+  #guide { flex: 0 0 86px; min-width: 78px; height: 74px; padding: 2px; font-size: 8px; line-height: 1.1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: linear-gradient(#ffdf8a, #f0a63c 60%, #c86a28); }
+  #guideCat { width: 54px; height: 45px; image-rendering: pixelated; }
+  #toast { position: absolute; z-index: 6; left: 50%; bottom: 118px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 30px);
+    padding: 11px 15px; font-size: 16px; line-height: 1.3; text-align: center; pointer-events: none; }
+  #finish { z-index: 20; background: rgba(18,16,56,.72); }
+  #finish .panel { width: min(92%, 420px); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  #finish h1 { margin: 0; color: #ffe27a; font-size: 32px; line-height: 1.25; text-align: center; }
+  #finishArt { width: 264px; height: 148px; image-rendering: pixelated; border: 3px solid var(--rim); border-radius: 6px; }
+  #finishText { margin: 0; max-width: 320px; font-size: 16px; line-height: 1.5; text-align: center; }
   #again { min-width: 190px; min-height: 56px; font-size: 16px; }
   #live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-  .keyShape { position: relative; display: inline-block; width: 25px; height: 31px; vertical-align: middle; }
-  .keyShape::before { content: ''; position: absolute; left: 2px; top: 1px; width: 12px; height: 12px;
-    border: 4px solid currentColor; border-radius: 50%; }
-  .keyShape::after { content: ''; position: absolute; left: 17px; top: 13px; width: 5px; height: 15px;
-    background: currentColor; box-shadow: 5px 7px 0 currentColor, 5px 12px 0 currentColor; }
-  .gold { --slot-color: #f8b800; color: #f8b800; } .red { --slot-color: #f83800; color: #f87878; }
-  .orange { --slot-color: #e45c10; color: #fca044; } .sky { --slot-color: #3cbcfc; color: #3cbcfc; }
-  .lilac { --slot-color: #9878f8; color: #9878f8; } .green { --slot-color: #58d854; color: #58d854; }
   @media (max-width: 380px) { #brand { display: none; } #topbar { justify-content: flex-end; } }
-  @media (min-width: 600px) { #topbar { padding-left: 22px; padding-right: 22px; } #bottom { padding-left: 22px; padding-right: 22px; }
-    .slot { width: 52px; } #guide { flex-basis: 100px; } }
+  @media (min-width: 600px) { #guide { flex-basis: 110px; } }
 </style>
 </head>
 <body>
@@ -75,13 +63,13 @@
   <footer id="bottom">
     <div id="satchel" aria-label="Treasure matches"></div>
     <button id="guide" class="btn" aria-label="Ask Homero to guide Salvador">
-      <span class="guideIcon"><b>H</b><span class="guideArrow">&#xE007;</span></span>
+      <canvas id="guideCat" width="18" height="15" aria-hidden="true"></canvas>
       <span data-i18n="guide">GUIDE ME</span>
     </button>
   </footer>
   <section id="finish" class="overlay" hidden>
     <div class="panel">
-      <canvas id="finishArt" width="80" height="50"></canvas>
+      <canvas id="finishArt" width="132" height="74"></canvas>
       <h1 id="finishTitle" data-i18n="home">HOME!</h1>
       <p id="finishText" data-i18n="homeText">Mum and Dad are here. Great matching, Salvador!</p>
       <button id="again" class="btn" data-i18n="again">PLAY AGAIN</button>
@@ -92,6 +80,7 @@
 <script src="juice.js"></script>
 <script src="pixel.js"></script>
 <script src="logic.js"></script>
+<script src="art.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
