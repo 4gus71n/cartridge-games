@@ -1114,7 +1114,7 @@
    "description_es": "Camina con Homero, empareja seis tesoros, abre la puerta y llega al coche de mamá y papá.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "ee0e175e7b2180923053f7091f0aa80ef3bce53621c33833dea5762b6b795226",
+   "package_sha256": "c5f12669a016fbddf665e7503e1c94c21ffdd9c304493df1525dd66909ad99a4",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/salvador-goes-home.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/index.html",
    "poster_style": "TAP",
@@ -1123,13 +1123,13 @@
    "status": "verified",
    "tags": "kids,adventure,numbers,letters,colors,pixel",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/poster.png?v=67e5dfaf12",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/salvador-goes-home/poster.png?v=2209c2ee47",
    "title": "Salvador Goes Home",
    "title_es": "Salvador vuelve a casa",
-   "updated_at": "2026-12-31T23:19:05.423547",
+   "updated_at": "2027-01-01T23:08:36.720061",
    "version": 1
   }
  ],
- "generated_at": "2026-12-31T23:32:41+00:00",
- "sha256": "c15ca767a6b9618bc8da1589a18d230067c8d500c1a1e16bed5e88309ad2baa3"
+ "generated_at": "2027-01-01T23:08:36+00:00",
+ "sha256": "108d2272fdb41e7174196bb79f0fcb33ebd7c1babfea5cfcd7838c17d91396d0"
 }
