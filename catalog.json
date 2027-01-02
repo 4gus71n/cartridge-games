@@ -1186,7 +1186,7 @@
    "description_es": "Defiende la torre de hordas zombis y dragones. Mejora tus armas entre oleadas.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "ab320e92cef5aaafd27c96b43c127cf9319127333d4a226cb53ca86500333314",
+   "package_sha256": "27fb9619550685b8c4d4b019d9aa14a356c564b7c2494b552062de664dbc8e43",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/last-keep.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/last-keep/index.html",
    "poster_style": "TAP",
@@ -1198,10 +1198,10 @@
    "thumbnail_url": "https://4gus71n.github.io/cartridge-games/last-keep/poster.png?v=bc3bfdbcce",
    "title": "Last Keep",
    "title_es": "La Última Torre",
-   "updated_at": "2027-01-02T00:06:09.307173",
-   "version": 1
+   "updated_at": "2027-01-02T00:56:16.505162",
+   "version": 2
   }
  ],
- "generated_at": "2027-01-02T00:06:09+00:00",
- "sha256": "50b4bf7cb14c4abf5e9fa1986d3feee660b9f1f93dcff4f0607aed78f2bd06f5"
+ "generated_at": "2027-01-02T00:56:16+00:00",
+ "sha256": "04f4ac18a52335d98d6376e2e858cbf9de944febe7a3258eec710cba0d964e33"
 }
