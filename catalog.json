@@ -1200,8 +1200,32 @@
    "title_es": "La Última Torre",
    "updated_at": "2027-01-02T00:56:16.505162",
    "version": 2
+  },
+  {
+   "accent_bottom": "#3a0806",
+   "accent_top": "#8a8a84",
+   "author": "Cartridge Studio",
+   "bundled": false,
+   "description": "Fog rolls in over Montevideo's old town. Find your daughter before it takes you.",
+   "description_es": "La niebla cubre la Ciudad Vieja de Montevideo. Encontrá a tu hija antes de que te lleve.",
+   "license_spdx": "All rights reserved",
+   "orientation": "portrait",
+   "package_sha256": "40ab07041f6960d5a7f2a4b685e062dfec77f045da681fcf52d43bce80674777",
+   "package_url": "https://4gus71n.github.io/cartridge-games/packages/niebla.zip",
+   "play_url": "https://4gus71n.github.io/cartridge-games/niebla/index.html",
+   "poster_style": "TAP",
+   "slug": "niebla",
+   "source_url": "",
+   "status": "verified",
+   "tags": "horror,3d,adventure,retro",
+   "taken_down": false,
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/niebla/poster.png?v=4659bb644b",
+   "title": "Niebla",
+   "title_es": "Niebla",
+   "updated_at": "2027-01-02T01:05:57.486279",
+   "version": 1
   }
  ],
- "generated_at": "2027-01-02T00:56:16+00:00",
- "sha256": "04f4ac18a52335d98d6376e2e858cbf9de944febe7a3258eec710cba0d964e33"
+ "generated_at": "2027-01-02T01:06:19+00:00",
+ "sha256": "cd27da391fd80af0970a1372993bee81a66355df35b64d99223d6e30d4e955ed"
 }
