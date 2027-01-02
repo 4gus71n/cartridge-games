@@ -1,6 +1,7 @@
 // Last Keep rules: pure simulation (no DOM) so tests/logic.test.js and the headless bot run it in node.
 // World units = art pixels of the low-res canvas: W across (~104), H down; enemies walk from the top to the wall,
-// the keep sits at the bottom. Each step() appends render events to s.fx (game.js drains them for juice).
+// the keep sits at the bottom inside an oval railway. The guns ride a train that circles the keep (the player can
+// reverse it). Each step() appends render events to s.fx (game.js drains them for juice).
 (function (root) {
   'use strict';
 
@@ -10,9 +11,9 @@
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
-  // Gun platforms on the keep, in build order (fractions of W).
-  const SLOTS = [0.5, 0.18, 0.82, 0.34, 0.66];
-  const KEEP_HP = 100;
+  const KEEP_HP = 100, MAX_GUNS = 8;
+  const GAP = 0.36;          // angle between wagons on the oval (rad)
+  const TRAIN_SPEED = 0.75;  // rad/s: a lap takes ~8 s
 
   const ENEMY = {
     zombie: { hp: 10, speed: 7, dps: 4, r: 3, coins: 2, fly: false },
@@ -21,14 +22,14 @@
     dragon: { hp: 32, speed: 11, dps: 5, r: 5, coins: 10, fly: true },
     boss: { hp: 220, speed: 6, dps: 10, r: 10, coins: 60, fly: true },
   };
-  const hpScale = w => Math.pow(1.16, w - 1);
+  const hpScale = w => Math.pow(1.24, w - 1);
 
   // Shop. cost = base * grow^level; repair/mend/oil are consumables with their own cost.
   const UPG = {
     rate: { base: 15, grow: 1.42, max: 15 },
     dmg: { base: 20, grow: 1.45, max: 15 },
     range: { base: 18, grow: 1.6, max: 6 },
-    tower: { base: 50, grow: 2.1, max: SLOTS.length - 1 },
+    tower: { base: 45, grow: 1.75, max: MAX_GUNS - 1 },
     pierce: { base: 90, grow: 2.3, max: 3 },
     flak: { base: 35, grow: 1.6, max: 6 },
     wall: { base: 30, grow: 1.55, max: 8 },
@@ -47,26 +48,32 @@
     wallMax: 60 + 35 * s.up.wall,
     guns: 1 + s.up.tower,
   });
-  const layout = s => ({ wallY: s.H - 56, keepY: s.H - 30 });
-  const gunPos = (s, i) => ({ x: Math.round(SLOTS[i] * s.W), y: layout(s).keepY - 9 });
+  // The oval track around the keep, and the wall above it.
+  const track = (W, H) => ({ cx: W / 2, cy: H - 31, a: W / 2 - 9, b: 25 });
+  const layout = s => { const k = track(s.W, s.H); return { wallY: k.cy - k.b - 20, keepY: k.cy - 14, track: k }; };
+  // Wagon i trails the locomotive by (i + 1) gaps; the gun sits on the wagon's roof.
+  const wagonAngle = (s, i) => s.train.th - (i + 1) * GAP;
+  const onTrack = (s, th) => { const k = track(s.W, s.H); return { x: k.cx + k.a * Math.cos(th), y: k.cy + k.b * Math.sin(th) }; };
+  const gunPos = (s, i) => { const p = onTrack(s, wagonAngle(s, i)); return { x: Math.round(p.x), y: Math.round(p.y) - 2 }; };
 
   function newGame(W, H, seed = Date.now()) {
     const s = { W, H, seed, rng: rng(seed), wave: 0, phase: 'shop', t: 0, coins: 30, score: 0, kills: 0,
       hp: KEEP_HP, hpMax: KEEP_HP, wall: 60, oil: 1, fire: 0, aim: null, enemies: [], queue: [], fx: [], nextId: 1,
       up: { rate: 0, dmg: 0, range: 0, tower: 0, pierce: 0, flak: 0, wall: 0 } };
     s.guns = [{ cd: 0, ang: -Math.PI / 2 }];
+    s.train = { th: -Math.PI / 2 + GAP / 2, dir: 1 };
     return s;
   }
 
   // Spawn list for wave w: [{type, at (s), x (0..1)}], sorted by time.
   function waveSpec(w, r = rng(w * 7919)) {
-    const list = [], dur = 12 + w * 1.4, add = (type, n, from = 0) => {
+    const list = [], dur = 14 + w * 1.5, add = (type, n, from = 0) => {
       for (let i = 0; i < n; i++) list.push({ type, at: from + (dur - from) * (i + r() * 0.8) / Math.max(1, n), x: 0.08 + r() * 0.84 });
     };
-    add('zombie', 5 + 3 * w);
-    if (w >= 3) add('runner', Math.floor((w - 2) * 1.6), 2);
-    if (w >= 5) add('brute', Math.floor((w - 3) / 2), 4);
-    if (w >= 4) add('dragon', Math.floor((w - 2) / 2), 5);
+    add('zombie', 10 + 5 * w);
+    if (w >= 2) add('runner', Math.floor((w - 1) * 2.2), 2);
+    if (w >= 4) add('brute', Math.floor((w - 2) * 0.7), 4);
+    if (w >= 3) add('dragon', Math.floor((w - 1) * 0.6), 5);
     if (w % 5 === 0) list.push({ type: 'boss', at: dur * 0.5, x: 0.5 });
     return list.sort((a, b) => a.at - b.at);
   }
@@ -108,6 +115,14 @@
       if (id === 'wall') s.wall += 35;
       if (id === 'tower') s.guns.push({ cd: 0, ang: -Math.PI / 2 });
     }
+    return true;
+  }
+
+  // The one train control: flip its direction.
+  function reverse(s) {
+    if (s.phase === 'over') return false;
+    s.train.dir = -s.train.dir;
+    s.fx.push({ k: 'reverse', dir: s.train.dir });
     return true;
   }
 
@@ -166,6 +181,7 @@
     s.t += dt;
     while (s.queue.length && s.queue[0].at <= s.t) spawn(s, s.queue.shift());
     const st = stats(s), L = layout(s);
+    s.train.th += s.train.dir * TRAIN_SPEED * dt;
     if (s.fire > 0) s.fire = Math.max(0, s.fire - dt);
 
     for (const e of s.enemies) {
@@ -215,8 +231,8 @@
     }
   }
 
-  const Logic = { rng, SLOTS, ENEMY, UPG, SHOP, KEEP_HP, hpScale, stats, layout, gunPos, newGame, waveSpec, startWave,
-    cost, level, buy, useOil, step };
+  const Logic = { rng, ENEMY, UPG, SHOP, KEEP_HP, MAX_GUNS, GAP, TRAIN_SPEED, hpScale, stats, track, layout, onTrack,
+    wagonAngle, gunPos, newGame, waveSpec, startWave, cost, level, buy, reverse, useOil, step };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,27 +1,28 @@
-// Last Keep renderer + input + juice. The keep sits at the bottom; zombies walk down to the wall, dragons fly over it.
-// Guns auto-fire; hold/drag on the field to focus fire. Rules and numbers: logic.js.
+// Last Keep renderer + input + juice. The keep sits at the bottom inside an oval railway; zombies walk down to the wall,
+// dragons fly over it. The guns ride a train around the keep and auto-fire; hold/drag to focus fire, the arrow button
+// reverses the train. Rules and numbers: logic.js.
 (() => {
   const T = {
     en: { title: 'Last Keep', wave: 'Wave', coins: 'Gold', oil: 'Oil', build: 'Build', back: 'Back', next: 'Next wave',
       play: 'Defend', again: 'Again', fallen: 'The keep has fallen',
-      howto: 'Zombies and dragons march on your keep. The guns fire on their own: hold or drag to focus fire. Spend gold between waves.',
+      howto: 'Zombies and dragons march on your keep. Your gun train circles it: hold to aim, tap the arrow to reverse. Spend gold between waves.',
       held: 'Wave %d held!', shop: 'Build', gold: 'Gold: %d', lv: 'LV %d', max: 'MAX', full: 'FULL',
       best: 'Best: wave %d · %d pts', overText: 'Wave %d · %d pts · %d kills', newBest: 'New best!',
-      tipAim: 'Hold to aim', tipWave: 'Wave %d', boss: 'Dragon lord!', waveBanner: 'Wave %d', wallDown: 'Wall down!',
-      items: { rate: 'Fire rate', dmg: 'Damage', range: 'Range', tower: 'New gun', pierce: 'Piercing', flak: 'Flak',
+      tipAim: 'Hold to aim', tipTrain: 'Arrow: reverse the train', tipWave: 'Wave %d', boss: 'Dragon lord!', waveBanner: 'Wave %d', wallDown: 'Wall down!',
+      items: { rate: 'Fire rate', dmg: 'Damage', range: 'Range', tower: 'New wagon', pierce: 'Piercing', flak: 'Flak',
         oil: 'Oil barrel', wall: 'Thick wall', repair: 'Fix wall', mend: 'Mend keep' },
-      desc: { rate: 'Guns shoot faster', dmg: 'More damage per shot', range: 'Guns reach farther', tower: 'Add a gun to the keep',
+      desc: { rate: 'Guns shoot faster', dmg: 'More damage per shot', range: 'Guns reach farther', tower: 'Add a gun wagon to the train',
         pierce: 'Shots pierce +1 enemy', flak: 'More damage vs dragons', oil: 'Burn the wall line 4 s', wall: 'Wall gets more HP',
         repair: 'Restore the wall', mend: 'Heal the keep' } },
     es: { title: 'La Última Torre', wave: 'Oleada', coins: 'Oro', oil: 'Aceite', build: 'Mejorar', back: 'Volver', next: 'Siguiente',
       play: 'Defender', again: 'Otra vez', fallen: 'La torre ha caído',
-      howto: 'Zombis y dragones marchan hacia tu torre. Las armas disparan solas: mantén o arrastra para apuntar. Gasta oro entre oleadas.',
+      howto: 'Zombis y dragones marchan hacia tu torre. Tu tren armado la rodea: mantén para apuntar, toca la flecha para invertir. Gasta oro entre oleadas.',
       held: '¡Oleada %d resistida!', shop: 'Mejorar', gold: 'Oro: %d', lv: 'NV %d', max: 'MÁX', full: 'LLENO',
       best: 'Récord: oleada %d · %d pts', overText: 'Oleada %d · %d pts · %d bajas', newBest: '¡Nuevo récord!',
-      tipAim: 'Mantén para apuntar', tipWave: 'Oleada %d', boss: '¡Señor dragón!', waveBanner: 'Oleada %d', wallDown: '¡Cayó el muro!',
-      items: { rate: 'Cadencia', dmg: 'Daño', range: 'Alcance', tower: 'Nueva arma', pierce: 'Perforante', flak: 'Antiaéreo',
+      tipAim: 'Mantén para apuntar', tipTrain: 'Flecha: invierte el tren', tipWave: 'Oleada %d', boss: '¡Señor dragón!', waveBanner: 'Oleada %d', wallDown: '¡Cayó el muro!',
+      items: { rate: 'Cadencia', dmg: 'Daño', range: 'Alcance', tower: 'Nuevo vagón', pierce: 'Perforante', flak: 'Antiaéreo',
         oil: 'Barril', wall: 'Muralla', repair: 'Reparar', mend: 'Restaurar' },
-      desc: { rate: 'Disparan más rápido', dmg: 'Más daño por disparo', range: 'Llegan más lejos', tower: 'Suma un arma a la torre',
+      desc: { rate: 'Disparan más rápido', dmg: 'Más daño por disparo', range: 'Llegan más lejos', tower: 'Suma un vagón con arma',
         pierce: 'Las balas atraviesan +1', flak: 'Más daño a dragones', oil: 'Quema el muro 4 s', wall: 'Más vida al muro',
         repair: 'Repara el muro', mend: 'Cura la torre' } },
   };
@@ -101,7 +102,7 @@
   // ---------- baked background: night meadow, treeline, graves, dirt road to the gate ----------
   function bake(W, H) {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const b = c.getContext('2d');
+    const b = c.getContext('2d'), k = Logic.track(W, H);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const n = hash(x >> 3, y >> 3) * 0.5 + hash(x >> 1, y >> 1) * 0.3 + Pixel.dither(x, y) * 0.35;
       const road = Math.abs(x - W / 2 + Math.sin(y / 23) * 5) < 6 + Math.sin(y / 9);
@@ -112,11 +113,16 @@
     }
     for (let i = 0; i < 14; i++) { // graves
       const gx = 6 + Math.floor(hash(i, 3) * (W - 12)), gy = 18 + Math.floor(hash(i, 5) * (H * 0.5));
-      if (Math.abs(gx - W / 2) < 11) continue;
+      if (Math.abs(gx - W / 2) < 11 || gy > k.cy - k.b - 26) continue;
       rect(b, gx - 2, gy + 4, 6, 1, '#001c00');
       if (i % 3) { rect(b, gx - 1, gy - 1, 4, 5, C.gray); rect(b, gx - 1, gy - 1, 4, 1, C.silver); rect(b, gx, gy + 1, 2, 1, C.ink); }
       else { rect(b, gx, gy - 2, 1, 6, C.silver); rect(b, gx - 1, gy, 3, 1, C.silver); }
     }
+    // oval railway: gravel bed, sleepers, two rails
+    const ov = (th, d) => [k.cx + (k.a + d) * Math.cos(th), k.cy + (k.b + d) * Math.sin(th)];
+    for (let th = 0; th < 6.2832; th += 0.01) for (let d = -4; d <= 4; d++) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, Pixel.dither(x | 0, y | 0) > 0 ? '#383838' : '#2c2c2c'); }
+    for (let th = 0; th < 6.2832; th += 0.11) for (let d = -3; d <= 3; d++) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, C.brown); }
+    for (let th = 0; th < 6.2832; th += 0.008) for (const d of [-2, 2]) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, d < 0 ? C.silver : C.gray); }
     for (let x = 0; x < W; x++) { // dark forest edge at the top
       const h = 8 + Math.floor(hash(x >> 1, 9) * 4) + ((x % 7 === 3) ? 4 : 0);
       for (let y = 0; y < h; y++) { b.fillStyle = y < h - 3 ? '#000' : (Pixel.dither(x, y) > 0 ? '#001c00' : '#000'); b.fillRect(x, y, 1, 1); }
@@ -143,51 +149,66 @@
     rect(g, 0, wallY + 8, s.W, 1, '#001c00');
   }
 
+  // The keep: a compact stone block inside the railway, two corner towers, a gate, banners.
   function drawKeep(g, now) {
-    const { keepY } = Logic.layout(s), W = s.W, H = s.H;
-    for (let y = keepY; y < H; y++) for (let x = 0; x < W; x++) { // brick body
+    const { keepY, track: k } = Logic.layout(s), x0 = Math.round(k.cx - 20), x1 = Math.round(k.cx + 20), y1 = Math.round(k.cy + 11);
+    rect(g, x0 - 1, keepY - 1, x1 - x0 + 2, y1 - keepY + 2, C.ink);
+    for (let y = keepY; y < y1; y++) for (let x = x0; x < x1; x++) { // brick body
       const row = ((y - keepY) / 4) | 0, mortar = (y - keepY) % 4 === 3 || (x + row * 3) % 8 === 0;
       g.fillStyle = mortar ? '#383838' : Pixel.dither(x, y) > 0.35 ? C.silver : C.gray;
       g.fillRect(x, y, 1, 1);
     }
-    rect(g, 0, keepY, W, 1, C.white);
-    for (let x = 0; x < W; x += 7) { rect(g, x, keepY - 3, 4, 3, C.gray); rect(g, x, keepY - 3, 4, 1, C.white); rect(g, x + 3, keepY - 2, 1, 2, '#383838'); }
-    const gx = W / 2 | 0; // gate
-    rect(g, gx - 8, H - 14, 16, 14, C.ink);
-    rect(g, gx - 7, H - 13, 14, 13, C.brown);
-    for (let i = -6; i <= 6; i += 3) rect(g, gx + i, H - 13, 1, 13, '#2c1800');
-    rect(g, gx - 6, H - 15, 12, 1, C.ink);
-    for (const bx of [0.26, 0.74]) { // banners
-      const x = Math.round(bx * W);
-      rect(g, x - 3, keepY + 3, 7, 11, C.maroon); rect(g, x - 2, keepY + 3, 5, 10, C.red);
-      rect(g, x - 1, keepY + 6, 3, 3, C.gold); rect(g, x, keepY + 14, 1, 1, C.red);
+    rect(g, x0, keepY, x1 - x0, 1, C.white);
+    for (let x = x0; x < x1 - 2; x += 6) { rect(g, x, keepY - 3, 4, 3, C.gray); rect(g, x, keepY - 3, 4, 1, C.white); }
+    for (const tx of [x0 + 3, x1 - 4]) { // corner towers with flags
+      rect(g, tx - 4, keepY - 7, 9, 10, C.ink); rect(g, tx - 3, keepY - 6, 7, 8, C.silver); rect(g, tx - 3, keepY - 6, 7, 1, C.white);
+      rect(g, tx, keepY - 3, 1, 3, C.ink);
+      const wave = ((now / 200) | 0) % 2;
+      rect(g, tx, keepY - 10, 1, 4, C.ink); rect(g, tx + 1, keepY - 10, 3, 2, C.red); rect(g, tx + 1, keepY - 8, 2 + wave, 1, C.maroon);
     }
-    for (let i = 0; i < s.guns.length; i++) drawTower(g, i, now);
+    const gx = Math.round(k.cx); // gate
+    rect(g, gx - 5, y1 - 10, 10, 10, C.ink); rect(g, gx - 4, y1 - 9, 8, 9, C.brown);
+    for (let i = -3; i <= 3; i += 2) rect(g, gx + i, y1 - 9, 1, 9, '#2c1800');
+    for (const bx of [gx - 12, gx + 12]) { rect(g, bx - 2, keepY + 4, 5, 8, C.maroon); rect(g, bx - 1, keepY + 4, 3, 7, C.red); rect(g, bx, keepY + 6, 1, 2, C.gold); }
     const f = s.hp / s.hpMax; // damage: cracks, then fires on the battlements
-    if (f < 0.7) for (let i = 0; i < 6; i++) line(g, hash(i, 4) * W, keepY + 2, hash(i, 4) * W + 2, keepY + 8, C.ink);
-    if (f < 0.4) for (let i = 0; i < 4; i++) {
-      const x = Math.round(hash(i, 8) * (W - 10) + 5), fl = (now / 90 + i) % 3 | 0;
+    if (f < 0.7) for (let i = 0; i < 4; i++) { const cx = x0 + 4 + hash(i, 4) * 32; line(g, cx, keepY + 2, cx + 2, keepY + 8, C.ink); }
+    if (f < 0.4) for (let i = 0; i < 3; i++) {
+      const x = Math.round(x0 + 4 + hash(i, 8) * 30), fl = (now / 90 + i) % 3 | 0;
       rect(g, x, keepY - 2 - fl, 2, 2 + fl, C.orange); rect(g, x, keepY - 1, 2, 1, C.gold);
       if (Math.random() < 0.03) fx.burst(x, keepY - 4, ['#383838', C.gray], 1, 6, -20);
     }
   }
 
-  function drawTower(g, i, now) {
-    const p = Logic.gunPos(s, i), { keepY } = Logic.layout(s), x = p.x;
-    rect(g, x - 7, keepY - 6, 14, 14, C.ink);
-    for (let y = keepY - 5; y < keepY + 8; y++) for (let xx = x - 6; xx < x + 7; xx++) {
-      g.fillStyle = (y - keepY) % 4 === 0 ? '#383838' : xx < x - 3 ? C.white : xx > x + 3 ? C.gray : C.silver; g.fillRect(xx, y, 1, 1);
+  // The train: locomotive + one flatbed per gun, coupled along the oval. Drawn far-to-near so front cars overlap.
+  function drawTrain(g, now) {
+    const cars = [{ th: s.train.th, loco: true }, ...s.guns.map((_, i) => ({ th: Logic.wagonAngle(s, i), i }))]
+      .map(c => ({ ...c, ...Logic.onTrack(s, c.th) }));
+    for (let j = 1; j < cars.length; j++) line(g, cars[j - 1].x, cars[j - 1].y, cars[j].x, cars[j].y, C.ink); // couplings
+    for (const c of [...cars].sort((a, b) => a.y - b.y)) {
+      const x = Math.round(c.x), y = Math.round(c.y);
+      rect(g, x - 4, y + 4, 9, 1, 'rgba(0,0,0,0.45)');
+      if (c.loco) {
+        rect(g, x - 4, y - 4, 9, 8, C.ink); rect(g, x - 3, y - 3, 7, 6, C.red); rect(g, x - 3, y - 3, 7, 1, C.peach);
+        rect(g, x - 2, y - 2, 3, 3, '#580000'); rect(g, x - 1, y - 1, 1, 1, C.gold); // cab window glow
+        rect(g, x + 2, y - 6, 2, 3, C.ink); rect(g, x + 2, y - 6, 2, 1, C.gray); // chimney
+        rect(g, x - 4, y + 3, 2, 1, C.gold); rect(g, x + 3, y + 3, 2, 1, C.gold); // lamps
+      } else {
+        rect(g, x - 4, y - 3, 9, 7, C.ink); rect(g, x - 3, y - 2, 7, 5, C.brown); rect(g, x - 3, y - 2, 7, 1, C.tan);
+        rect(g, x - 3, y + 2, 1, 1, C.gray); rect(g, x + 3, y + 2, 1, 1, C.gray); // wheels
+        drawGun(g, c.i, now);
+      }
     }
-    for (const mx of [-7, -2, 3]) { rect(g, x + mx, keepY - 9, 4, 3, C.silver); rect(g, x + mx, keepY - 9, 4, 1, C.white); }
-    rect(g, x - 1, keepY - 1, 2, 4, C.ink); // arrow slit
-    // machine gun on a swivel: dark base + barrel pointing where it last fired
-    const a = s.guns[i].ang, kick = now - (s.guns[i].shotAt || 0) < 50 ? 1 : 0;
-    const bx = p.x + Math.cos(a) * (8 - kick), by = p.y + Math.sin(a) * (8 - kick);
+  }
+
+  // Machine gun on a swivel: dark base + barrel pointing where it last fired.
+  function drawGun(g, i, now) {
+    const p = Logic.gunPos(s, i), a = s.guns[i].ang, kick = now - (s.guns[i].shotAt || 0) < 50 ? 1 : 0;
+    const bx = p.x + Math.cos(a) * (7 - kick), by = p.y + Math.sin(a) * (7 - kick);
     line(g, p.x, p.y + 1, bx, by + 1, C.ink); line(g, p.x + 1, p.y, bx + 1, by, C.ink);
     line(g, p.x, p.y, bx, by, C.gray);
     rect(g, bx, by, 1, 1, C.silver);
-    rect(g, p.x - 3, p.y - 2, 7, 5, C.ink); rect(g, p.x - 2, p.y - 1, 5, 3, '#383838');
-    rect(g, p.x - 2, p.y - 1, 5, 1, C.gray); rect(g, p.x + 2, p.y, 1, 2, C.gold); // ammo belt
+    rect(g, p.x - 2, p.y - 2, 5, 4, C.ink); rect(g, p.x - 1, p.y - 1, 3, 2, '#383838');
+    rect(g, p.x - 1, p.y - 1, 3, 1, C.gray); rect(g, p.x + 1, p.y, 1, 1, C.gold); // ammo belt
   }
 
   function drawEnemy(g, e, now) {
@@ -221,6 +242,8 @@
     g.drawImage(bg, 0, 0); g.drawImage(decal, 0, 0);
     drawWall(g);
     drawKeep(g, now);
+    drawTrain(g, now);
+    if (mode === 'play' && Math.random() < 0.12) { const l = Logic.onTrack(s, s.train.th); fx.burst(l.x + 3, l.y - 7, ['#7c7c7c', '#bcbcbc'], 1, 6, -18); } // chimney smoke
     const sorted = [...s.enemies].sort((a, b) => (a.fly - b.fly) || (a.y - b.y));
     for (const e of sorted) drawEnemy(g, e, now);
     drawFire(g, now);
@@ -307,6 +330,11 @@
         for (let x = 4; x < s.W; x += 12) fx.burst(x, wallY + 3, [C.gray, C.silver, '#383838'], 6, 40, 90);
         Juice.sfx('hit', { pitch: 0.5 }); Juice.haptic('heavy'); Juice.shake(cv, 9, 400);
         setBanner(t.wallDown, C.red, 1400, true);
+      } else if (e.k === 'reverse') {
+        const l = Logic.onTrack(s, s.train.th);
+        fx.burst(l.x, l.y, [C.white, C.silver, C.gray], 14, 30, -20); // steam
+        Juice.sfx('whoosh', { pitch: 1.4, volume: 0.6 }); Juice.sfx('key', { pitch: 0.5, volume: 0.8 }); Juice.haptic('medium');
+        syncDir(); Juice.punch($('dir'), 1.15, 160);
       } else if (e.k === 'oil') {
         for (let x = 4; x < s.W; x += 8) fx.burst(x, e.y - 3, [C.gold, C.orange, C.red], 5, 40, -30);
         Juice.sfx('whoosh', { pitch: 0.6, volume: 1 }); Juice.sfx('hit', { pitch: 0.7 }); Juice.haptic('heavy'); Juice.shake(cv, 7);
@@ -342,13 +370,13 @@
   // ---------- HUD ----------
   let hudKey = '';
   function hud() {
-    const st = Logic.stats(s), key = [s.wave, s.coins, s.hp | 0, s.wall | 0, s.oil, s.phase, mode].join();
+    const st = Logic.stats(s), key = [s.wave, s.coins, s.hp | 0, s.wall | 0, s.oil, s.phase, mode, s.t < 6, s.t < 12].join();
     if (key === hudKey) return; hudKey = key;
     $('wave').textContent = s.wave; $('coins').textContent = s.coins; $('oilN').textContent = s.oil;
     $('hpBar').style.width = (100 * s.hp / s.hpMax) + '%';
     $('wallBar').style.width = (100 * s.wall / st.wallMax) + '%';
     $('oil').disabled = !(s.oil > 0 && s.phase === 'wave');
-    $('tip').textContent = t.tipAim; $('tip').hidden = !(mode === 'play' && s.wave === 1 && s.phase === 'wave' && s.t < 12);
+    $('tip').textContent = s.t < 6 ? t.tipAim : t.tipTrain; $('tip').hidden = !(mode === 'play' && s.wave === 1 && s.phase === 'wave' && s.t < 12);
   }
 
   // ---------- shop ----------
@@ -387,6 +415,8 @@
   }
   $('next').onclick = closeShop; $('back').onclick = closeShop;
   $('build').onclick = () => (mode === 'play' ? openShop(s.phase === 'shop') : null);
+  const syncDir = () => { $('dir').textContent = s.train.dir > 0 ? Pixel.ICON.right : Pixel.ICON.left; };
+  $('dir').onclick = () => { if (mode === 'play') Logic.reverse(s); };
   $('oil').onclick = () => { if (mode === 'play' && !Logic.useOil(s)) Juice.sfx('error'); };
 
   // ---------- flow ----------
@@ -396,6 +426,7 @@
     decal = document.createElement('canvas'); decal.width = px.w; decal.height = px.h;
     tracers.length = flashes.length = casings.length = floats.length = 0;
     hpShown = s.hp; banner = null; hudKey = '';
+    syncDir();
   }
   function start() {
     newGame(); mode = 'play';
