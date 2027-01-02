@@ -507,6 +507,32 @@
       "updated_at": "2026-12-24T21:26:09+00:00"
     },
     {
+      "slug": "niebla",
+      "version": 1,
+      "title": "Niebla",
+      "title_es": "Niebla",
+      "description": "Fog rolls in over Montevideo's old town. Find your daughter before it takes you.",
+      "description_es": "La niebla cubre la Ciudad Vieja de Montevideo. Encontrá a tu hija antes de que te lleve.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "horror",
+        "3d",
+        "adventure",
+        "retro"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#8a8a84",
+      "accent_bottom": "#3a0806",
+      "play_url": "https://4gus71n.github.io/cartridge-games/niebla/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/niebla.zip",
+      "package_sha256": "40ab07041f6960d5a7f2a4b685e062dfec77f045da681fcf52d43bce80674777",
+      "package_bytes": 38399,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/niebla/poster.png?v=4659bb644b",
+      "updated_at": "2027-01-02T01:05:40+00:00"
+    },
+    {
       "slug": "night-relay",
       "version": 1,
       "title": "Night Relay",

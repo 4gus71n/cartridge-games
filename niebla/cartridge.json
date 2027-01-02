@@ -1,0 +1,20 @@
+{
+  "slug": "niebla",
+  "version": 1,
+  "title": "Niebla",
+  "title_es": "Niebla",
+  "description": "Fog rolls in over Montevideo's old town. Find your daughter before it takes you.",
+  "description_es": "La niebla cubre la Ciudad Vieja de Montevideo. Encontrá a tu hija antes de que te lleve.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "horror",
+    "3d",
+    "adventure",
+    "retro"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#8a8a84",
+  "accent_bottom": "#3a0806"
+}
