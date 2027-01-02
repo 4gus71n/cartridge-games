@@ -483,7 +483,7 @@
     },
     {
       "slug": "mar-del-muerto",
-      "version": 1,
+      "version": 2,
       "title": "Mar del Muerto",
       "title_es": "Mar del Muerto",
       "description": "The dead came out of the sea. Fight your way through Mar del Plata.",
@@ -502,10 +502,10 @@
       "accent_bottom": "#8a1a10",
       "play_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/mar-del-muerto.zip",
-      "package_sha256": "3a9fc1f0739daa32d91d8198f3a19dc8c538119131e1d34b7385fed032e7c5b4",
-      "package_bytes": 41067,
-      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/poster.png?v=fccc6c006e",
-      "updated_at": "2027-01-02T01:13:49+00:00"
+      "package_sha256": "717393e216dd91fea0fa39a494cab75b16cf5630fa7ce97fbb971fee4abea641",
+      "package_bytes": 49112,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/poster.png?v=54509a872f",
+      "updated_at": "2027-01-02T01:47:07+00:00"
     },
     {
       "slug": "minefield",
