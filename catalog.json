@@ -1234,7 +1234,7 @@
    "description_es": "Los muertos salieron del mar. Abrite paso por Mar del Plata.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "3a9fc1f0739daa32d91d8198f3a19dc8c538119131e1d34b7385fed032e7c5b4",
+   "package_sha256": "717393e216dd91fea0fa39a494cab75b16cf5630fa7ce97fbb971fee4abea641",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/mar-del-muerto.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/index.html",
    "poster_style": "TAP",
@@ -1243,13 +1243,13 @@
    "status": "verified",
    "tags": "action,rpg,zombies,dungeon",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/poster.png?v=fccc6c006e",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/mar-del-muerto/poster.png?v=54509a872f",
    "title": "Mar del Muerto",
    "title_es": "Mar del Muerto",
-   "updated_at": "2027-01-02T01:14:06.602199",
-   "version": 1
+   "updated_at": "2027-01-02T01:47:10.616730",
+   "version": 2
   }
  ],
- "generated_at": "2027-01-02T01:46:48+00:00",
- "sha256": "789901225f2c81ef015a1a4cbc6f46860f3ec2282bb11cd9f1bd053bc21582d4"
+ "generated_at": "2027-01-02T01:47:10+00:00",
+ "sha256": "ae6337dc616382f8d847e638bb0dc3bf17c6c505576404964b6125591e158088"
 }
