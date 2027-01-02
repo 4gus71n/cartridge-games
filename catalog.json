@@ -1210,7 +1210,7 @@
    "description_es": "La niebla cubre la Ciudad Vieja de Montevideo. Encontrá a tu hija antes de que te lleve.",
    "license_spdx": "All rights reserved",
    "orientation": "portrait",
-   "package_sha256": "40ab07041f6960d5a7f2a4b685e062dfec77f045da681fcf52d43bce80674777",
+   "package_sha256": "a422a9ac627713b2a82295930646669c40d2dd442d4e35b9486a9b13bb05fb82",
    "package_url": "https://4gus71n.github.io/cartridge-games/packages/niebla.zip",
    "play_url": "https://4gus71n.github.io/cartridge-games/niebla/index.html",
    "poster_style": "TAP",
@@ -1219,11 +1219,11 @@
    "status": "verified",
    "tags": "horror,3d,adventure,retro",
    "taken_down": false,
-   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/niebla/poster.png?v=4659bb644b",
+   "thumbnail_url": "https://4gus71n.github.io/cartridge-games/niebla/poster.png?v=62c8338857",
    "title": "Niebla",
    "title_es": "Niebla",
-   "updated_at": "2027-01-02T01:05:57.486279",
-   "version": 1
+   "updated_at": "2027-01-02T01:46:48.935828",
+   "version": 2
   },
   {
    "accent_bottom": "#8a1a10",
@@ -1250,6 +1250,6 @@
    "version": 1
   }
  ],
- "generated_at": "2027-01-02T01:14:15+00:00",
- "sha256": "dd6a8441a1306719b3586ea2e3f6c3e8ac249e046bb20b6dc6c0f45a860a06ac"
+ "generated_at": "2027-01-02T01:46:48+00:00",
+ "sha256": "789901225f2c81ef015a1a4cbc6f46860f3ec2282bb11cd9f1bd053bc21582d4"
 }
