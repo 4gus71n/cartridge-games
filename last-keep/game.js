@@ -9,7 +9,10 @@
       best: 'Best: wave %d · %d pts', overText: 'Wave %d · %d pts · %d kills', newBest: 'New best!',
       tipAim: 'Hold to aim', tipWave: 'Wave %d', boss: 'Dragon lord!', waveBanner: 'Wave %d', wallDown: 'Wall down!',
       items: { rate: 'Fire rate', dmg: 'Damage', range: 'Range', tower: 'New gun', pierce: 'Piercing', flak: 'Flak',
-        oil: 'Oil barrel', wall: 'Thick wall', repair: 'Fix wall', mend: 'Mend keep' } },
+        oil: 'Oil barrel', wall: 'Thick wall', repair: 'Fix wall', mend: 'Mend keep' },
+      desc: { rate: 'Guns shoot faster', dmg: 'More damage per shot', range: 'Guns reach farther', tower: 'Add a gun to the keep',
+        pierce: 'Shots pierce +1 enemy', flak: 'More damage vs dragons', oil: 'Burn the wall line 4 s', wall: 'Wall gets more HP',
+        repair: 'Restore the wall', mend: 'Heal the keep' } },
     es: { title: 'La Última Torre', wave: 'Oleada', coins: 'Oro', oil: 'Aceite', build: 'Mejorar', back: 'Volver', next: 'Siguiente',
       play: 'Defender', again: 'Otra vez', fallen: 'La torre ha caído',
       howto: 'Zombis y dragones marchan hacia tu torre. Las armas disparan solas: mantén o arrastra para apuntar. Gasta oro entre oleadas.',
@@ -17,7 +20,10 @@
       best: 'Récord: oleada %d · %d pts', overText: 'Oleada %d · %d pts · %d bajas', newBest: '¡Nuevo récord!',
       tipAim: 'Mantén para apuntar', tipWave: 'Oleada %d', boss: '¡Señor dragón!', waveBanner: 'Oleada %d', wallDown: '¡Cayó el muro!',
       items: { rate: 'Cadencia', dmg: 'Daño', range: 'Alcance', tower: 'Nueva arma', pierce: 'Perforante', flak: 'Antiaéreo',
-        oil: 'Barril', wall: 'Muralla', repair: 'Reparar', mend: 'Restaurar' } },
+        oil: 'Barril', wall: 'Muralla', repair: 'Reparar', mend: 'Restaurar' },
+      desc: { rate: 'Disparan más rápido', dmg: 'Más daño por disparo', range: 'Llegan más lejos', tower: 'Suma un arma a la torre',
+        pierce: 'Las balas atraviesan +1', flak: 'Más daño a dragones', oil: 'Quema el muro 4 s', wall: 'Más vida al muro',
+        repair: 'Repara el muro', mend: 'Cura la torre' } },
   };
   const qs = new URLSearchParams(location.search);
   const lang = qs.get('lang') || (navigator.language || 'en').slice(0, 2);
@@ -364,7 +370,7 @@
       b.className = 'btn ghost item' + (maxed ? ' maxed' : '');
       b.disabled = !(c <= s.coins);
       const lvText = id === 'repair' || id === 'mend' ? (maxed ? t.full : '') : id === 'oil' ? '×' + lv : maxed ? t.max : fmt(t.lv, lv);
-      b.innerHTML = `<span>${t.items[id]}</span><span class="meta"><span class="cost">${maxed ? '' : '$' + c}</span><span class="lv">${lvText}</span></span>`;
+      b.innerHTML = `<span>${t.items[id]}</span><span class="desc">${t.desc[id]}</span><span class="meta"><span class="cost">${maxed ? '' : '$' + c}</span><span class="lv">${lvText}</span></span>`;
       b.onclick = () => {
         if (!Logic.buy(s, id)) { Juice.sfx('error'); Juice.haptic('error'); return; }
         Juice.sfx('coin'); Juice.haptic('light');

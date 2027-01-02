@@ -458,7 +458,7 @@
     },
     {
       "slug": "last-keep",
-      "version": 1,
+      "version": 2,
       "title": "Last Keep",
       "title_es": "La Última Torre",
       "description": "Hold the keep against zombie hordes and dragons. Upgrade your guns between waves.",
@@ -476,10 +476,10 @@
       "accent_bottom": "#a81000",
       "play_url": "https://4gus71n.github.io/cartridge-games/last-keep/index.html",
       "package_url": "https://4gus71n.github.io/cartridge-games/packages/last-keep.zip",
-      "package_sha256": "ab320e92cef5aaafd27c96b43c127cf9319127333d4a226cb53ca86500333314",
-      "package_bytes": 27835,
+      "package_sha256": "27fb9619550685b8c4d4b019d9aa14a356c564b7c2494b552062de664dbc8e43",
+      "package_bytes": 28111,
       "thumbnail_url": "https://4gus71n.github.io/cartridge-games/last-keep/poster.png?v=bc3bfdbcce",
-      "updated_at": "2027-01-02T00:04:29+00:00"
+      "updated_at": "2027-01-02T00:53:06+00:00"
     },
     {
       "slug": "minefield",
