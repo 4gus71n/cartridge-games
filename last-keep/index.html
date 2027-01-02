@@ -26,7 +26,6 @@
   footer .btn { min-height: 56px; padding: 0 16px; }
   #tip { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 16px; color: var(--text); text-shadow: 2px 2px 0 #000; pointer-events: none; text-transform: uppercase; }
   footer .btn { white-space: nowrap; }
-  #dir { min-width: 72px; font-size: 32px; }
   #oil b { color: var(--accent); font-weight: 400; font-size: 24px; }
   #oil { display: flex; align-items: center; gap: 8px; min-width: 88px; justify-content: center; }
   #shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; }
@@ -36,6 +35,11 @@
   #shop .item .desc { white-space: normal; font-size: 8px; line-height: 10px; color: var(--muted); text-transform: none; text-align: left; }
   #shop .item .lv { color: var(--muted); } #shop .item .cost { color: var(--accent); }
   #shop .item.maxed .cost { color: var(--muted); }
+  #shop .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 380px; }
+  #shop .tab { min-height: 44px; padding: 0 8px; white-space: nowrap; }
+  #shop .tab b { font-weight: 400; color: var(--accent); }
+  #shop .tab:not(.ghost) b { color: #a81000; }
+  #shop .grid { min-height: 228px; align-content: start; }
   #shop .row { display: flex; gap: 16px; }
   #shop .row .btn { min-height: 56px; padding: 0 20px; }
   #shop, #menu, #over { z-index: 10; }
@@ -60,14 +64,13 @@
   <footer>
     <button id="oil" class="btn ghost" aria-label="Oil"><span class="icon" style="font-size:24px;padding:0;color:#e45c10">&#xE013;</span> <b id="oilN">1</b></button>
     <div style="flex:1"></div>
-    <button id="dir" class="btn ghost icon" aria-label="Reverse train">&#xE007;</button>
-    <div style="flex:1"></div>
     <button id="build" class="btn" data-i18n="build"></button>
   </footer>
 </div>
 <section id="shop" class="overlay" hidden>
   <h2 id="shopTitle"></h2>
   <p id="shopCoins"></p>
+  <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="row"><button id="back" class="btn ghost" data-i18n="back"></button><button id="next" class="btn" data-i18n="next"></button></div>
 </section>

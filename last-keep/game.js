@@ -1,30 +1,43 @@
-// Last Keep renderer + input + juice. The keep sits at the bottom inside an oval railway; zombies walk down to the wall,
-// dragons fly over it. The guns ride a train around the keep and auto-fire; hold/drag to focus fire, the arrow button
-// reverses the train. Rules and numbers: logic.js.
+// Last Keep renderer + input + juice. The keep sits at the bottom; zombies walk down to the wall, dragons fly over it.
+// The guns ride a train on a straight railway behind the wall (it bounces between the ends by itself) and auto-fire;
+// hold/drag to focus fire. Barracks in the wall send soldiers out to brawl, catapults beside the keep lob burning
+// stones. Rules and numbers: logic.js.
 (() => {
   const T = {
     en: { title: 'Last Keep', wave: 'Wave', coins: 'Gold', oil: 'Oil', build: 'Build', back: 'Back', next: 'Next wave',
       play: 'Defend', again: 'Again', fallen: 'The keep has fallen',
-      howto: 'Zombies and dragons march on your keep. Your gun train circles it: hold to aim, tap the arrow to reverse. Spend gold between waves.',
+      howto: 'Zombies and dragons march on your keep. Your gun train patrols the wall: hold to aim. Spend gold on guns, barracks and catapults.',
       held: 'Wave %d held!', shop: 'Build', gold: 'Gold: %d', lv: 'LV %d', max: 'MAX', full: 'FULL',
       best: 'Best: wave %d · %d pts', overText: 'Wave %d · %d pts · %d kills', newBest: 'New best!',
-      tipAim: 'Hold to aim', tipTrain: 'Arrow: reverse the train', tipWave: 'Wave %d', boss: 'Dragon lord!', waveBanner: 'Wave %d', wallDown: 'Wall down!',
+      tipAim: 'Hold to aim', tipBuild: 'Build: barracks & catapults', tipWave: 'Wave %d', boss: 'Dragon lord!', waveBanner: 'Wave %d', wallDown: 'Wall down!',
+      tabs: { train: 'Train', troops: 'Barracks', siege: 'Catapults', wall: 'Wall' },
+      needs: { barracks: 'Build a barracks first', catapult: 'Build a catapult first' },
       items: { rate: 'Fire rate', dmg: 'Damage', range: 'Range', tower: 'New wagon', pierce: 'Piercing', flak: 'Flak',
+        barracks: 'Barracks', drill: 'Drill', armor: 'Armor', blades: 'Blades',
+        catapult: 'Catapult', reload: 'Reload', stone: 'Heavy stone', fire: 'Pitch',
         oil: 'Oil barrel', wall: 'Thick wall', repair: 'Fix wall', mend: 'Mend keep' },
       desc: { rate: 'Guns shoot faster', dmg: 'More damage per shot', range: 'Guns reach farther', tower: 'Add a gun wagon to the train',
-        pierce: 'Shots pierce +1 enemy', flak: 'More damage vs dragons', oil: 'Burn the wall line 4 s', wall: 'Wall gets more HP',
-        repair: 'Restore the wall', mend: 'Heal the keep' } },
+        pierce: 'Shots pierce +1 enemy', flak: 'More damage vs dragons',
+        barracks: 'Sends soldiers to fight', drill: 'Soldiers come out faster', armor: 'Tougher soldiers, new armor', blades: 'Soldiers hit harder',
+        catapult: 'Lobs fire stones at crowds', reload: 'Catapults throw sooner', stone: 'Bigger blast damage', fire: 'Ground fire burns longer',
+        oil: 'Burn the wall line 4 s', wall: 'Wall gets more HP', repair: 'Restore the wall', mend: 'Heal the keep' } },
     es: { title: 'La Última Torre', wave: 'Oleada', coins: 'Oro', oil: 'Aceite', build: 'Mejorar', back: 'Volver', next: 'Siguiente',
       play: 'Defender', again: 'Otra vez', fallen: 'La torre ha caído',
-      howto: 'Zombis y dragones marchan hacia tu torre. Tu tren armado la rodea: mantén para apuntar, toca la flecha para invertir. Gasta oro entre oleadas.',
+      howto: 'Zombis y dragones marchan hacia tu torre. Tu tren armado patrulla el muro: mantén para apuntar. Gasta oro en armas, cuarteles y catapultas.',
       held: '¡Oleada %d resistida!', shop: 'Mejorar', gold: 'Oro: %d', lv: 'NV %d', max: 'MÁX', full: 'LLENO',
       best: 'Récord: oleada %d · %d pts', overText: 'Oleada %d · %d pts · %d bajas', newBest: '¡Nuevo récord!',
-      tipAim: 'Mantén para apuntar', tipTrain: 'Flecha: invierte el tren', tipWave: 'Oleada %d', boss: '¡Señor dragón!', waveBanner: 'Oleada %d', wallDown: '¡Cayó el muro!',
+      tipAim: 'Mantén para apuntar', tipBuild: 'Mejorar: cuarteles y catapultas', tipWave: 'Oleada %d', boss: '¡Señor dragón!', waveBanner: 'Oleada %d', wallDown: '¡Cayó el muro!',
+      tabs: { train: 'Tren', troops: 'Cuartel', siege: 'Catapultas', wall: 'Muralla' },
+      needs: { barracks: 'Primero un cuartel', catapult: 'Primero una catapulta' },
       items: { rate: 'Cadencia', dmg: 'Daño', range: 'Alcance', tower: 'Nuevo vagón', pierce: 'Perforante', flak: 'Antiaéreo',
+        barracks: 'Cuartel', drill: 'Instrucción', armor: 'Armadura', blades: 'Espadas',
+        catapult: 'Catapulta', reload: 'Recarga', stone: 'Piedra', fire: 'Brea',
         oil: 'Barril', wall: 'Muralla', repair: 'Reparar', mend: 'Restaurar' },
       desc: { rate: 'Disparan más rápido', dmg: 'Más daño por disparo', range: 'Llegan más lejos', tower: 'Suma un vagón con arma',
-        pierce: 'Las balas atraviesan +1', flak: 'Más daño a dragones', oil: 'Quema el muro 4 s', wall: 'Más vida al muro',
-        repair: 'Repara el muro', mend: 'Cura la torre' } },
+        pierce: 'Las balas atraviesan +1', flak: 'Más daño a dragones',
+        barracks: 'Envía soldados a pelear', drill: 'Salen soldados más rápido', armor: 'Soldados duros, nueva armadura', blades: 'Soldados pegan más',
+        catapult: 'Lanza piedras de fuego', reload: 'Disparan más seguido', stone: 'Más daño de explosión', fire: 'El fuego dura más',
+        oil: 'Quema el muro 4 s', wall: 'Más vida al muro', repair: 'Repara el muro', mend: 'Cura la torre' } },
   };
   const qs = new URLSearchParams(location.search);
   const lang = qs.get('lang') || (navigator.language || 'en').slice(0, 2);
@@ -41,8 +54,8 @@
   try { best = { ...best, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* fresh */ }
 
   let px, s, bg, decal, mode = 'menu';
-  const tracers = [], flashes = [], casings = [], floats = [];
-  let banner = null, aimUntil = 0, pointer = null, lastGun = 0, lastCoin = 0, lastHurt = 0, hpShown = 100;
+  const tracers = [], flashes = [], casings = [], floats = [], rings = [];
+  let banner = null, aimUntil = 0, pointer = null, lastGun = 0, lastClash = 0, lastCoin = 0, lastHurt = 0, hpShown = 100;
 
   // ---------- sprites (string art, DESIGN.md) ----------
   const ZOMBIE = [
@@ -65,17 +78,32 @@
     ['.......t.......', '.......r.......', '.......r.......', '......rrr......', '.....rrrrr.....', '..ddrrrlrrrdd..',
       '.ddddrrlrrdddd.', 'dddddrrlrrddddd', 'dd...yrrry...dd', 'd.....rrr.....d', '......ooo......'],
   ];
+  const KNIGHT = [
+    ['..SSS..', '.SkRkS.', '.SSSSS.', '..ggg..', 'DSSSSSG', 'DdSsSSG', 'DSSSSS.', '.nn.nn.', '.kk..n.', '.....k.'],
+    ['..SSS..', '.SkRkS.', '.SSSSS.', '..ggg..', 'DSSSSSG', 'DdSSsSG', 'DSSSSS.', '.nn.nn.', '.n..kk.', '.k.....'],
+  ];
+  // Soldiers: helmet + body in the armor tier colour (A light, a dark), blade in the blades tier colour (w), skin f.
+  const SOLDIER = [
+    ['..AA...', '.AAAA..', '.fkfk.w', '.AAAA.w', 'aAAAAfw', '.AaAA..', '.n..n..', '.k..k..'],
+    ['..AA...', '.AAAA..', '.fkfk.w', '.AAAA.w', 'aAAAAfw', '.AaAA..', '..nn...', '..kk...'],
+    ['..AA..w', '.AAAAw.', '.fkfkw.', '.AAAf..', 'aAAAA..', '.AaAA..', '.n..n..', '.k..k..'], // swing
+    ['..AA...', '.AAAA..', '.fkfk..', '.AAAA..', 'aAAAAff', '.AaAAww', '.n..nww', '.k..k..'],
+  ];
+  // tiers: cloth blue, iron, bronze, gold, royal
+  const ARMOR = [[C.sky, C.blue], [C.white, C.gray], [C.peach, C.orange], [C.gold, C.tan], [C.rose, C.purple]];
+  const BLADE = [C.tan, C.silver, C.ice, C.gold, C.orange];
   const SKIN = {
     zombie: { G: C.lime, g: C.green, R: C.red, b: C.tan, B: C.brown, n: C.navy, k: C.ink },
     runner: { W: C.white, S: C.silver, k: C.ink },
+    knight: { S: C.silver, s: C.gray, k: C.ink, R: C.red, g: C.green, G: C.lime, D: C.navy, d: C.blue, n: C.navy },
     brute: { P: C.lilac, p: C.purple, R: C.gold, w: C.white, M: C.maroon, Y: C.gold, n: C.brown, k: C.ink },
     dragon: { t: C.maroon, r: C.red, l: C.peach, d: C.maroon, y: C.gold, o: C.orange },
     boss: { t: '#200058', r: C.purple, l: C.lilac, d: '#a8006c', y: C.gold, o: C.pink },
   };
-  const ART = { zombie: ZOMBIE, runner: SKEL, brute: BRUTE, dragon: DRAGON, boss: DRAGON };
-  const GORE = { zombie: [C.lime, C.green, C.forest], runner: [C.white, C.silver], brute: [C.lilac, C.purple, C.maroon],
+  const ART = { zombie: ZOMBIE, runner: SKEL, knight: KNIGHT, brute: BRUTE, dragon: DRAGON, boss: DRAGON };
+  const GORE = { zombie: [C.lime, C.green, C.forest], runner: [C.white, C.silver], knight: [C.silver, C.lime, C.gray], brute: [C.lilac, C.purple, C.maroon],
     dragon: [C.red, C.orange, C.gold], boss: [C.pink, C.purple, C.gold, C.white] };
-  const WHITE = Object.fromEntries('GgRbBnkWSPpwMYtrldyo'.split('').map(k => [k, C.white]));
+  const WHITE = Object.fromEntries('GgRbBnkWSsDdPpwMYtrldyo'.split('').map(k => [k, C.white]));
 
   function sprite(g, rows, x, y, colors, k = 1, flip = false) {
     const w = rows[0].length, h = rows.length, ox = Math.round(x - (w * k) / 2), oy = Math.round(y - (h * k) / 2);
@@ -84,6 +112,7 @@
       if (c !== '.') { g.fillStyle = colors[c]; g.fillRect(ox + i * k, oy + j * k, k, k); }
     }
   }
+  const now = () => performance.now();
   const rect = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   function line(g, x0, y0, x1, y1, c) { // Bresenham, integer pixels
     x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
@@ -102,7 +131,7 @@
   // ---------- baked background: night meadow, treeline, graves, dirt road to the gate ----------
   function bake(W, H) {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const b = c.getContext('2d'), k = Logic.track(W, H);
+    const b = c.getContext('2d'), L = Logic.layout({ W, H });
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const n = hash(x >> 3, y >> 3) * 0.5 + hash(x >> 1, y >> 1) * 0.3 + Pixel.dither(x, y) * 0.35;
       const road = Math.abs(x - W / 2 + Math.sin(y / 23) * 5) < 6 + Math.sin(y / 9);
@@ -113,16 +142,27 @@
     }
     for (let i = 0; i < 14; i++) { // graves
       const gx = 6 + Math.floor(hash(i, 3) * (W - 12)), gy = 18 + Math.floor(hash(i, 5) * (H * 0.5));
-      if (Math.abs(gx - W / 2) < 11 || gy > k.cy - k.b - 26) continue;
+      if (Math.abs(gx - W / 2) < 11 || gy > L.wallY - 14) continue;
       rect(b, gx - 2, gy + 4, 6, 1, '#001c00');
       if (i % 3) { rect(b, gx - 1, gy - 1, 4, 5, C.gray); rect(b, gx - 1, gy - 1, 4, 1, C.silver); rect(b, gx, gy + 1, 2, 1, C.ink); }
       else { rect(b, gx, gy - 2, 1, 6, C.silver); rect(b, gx - 1, gy, 3, 1, C.silver); }
     }
-    // oval railway: gravel bed, sleepers, two rails
-    const ov = (th, d) => [k.cx + (k.a + d) * Math.cos(th), k.cy + (k.b + d) * Math.sin(th)];
-    for (let th = 0; th < 6.2832; th += 0.01) for (let d = -4; d <= 4; d++) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, Pixel.dither(x | 0, y | 0) > 0 ? '#383838' : '#2c2c2c'); }
-    for (let th = 0; th < 6.2832; th += 0.11) for (let d = -3; d <= 3; d++) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, C.brown); }
-    for (let th = 0; th < 6.2832; th += 0.008) for (const d of [-2, 2]) { const [x, y] = ov(th, d); rect(b, x, y, 1, 1, d < 0 ? C.silver : C.gray); }
+    // courtyard behind the wall: packed earth
+    for (let y = L.wallY + 8; y < H; y++) for (let x = 0; x < W; x++) {
+      const n = hash(x >> 2, y >> 2) * 0.6 + Pixel.dither(x, y) * 0.4;
+      b.fillStyle = n > 0.6 ? '#3c2808' : n > 0.2 ? '#2c1800' : '#201000'; b.fillRect(x, y, 1, 1);
+    }
+    // straight railway along the wall: gravel bed, sleepers, two rails, buffer stops at both ends
+    const ty = L.trackY;
+    for (let y = ty - 4; y <= ty + 4; y++) for (let x = 0; x < W; x++) rect(b, x, y, 1, 1, Pixel.dither(x, y) > 0 ? '#383838' : '#2c2c2c');
+    for (let x = 2; x < W; x += 4) rect(b, x, ty - 3, 2, 7, C.brown);
+    for (let x = 0; x < W; x++) { rect(b, x, ty - 2, 1, 1, C.silver); rect(b, x, ty + 2, 1, 1, C.gray); }
+    for (const x of [1, W - 3]) { rect(b, x, ty - 4, 2, 9, C.ink); rect(b, x, ty - 3, 2, 2, C.red); }
+    // catapult pads (dirt circles) so the empty slots read as "build here"
+    for (let i = 0; i < 4; i++) {
+      const p = Logic.catPos({ W, H }, i);
+      for (let dy = -4; dy <= 3; dy++) for (let dx = -7; dx <= 7; dx++) if ((dx * dx) / 49 + (dy * dy) / 16 <= 1) rect(b, p.x + dx, p.y + dy, 1, 1, Pixel.dither(p.x + dx, p.y + dy) > 0.3 ? '#503000' : '#3c2808');
+    }
     for (let x = 0; x < W; x++) { // dark forest edge at the top
       const h = 8 + Math.floor(hash(x >> 1, 9) * 4) + ((x % 7 === 3) ? 4 : 0);
       for (let y = 0; y < h; y++) { b.fillStyle = y < h - 3 ? '#000' : (Pixel.dither(x, y) > 0 ? '#001c00' : '#000'); b.fillRect(x, y, 1, 1); }
@@ -147,11 +187,29 @@
       if (frac < 0.5 && hash(seg, 9) < 0.6) rect(g, x + 3, wallY + 2, 1, 3, C.ink); // cracks
     }
     rect(g, 0, wallY + 8, s.W, 1, '#001c00');
+    s.barracks.forEach((b, i) => drawBarracks(g, i, b));
+  }
+
+  // Barracks: a squat gatehouse in the wall, door facing the field, banner in the soldiers' armor colour.
+  function drawBarracks(g, i, b) {
+    const p = Logic.barracksPos(s, i), x = p.x - 6, y = p.y - 6, [al, ad] = ARMOR[s.up.armor], open = now() - (b.openAt || -1e9) < 350;
+    rect(g, x - 1, y - 1, 14, 16, C.ink);
+    for (let yy = y; yy < y + 14; yy++) for (let xx = x; xx < x + 12; xx++) {
+      const mortar = (yy - y) % 4 === 3 || (xx + (((yy - y) / 4) | 0) * 3) % 6 === 0;
+      g.fillStyle = mortar ? '#383838' : Pixel.dither(xx, yy) > 0.4 ? C.silver : C.gray; g.fillRect(xx, yy, 1, 1);
+    }
+    rect(g, x, y, 12, 1, C.white);
+    for (let k = 0; k < 12; k += 4) { rect(g, x + k, y - 3, 3, 3, C.gray); rect(g, x + k, y - 3, 3, 1, C.white); } // crenels
+    rect(g, x + 3, y + 5, 6, 9, C.ink); // door arch
+    rect(g, x + 4, y + 4, 4, 1, C.ink);
+    if (open) { rect(g, x + 4, y + 6, 4, 8, '#f8d878'); rect(g, x + 4, y + 6, 4, 1, C.gold); }
+    else { rect(g, x + 4, y + 6, 4, 8, C.brown); rect(g, x + 5, y + 6, 1, 8, '#2c1800'); rect(g, x + 7, y + 9, 1, 1, C.gold); }
+    rect(g, x + 10, y - 8, 1, 6, C.ink); rect(g, x + 7, y - 8, 3, 3, al); rect(g, x + 7, y - 5, 2, 1, ad); // pennant
   }
 
   // The keep: a compact stone block inside the railway, two corner towers, a gate, banners.
   function drawKeep(g, now) {
-    const { keepY, track: k } = Logic.layout(s), x0 = Math.round(k.cx - 20), x1 = Math.round(k.cx + 20), y1 = Math.round(k.cy + 11);
+    const { keepY } = Logic.layout(s), k = { cx: s.W / 2 }, x0 = Math.round(k.cx - 20), x1 = Math.round(k.cx + 20), y1 = s.H - 4;
     rect(g, x0 - 1, keepY - 1, x1 - x0 + 2, y1 - keepY + 2, C.ink);
     for (let y = keepY; y < y1; y++) for (let x = x0; x < x1; x++) { // brick body
       const row = ((y - keepY) / 4) | 0, mortar = (y - keepY) % 4 === 3 || (x + row * 3) % 8 === 0;
@@ -179,24 +237,84 @@
     }
   }
 
-  // The train: locomotive + one flatbed per gun, coupled along the oval. Drawn far-to-near so front cars overlap.
-  function drawTrain(g, now) {
-    const cars = [{ th: s.train.th, loco: true }, ...s.guns.map((_, i) => ({ th: Logic.wagonAngle(s, i), i }))]
-      .map(c => ({ ...c, ...Logic.onTrack(s, c.th) }));
-    for (let j = 1; j < cars.length; j++) line(g, cars[j - 1].x, cars[j - 1].y, cars[j].x, cars[j].y, C.ink); // couplings
-    for (const c of [...cars].sort((a, b) => a.y - b.y)) {
-      const x = Math.round(c.x), y = Math.round(c.y);
-      rect(g, x - 4, y + 4, 9, 1, 'rgba(0,0,0,0.45)');
-      if (c.loco) {
-        rect(g, x - 4, y - 4, 9, 8, C.ink); rect(g, x - 3, y - 3, 7, 6, C.red); rect(g, x - 3, y - 3, 7, 1, C.peach);
-        rect(g, x - 2, y - 2, 3, 3, '#580000'); rect(g, x - 1, y - 1, 1, 1, C.gold); // cab window glow
-        rect(g, x + 2, y - 6, 2, 3, C.ink); rect(g, x + 2, y - 6, 2, 1, C.gray); // chimney
-        rect(g, x - 4, y + 3, 2, 1, C.gold); rect(g, x + 3, y + 3, 2, 1, C.gold); // lamps
-      } else {
-        rect(g, x - 4, y - 3, 9, 7, C.ink); rect(g, x - 3, y - 2, 7, 5, C.brown); rect(g, x - 3, y - 2, 7, 1, C.tan);
-        rect(g, x - 3, y + 2, 1, 1, C.gray); rect(g, x + 3, y + 2, 1, 1, C.gray); // wheels
-        drawGun(g, c.i, now);
+  // The train: locomotive at the left end + one flatbed per gun, on the straight railway behind the wall.
+  function drawTrain(g) {
+    const y = Logic.layout(s).trackY, x0 = Math.round(s.train.x), n = s.guns.length, face = s.train.dir;
+    line(g, x0, y + 1, x0 + n * Logic.CAR, y + 1, C.ink); // couplings
+    rect(g, x0 - 4, y + 4, n * Logic.CAR + 9, 1, 'rgba(0,0,0,0.45)');
+    // locomotive
+    rect(g, x0 - 4, y - 4, 9, 8, C.ink); rect(g, x0 - 3, y - 3, 7, 6, C.red); rect(g, x0 - 3, y - 3, 7, 1, C.peach);
+    const cab = face > 0 ? x0 - 3 : x0 + 1;
+    rect(g, cab, y - 2, 3, 3, '#580000'); rect(g, cab + 1, y - 1, 1, 1, C.gold); // cab window glow
+    rect(g, x0 + (face > 0 ? 2 : -3), y - 6, 2, 3, C.ink); rect(g, x0 + (face > 0 ? 2 : -3), y - 6, 2, 1, C.gray); // chimney
+    rect(g, x0 + (face > 0 ? 4 : -5), y + 1, 1, 2, C.gold); // head lamp on the leading side
+    const spin = ((s.t * 8) | 0) % 2;
+    for (const wx of [-3, 2]) rect(g, x0 + wx + spin, y + 3, 2, 1, C.gray);
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (i + 1) * Logic.CAR;
+      rect(g, x - 4, y - 3, 9, 7, C.ink); rect(g, x - 3, y - 2, 7, 5, C.brown); rect(g, x - 3, y - 2, 7, 1, C.tan);
+      rect(g, x - 3 + spin, y + 3, 1, 1, C.gray); rect(g, x + 2 + spin, y + 3, 1, 1, C.gray); // wheels
+      drawGun(g, i, now());
+    }
+  }
+
+  // Catapult: wooden frame with wheels; the arm snaps up when it throws and winds back down while reloading.
+  function drawCatapult(g, i, c) {
+    const p = Logic.catPos(s, i), since = s.t - c.shotAt, rl = Logic.stats(s).reload;
+    const up = since < 0.12 ? since / 0.12 : since < 0.4 ? 1 : Math.max(0, 1 - (since - 0.4) / Math.max(0.3, rl * 0.6 - 0.4));
+    const a = Math.PI - 0.35 - up * 1.9, px = p.x, py = p.y - 6; // arm: rest = lying back to the left, thrown = up and over
+    rect(g, px - 8, p.y + 4, 17, 1, 'rgba(0,0,0,0.5)');
+    rect(g, px - 7, p.y - 1, 15, 4, C.ink); rect(g, px - 6, p.y, 13, 2, C.tan); rect(g, px - 6, p.y, 13, 1, C.cream); // sled
+    for (const wx of [-5, 5]) { rect(g, px + wx - 2, p.y + 1, 4, 4, C.ink); rect(g, px + wx - 1, p.y + 2, 2, 2, C.brown); rect(g, px + wx - 1, p.y + 2, 1, 1, C.tan); }
+    for (const ux of [-3, 3]) { rect(g, px + ux - 1, py - 1, 3, 8, C.ink); rect(g, px + ux, py, 1, 6, C.tan); } // uprights
+    rect(g, px - 3, py - 1, 7, 2, C.ink); rect(g, px - 2, py - 1, 5, 1, C.brown); // axle
+    const ex = px + Math.cos(a) * 11, ey = py + Math.sin(a) * 11;
+    line(g, px, py + 1, ex, ey + 1, C.ink); line(g, px, py, ex, ey, C.tan); line(g, px + 1, py, ex + 1, ey, C.brown);
+    rect(g, ex - 2, ey - 2, 5, 3, C.ink); rect(g, ex - 1, ey - 1, 3, 1, C.brown); // cup
+    if (up === 0) { // loaded stone (burning once you bought pitch)
+      rect(g, ex - 1, ey - 3, 3, 3, C.gray); rect(g, ex - 1, ey - 3, 2, 1, C.silver);
+      if (s.up.fire) { const f = ((now() / 90) | 0) % 2; rect(g, ex, ey - 4 - f, 1, 1 + f, C.orange); rect(g, ex - 1 + f, ey - 4, 1, 1, C.gold); }
+    }
+    rect(g, px, py, 1, 1, C.gold);
+  }
+
+  // A soldier: tier colours from the shop, walk cycle, a two-frame swing while brawling, tiny HP bar when hurt.
+  function drawTroop(g, t) {
+    const [al, ad] = ARMOR[s.up.armor], colors = { A: al, a: ad, w: BLADE[s.up.blades], f: C.peach, k: C.ink, n: '#383838' };
+    const tk = now() / 1000 + t.id * 0.37, frame = t.fight ? 2 + ((tk / 0.18) | 0) % 2 : ((tk / 0.2) | 0) % 2;
+    rect(g, t.x - 2, t.y + 4, 5, 1, 'rgba(0,0,0,0.4)');
+    sprite(g, SOLDIER[frame], t.x, t.y, colors, 1, (t.id & 1) === 1);
+    if (t.hp < t.hpMax) { rect(g, t.x - 3, t.y - 6, 6, 1, C.ink); rect(g, t.x - 3, t.y - 6, Math.max(1, Math.round(6 * t.hp / t.hpMax)), 1, C.sky); }
+  }
+
+  // Stones in flight: shadow on the ground, the fireball up on its arc, sparks trailing behind.
+  function drawStones(g) {
+    for (const b of s.stones) {
+      const p = Math.min(1, b.t / b.T), gx = b.x0 + (b.x1 - b.x0) * p, gy = b.y0 + (b.y1 - b.y0) * p, hgt = b.h * 4 * p * (1 - p);
+      const sh = 1 + Math.round(2 * p); rect(g, gx - sh, gy, sh * 2 + 1, 1, 'rgba(0,0,0,0.5)');
+      const x = Math.round(gx), y = Math.round(gy - hgt), r = hgt > b.h * 0.6 ? 2 : 1;
+      rect(g, x - r - 1, y - r, r * 2 + 3, r * 2 + 1, C.red); rect(g, x - r, y - r - 1, r * 2 + 1, r * 2 + 3, C.red);
+      rect(g, x - r, y - r, r * 2 + 1, r * 2 + 1, C.orange); rect(g, x - 1, y - 1, 2, 2, C.gold); rect(g, x - 1, y - 1, 1, 1, C.cream);
+      if (Math.random() < 0.7) fx.burst(x, y, [C.orange, C.red, C.gold, '#383838'], 1, 10, -25);
+    }
+  }
+  function drawPatches(g, t) {
+    for (const p of s.patches) {
+      const k = Math.min(1, p.t / 0.6);
+      for (let i = 0; i < 9; i++) {
+        const a = hash(i, p.x | 0) * 6.283, d = hash(i, p.y | 0) * p.r, x = Math.round(p.x + Math.cos(a) * d), y = Math.round(p.y + Math.sin(a) * d * 0.55);
+        const h = Math.round((2 + ((hash(i, (t / 70) | 0) * 4) | 0)) * k);
+        if (h <= 0) continue;
+        rect(g, x, y - h, 2, h, C.red); rect(g, x, y - Math.ceil(h * 0.6), 2, Math.ceil(h * 0.6), C.orange); rect(g, x, y - 1, 2, 1, C.gold);
       }
+    }
+  }
+  function drawRings(g, dt) {
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i]; r.life -= dt;
+      if (r.life <= 0) { rings.splice(i, 1); continue; }
+      const rad = r.max * (1 - r.life / r.t), c = r.life > r.t * 0.5 ? C.cream : C.orange;
+      for (let a = 0; a < 6.283; a += 1.2 / Math.max(2, rad)) rect(g, r.x + Math.cos(a) * rad, r.y + Math.sin(a) * rad * 0.55, 1, 1, c);
     }
   }
 
@@ -219,7 +337,7 @@
     if (e.fly) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(Math.round(e.x - 4 * k), Math.round(e.y + 10 * k), 8 * k, 2); }
     else rect(g, e.x - 2, e.y + e.r + 1, 5, 1, 'rgba(0,0,0,0.4)');
     sprite(g, art[frame], e.x, e.y + bob, colors, k, flip);
-    if (e.type !== 'zombie' && e.type !== 'runner' && e.hp < e.hpMax) { // health pip bar
+    if (e.type !== 'zombie' && e.type !== 'runner' && e.hp < e.hpMax) { // health pip bar (knights, ogres, dragons)
       const w = e.type === 'boss' ? 28 : 10, y = Math.round(e.y - (art[0].length > 11 ? 8 : 7) * k);
       rect(g, e.x - w / 2, y, w, 2, C.ink); rect(g, e.x - w / 2, y, Math.max(1, Math.round(w * e.hp / e.hpMax)), 2, e.type === 'boss' ? C.pink : C.lime);
     }
@@ -242,11 +360,16 @@
     g.drawImage(bg, 0, 0); g.drawImage(decal, 0, 0);
     drawWall(g);
     drawKeep(g, now);
-    drawTrain(g, now);
-    if (mode === 'play' && Math.random() < 0.12) { const l = Logic.onTrack(s, s.train.th); fx.burst(l.x + 3, l.y - 7, ['#7c7c7c', '#bcbcbc'], 1, 6, -18); } // chimney smoke
-    const sorted = [...s.enemies].sort((a, b) => (a.fly - b.fly) || (a.y - b.y));
-    for (const e of sorted) drawEnemy(g, e, now);
+    s.cats.forEach((c, i) => drawCatapult(g, i, c));
+    drawTrain(g);
+    if (mode === 'play' && Math.random() < 0.12) { const y = Logic.layout(s).trackY; fx.burst(s.train.x + (s.train.dir > 0 ? 3 : -2), y - 7, ['#7c7c7c', '#bcbcbc'], 1, 6, -18); } // chimney smoke
+    drawPatches(g, now);
+    const bodies = [...s.enemies.filter(e => !e.fly).map(e => ({ y: e.y, e })), ...s.troops.map(t => ({ y: t.y, t }))].sort((a, b) => a.y - b.y);
+    for (const b of bodies) b.e ? drawEnemy(g, b.e, now) : drawTroop(g, b.t);
+    for (const e of s.enemies) if (e.fly) drawEnemy(g, e, now);
     drawFire(g, now);
+    drawStones(g);
+    drawRings(g, dt);
     for (let i = tracers.length - 1; i >= 0; i--) {
       const tr = tracers[i]; tr.life -= dt;
       if (tr.life <= 0) { tracers.splice(i, 1); continue; }
@@ -330,11 +453,32 @@
         for (let x = 4; x < s.W; x += 12) fx.burst(x, wallY + 3, [C.gray, C.silver, '#383838'], 6, 40, 90);
         Juice.sfx('hit', { pitch: 0.5 }); Juice.haptic('heavy'); Juice.shake(cv, 9, 400);
         setBanner(t.wallDown, C.red, 1400, true);
-      } else if (e.k === 'reverse') {
-        const l = Logic.onTrack(s, s.train.th);
-        fx.burst(l.x, l.y, [C.white, C.silver, C.gray], 14, 30, -20); // steam
-        Juice.sfx('whoosh', { pitch: 1.4, volume: 0.6 }); Juice.sfx('key', { pitch: 0.5, volume: 0.8 }); Juice.haptic('medium');
-        syncDir(); Juice.punch($('dir'), 1.15, 160);
+      } else if (e.k === 'bounce') { // the train hits a buffer stop and backs up: steam + clank
+        const y = Logic.layout(s).trackY, x = e.end === 'left' ? 3 : s.W - 3;
+        fx.burst(x, y - 2, [C.white, C.silver, C.gray], 8, 24, -20); fx.burst(x, y, [C.gold, C.cream], 3, 30, 60);
+        Juice.sfx('key', { pitch: 0.45, volume: 0.6 });
+      } else if (e.k === 'troop') { // a soldier marches out of the barracks
+        const b = s.barracks[e.home]; if (b) b.openAt = now;
+        fx.burst(e.x, e.y + 2, ['#5c3c10', C.tan], 5, 18, 30);
+        Juice.sfx('tap', { pitch: 0.7, volume: 0.5 });
+      } else if (e.k === 'clash') { // blade on claw
+        fx.burst(e.x, e.y, [C.white, C.cream, ...GORE[e.type]], 4, 35, 60);
+        if (now - lastClash > 70) { lastClash = now; Juice.sfx('key', { pitch: 1.6 + Math.random() * 0.6, volume: 0.35 }); }
+      } else if (e.k === 'troopDie') {
+        const [al, ad] = ARMOR[s.up.armor];
+        fx.burst(e.x, e.y, [al, ad, C.red, '#580000'], 14, 40, 70);
+        splat(e.x, e.y + 3, '#580000', 4);
+        Juice.sfx('hit', { pitch: 1.3, volume: 0.3 }); Juice.haptic('light');
+      } else if (e.k === 'launch') { // catapult arm snaps
+        fx.burst(e.x, e.y - 9, [C.orange, C.gold], 6, 25, -10); fx.burst(e.x, e.y + 2, ['#5c3c10', C.tan], 4, 20, 20);
+        Juice.sfx('whoosh', { pitch: 0.8, volume: 0.7 }); Juice.sfx('key', { pitch: 0.35, volume: 0.6 });
+      } else if (e.k === 'impact') { // fireball lands: blast ring, fire, dirt, scorch, shake
+        fx.burst(e.x, e.y, [C.gold, C.orange, C.red, C.cream], 26, 70, 40);
+        fx.burst(e.x, e.y, ['#5c3c10', '#383838', C.tan], 10, 45, 90);
+        rings.push({ x: e.x, y: e.y, max: Logic.SPLASH, t: 0.28, life: 0.28 });
+        splat(e.x, e.y, '#1c1c1c', 14); splat(e.x, e.y, '#2c1800', 10);
+        Juice.sfx('hit', { pitch: 0.55, volume: 0.9 }); Juice.sfx('whoosh', { pitch: 0.5, volume: 0.6 });
+        Juice.haptic('medium'); Juice.shake(cv, 4, 180);
       } else if (e.k === 'oil') {
         for (let x = 4; x < s.W; x += 8) fx.burst(x, e.y - 3, [C.gold, C.orange, C.red], 5, 40, -30);
         Juice.sfx('whoosh', { pitch: 0.6, volume: 1 }); Juice.sfx('hit', { pitch: 0.7 }); Juice.haptic('heavy'); Juice.shake(cv, 7);
@@ -376,7 +520,8 @@
     $('hpBar').style.width = (100 * s.hp / s.hpMax) + '%';
     $('wallBar').style.width = (100 * s.wall / st.wallMax) + '%';
     $('oil').disabled = !(s.oil > 0 && s.phase === 'wave');
-    $('tip').textContent = s.t < 6 ? t.tipAim : t.tipTrain; $('tip').hidden = !(mode === 'play' && s.wave === 1 && s.phase === 'wave' && s.t < 12);
+    $('tip').textContent = s.t < 6 ? t.tipAim : t.tipBuild; $('tip').hidden = !(mode === 'play' && s.wave <= 2 && s.phase === 'wave' && s.t < (s.wave === 1 ? 6 : 5) && !(s.wave === 2 && s.up.barracks + s.up.catapult));
+    if (s.wave === 2) $('tip').textContent = t.tipBuild;
   }
 
   // ---------- shop ----------
@@ -389,21 +534,31 @@
     renderShop(); $('shop').hidden = false; pointer = null; s.aim = null;
     Juice.sfx('pop');
   }
+  let tab = 'train';
   function renderShop() {
     $('shopCoins').textContent = fmt(t.gold, s.coins);
+    const tabs = $('tabs'); tabs.textContent = '';
+    for (const [k, ids] of Object.entries(Logic.TABS)) { // tab label + how many things in it you can afford
+      const b = document.createElement('button'), n = ids.filter(id => !Logic.locked(s, id) && Logic.cost(s, id) <= s.coins).length;
+      b.className = 'btn tab' + (k === tab ? '' : ' ghost'); b.dataset.tab = k;
+      b.innerHTML = `${t.tabs[k]}${n ? ` <b>${n}</b>` : ''}`;
+      b.onclick = () => { if (tab !== k) { tab = k; Juice.sfx('tap'); renderShop(); } };
+      tabs.appendChild(b);
+    }
     const grid = $('grid'); grid.textContent = '';
-    for (const id of Logic.SHOP) {
-      const c = Logic.cost(s, id), u = Logic.UPG[id], b = document.createElement('button');
+    for (const id of Logic.TABS[tab]) {
+      const c = Logic.cost(s, id), b = document.createElement('button'), lock = Logic.locked(s, id);
       const maxed = !isFinite(c), lv = Logic.level(s, id);
-      b.className = 'btn ghost item' + (maxed ? ' maxed' : '');
-      b.disabled = !(c <= s.coins);
+      b.className = 'btn ghost item' + (maxed ? ' maxed' : ''); b.dataset.id = id;
+      b.disabled = lock || !(c <= s.coins);
       const lvText = id === 'repair' || id === 'mend' ? (maxed ? t.full : '') : id === 'oil' ? '×' + lv : maxed ? t.max : fmt(t.lv, lv);
-      b.innerHTML = `<span>${t.items[id]}</span><span class="desc">${t.desc[id]}</span><span class="meta"><span class="cost">${maxed ? '' : '$' + c}</span><span class="lv">${lvText}</span></span>`;
+      const desc = lock ? t.needs[Logic.UPG[id].needs] : t.desc[id];
+      b.innerHTML = `<span>${t.items[id]}</span><span class="desc">${desc}</span><span class="meta"><span class="cost">${maxed || lock ? '' : '$' + c}</span><span class="lv">${lock ? '' : lvText}</span></span>`;
       b.onclick = () => {
         if (!Logic.buy(s, id)) { Juice.sfx('error'); Juice.haptic('error'); return; }
         Juice.sfx('coin'); Juice.haptic('light');
         renderShop(); hud();
-        const nb = grid.children[Logic.SHOP.indexOf(id)]; if (nb) Juice.punch(nb, 1.08, 160);
+        const nb = grid.querySelector(`[data-id="${id}"]`); if (nb) Juice.punch(nb, 1.08, 160);
       };
       grid.appendChild(b);
     }
@@ -415,8 +570,6 @@
   }
   $('next').onclick = closeShop; $('back').onclick = closeShop;
   $('build').onclick = () => (mode === 'play' ? openShop(s.phase === 'shop') : null);
-  const syncDir = () => { $('dir').textContent = s.train.dir > 0 ? Pixel.ICON.right : Pixel.ICON.left; };
-  $('dir').onclick = () => { if (mode === 'play') Logic.reverse(s); };
   $('oil').onclick = () => { if (mode === 'play' && !Logic.useOil(s)) Juice.sfx('error'); };
 
   // ---------- flow ----------
@@ -424,9 +577,8 @@
     s = Logic.newGame(px.w, px.h);
     bg = bake(px.w, px.h);
     decal = document.createElement('canvas'); decal.width = px.w; decal.height = px.h;
-    tracers.length = flashes.length = casings.length = floats.length = 0;
-    hpShown = s.hp; banner = null; hudKey = '';
-    syncDir();
+    tracers.length = flashes.length = casings.length = floats.length = rings.length = 0;
+    hpShown = s.hp; banner = null; hudKey = ''; tab = 'train';
   }
   function start() {
     newGame(); mode = 'play';
