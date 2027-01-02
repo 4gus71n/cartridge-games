@@ -1,0 +1,20 @@
+{
+  "slug": "mar-del-muerto",
+  "version": 1,
+  "title": "Mar del Muerto",
+  "title_es": "Mar del Muerto",
+  "description": "The dead came out of the sea. Fight your way through Mar del Plata.",
+  "description_es": "Los muertos salieron del mar. Abrite paso por Mar del Plata.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "action",
+    "rpg",
+    "zombies",
+    "dungeon"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#1a0a06",
+  "accent_bottom": "#8a1a10"
+}

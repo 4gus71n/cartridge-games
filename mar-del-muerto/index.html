@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Mar del Muerto</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #8a1a10; --text: #e8dcc0; --muted: #a89878; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  #panel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 16px; z-index: 5; }
+  #box { width: 100%; max-width: 400px; max-height: 92%; overflow-y: auto; background: #14100c; border: 3px solid #6a5a44; box-shadow: 0 0 0 3px #000, 6px 6px 0 3px #3a0a06;
+    padding: 18px 16px; color: var(--text); text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  #box h1 { margin: 6px 0 0; font-size: 32px; line-height: 1.15; font-weight: 400; color: #b01818; text-shadow: 4px 4px 0 #000, 0 0 0 #000; letter-spacing: 2px; }
+  #box h2 { margin: 0; font-size: 24px; font-weight: 400; color: #e0b848; line-height: 1.2; }
+  #box h2.bad { color: #c82020; }
+  #box p { margin: 0; font-size: 16px; line-height: 1.5; }
+  .muted { color: var(--muted); } .small { font-size: 16px; } .gold { color: #e0c050; }
+  .btn { font-size: 16px; padding: 12px 10px; min-height: 48px; background: #d8ccb0; color: #14100c; }
+  .btn.ghost { background: #14100c; color: var(--text); border-color: #a89878; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .row .btn { flex: 1 0 auto; padding: 12px 8px; }
+  .inv { display: flex; flex-direction: column; gap: 6px; }
+  .it { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: #0c0a08; border: 2px solid #4a4034; color: var(--text);
+    padding: 8px 10px; font: inherit; font-size: 16px; min-height: 48px; }
+  .it:active { border-color: #e0b848; } .it:disabled { opacity: .4; }
+  .it span { color: var(--muted); font-size: 16px; }
+  .eq { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+  .slot { border: 2px solid #3a3228; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; }
+  .slot small { color: #6a5a44; font-size: 16px; } .slot span, .aff { color: #8aa0e8; font-size: 16px; } .slot span { color: var(--muted); }
+  .aff { color: #8aa0e8 !important; }
+  .stats { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .zones { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .zones small { color: var(--muted); font-size: 16px; }
+  .lvrow { display: flex; gap: 10px; margin-top: 6px; } .lvb { width: 64px; flex: 0 0 64px; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="panel" hidden><div id="box"></div></div>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
