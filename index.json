@@ -457,6 +457,31 @@
       "updated_at": "2026-12-26T20:30:48+00:00"
     },
     {
+      "slug": "last-keep",
+      "version": 1,
+      "title": "Last Keep",
+      "title_es": "La Última Torre",
+      "description": "Hold the keep against zombie hordes and dragons. Upgrade your guns between waves.",
+      "description_es": "Defiende la torre de hordas zombis y dragones. Mejora tus armas entre oleadas.",
+      "author": "Cartridge Studio",
+      "license": "All rights reserved",
+      "orientation": "portrait",
+      "tags": [
+        "tower-defense",
+        "action",
+        "endless"
+      ],
+      "poster_style": "TAP",
+      "accent_top": "#003000",
+      "accent_bottom": "#a81000",
+      "play_url": "https://4gus71n.github.io/cartridge-games/last-keep/index.html",
+      "package_url": "https://4gus71n.github.io/cartridge-games/packages/last-keep.zip",
+      "package_sha256": "ab320e92cef5aaafd27c96b43c127cf9319127333d4a226cb53ca86500333314",
+      "package_bytes": 27835,
+      "thumbnail_url": "https://4gus71n.github.io/cartridge-games/last-keep/poster.png?v=bc3bfdbcce",
+      "updated_at": "2027-01-02T00:04:29+00:00"
+    },
+    {
       "slug": "minefield",
       "version": 3,
       "title": "Minefield",

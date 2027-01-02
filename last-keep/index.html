@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Last Keep</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #f8b800; }
+  #app { height: 100%; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 12px 6px; }
+  .stat { font-size: 16px; color: var(--muted); text-transform: uppercase; }
+  .stat b { display: block; font-size: 24px; font-weight: 400; color: var(--text); margin-top: 4px; }
+  #coinsBox b { color: var(--accent); }
+  .bars { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .bar { display: flex; align-items: center; gap: 6px; font-size: 16px; }
+  .bar .track { flex: 1; height: 12px; border: 2px solid var(--text); background: #000; }
+  .bar i { display: block; height: 100%; background: #f83800; }
+  .bar.wall i { background: #bcbcbc; }
+  #mute { min-width: 52px; min-height: 52px; }
+  #board { flex: 1; min-height: 0; position: relative; touch-action: none; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  footer { display: flex; align-items: center; gap: 12px; padding: 8px 12px 14px; }
+  footer .btn { min-height: 56px; padding: 0 16px; }
+  #tip { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 16px; color: var(--text); text-shadow: 2px 2px 0 #000; pointer-events: none; text-transform: uppercase; }
+  footer .btn { white-space: nowrap; }
+  #oil b { color: var(--accent); font-weight: 400; }
+  #shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; }
+  #shop .item { min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px;
+    padding: 6px 10px; text-align: left; white-space: nowrap; }
+  #shop .item .meta { display: flex; gap: 10px; }
+  #shop .item .lv { color: var(--muted); } #shop .item .cost { color: var(--accent); }
+  #shop .item.maxed .cost { color: var(--muted); }
+  #shop .row { display: flex; gap: 16px; }
+  #shop .row .btn { min-height: 56px; padding: 0 20px; }
+  #shop, #menu, #over { z-index: 10; }
+  #shop { background: rgba(0,0,0,.9); gap: 14px; overflow-y: auto; justify-content: safe center; padding: 16px; }
+  #shop .item:disabled { opacity: .45; }
+  #menu h2 { font-size: 40px; }
+  .best { color: var(--accent) !important; }
+</style>
+</head>
+<body class="crt">
+<div id="app">
+  <header>
+    <div class="stat"><span data-i18n="wave"></span><b id="wave">0</b></div>
+    <div class="stat" id="coinsBox"><span data-i18n="coins"></span><b id="coins">0</b></div>
+    <div class="bars">
+      <div class="bar keep"><span class="icon" style="font-size:16px;color:#f83800">&#xE00D;</span><div class="track"><i id="hpBar"></i></div></div>
+      <div class="bar wall"><span class="icon" style="font-size:16px">&#xE010;</span><div class="track"><i id="wallBar"></i></div></div>
+    </div>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+  <div id="board"><canvas id="c"></canvas><div id="tip" class="blink" hidden></div></div>
+  <footer>
+    <button id="oil" class="btn ghost"><span data-i18n="oil"></span> <b id="oilN">1</b></button>
+    <div style="flex:1"></div>
+    <button id="build" class="btn" data-i18n="build"></button>
+  </footer>
+</div>
+<section id="shop" class="overlay" hidden>
+  <h2 id="shopTitle"></h2>
+  <p id="shopCoins"></p>
+  <div class="grid" id="grid"></div>
+  <div class="row"><button id="back" class="btn ghost" data-i18n="back"></button><button id="next" class="btn" data-i18n="next"></button></div>
+</section>
+<section id="menu" class="overlay">
+  <h2 data-i18n="title"></h2>
+  <p data-i18n="howto"></p>
+  <p class="best" id="menuBest"></p>
+  <button id="play" class="btn" data-i18n="play"></button>
+</section>
+<section id="over" class="overlay" hidden>
+  <h2 data-i18n="fallen"></h2>
+  <p id="overText"></p>
+  <p class="best" id="overBest"></p>
+  <button id="again" class="btn" data-i18n="again"></button>
+</section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

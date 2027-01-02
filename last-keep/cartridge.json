@@ -1,0 +1,19 @@
+{
+  "slug": "last-keep",
+  "version": 1,
+  "title": "Last Keep",
+  "title_es": "La Última Torre",
+  "description": "Hold the keep against zombie hordes and dragons. Upgrade your guns between waves.",
+  "description_es": "Defiende la torre de hordas zombis y dragones. Mejora tus armas entre oleadas.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": [
+    "tower-defense",
+    "action",
+    "endless"
+  ],
+  "poster_style": "TAP",
+  "accent_top": "#003000",
+  "accent_bottom": "#a81000"
+}
