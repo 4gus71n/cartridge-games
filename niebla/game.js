@@ -11,79 +11,168 @@
     syncMute();
   }
 
-  // ---------------------------------------------------------------- texture atlas (procedural)
-  const AT = 256, TS = 32;
+  // ---------------------------------------------------------------- texture atlas (procedural, painted in code)
+  const AT = 1024;
   const atlas = document.createElement('canvas'); atlas.width = atlas.height = AT;
   const g = atlas.getContext('2d');
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const TILE = {}; let slot = 0;
-  function tile(name, draw) {
-    const x = (slot % 8) * TS, y = Math.floor(slot / 8) * TS; slot++;
-    g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, TS, TS); g.clip(); draw(g); g.restore();
-    TILE[name] = [x / AT, y / AT, TS / AT, TS / AT];
+  const ri = n => Math.floor(rnd() * n);
+  const TILE = {}; let px0 = 0, py0 = 0, rowH = 0, TW = 64, TH = 64;
+  function tile(name, draw, w = 64, h = 64) {
+    if (px0 + w > AT) { px0 = 0; py0 += rowH; rowH = 0; }
+    const x = px0, y = py0; px0 += w; rowH = Math.max(rowH, h); TW = w; TH = h;
+    g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(g); g.restore();
+    TILE[name] = [(x + 0.5) / AT, (y + 0.5) / AT, (w - 1) / AT, (h - 1) / AT];
   }
-  const fill = (c, x = 0, y = 0, w = TS, h = TS) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
-  const speckle = (n, cols, a = 1) => { g.globalAlpha = a; for (let i = 0; i < n; i++) { g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.fillRect(Math.floor(rnd() * TS), Math.floor(rnd() * TS), 1, 1); } g.globalAlpha = 1; };
-  tile('white', () => fill('#fff'));
+  const fill = (c, x = 0, y = 0, w = TW, h = TH) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const speckle = (n, cols, a = 1, s = 1) => { g.globalAlpha = a; for (let i = 0; i < n; i++) { g.fillStyle = cols[ri(cols.length)]; g.fillRect(ri(TW), ri(TH), s, s); } g.globalAlpha = 1; };
+  // soft blotches of dirt / damp
+  const stains = (n, col, r0, r1, a) => { for (let i = 0; i < n; i++) { const x = ri(TW), y = ri(TH), r = r0 + rnd() * (r1 - r0); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a * (0.4 + rnd() * 0.6); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); } g.globalAlpha = 1; };
+  // rain streaks running down from y0
+  const drips = (n, col, y0, len, a) => { for (let i = 0; i < n; i++) { const x = ri(TW), l = len * (0.3 + rnd()), gr = g.createLinearGradient(0, y0, 0, y0 + l); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a; g.fillStyle = gr; g.fillRect(x, y0, 1 + ri(2), l); } g.globalAlpha = 1; };
+  const grime = () => { speckle(TW * TH / 6, ['#000', '#fff', '#3a3020'], 0.06); stains(6, 'rgba(30,24,14,1)', 6, TW / 3, 0.35); drips(TW / 4, 'rgba(20,16,10,.8)', 0, TH, 0.25); const gr = g.createLinearGradient(0, TH * 0.6, 0, TH); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,18,12,.45)'); g.fillStyle = gr; g.fillRect(0, 0, TW, TH); };
+
+  tile('white', () => fill('#fff'), 8, 8);
   tile('cobble', () => {
-    fill('#4a4843');
-    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-      const o = (y % 2) * 4, v = 90 + Math.floor(rnd() * 40);
-      fill(`rgb(${v},${v - 4},${v - 10})`, x * 8 + o + 1, y * 8 + 1, 6, 6);
+    fill('#38362f');
+    for (let y = 0; y < 8; y++) for (let x = -1; x < 8; x++) {
+      const o = (y % 2) * 4, v = 74 + ri(46), w = 6 + ri(2);
+      fill(`rgb(${v},${v - 3},${v - 9})`, x * 8 + o + 1, y * 8 + 1, w, 6);
+      fill(`rgba(255,255,240,.12)`, x * 8 + o + 1, y * 8 + 1, w, 1);
+      fill(`rgba(0,0,0,.3)`, x * 8 + o + 1, y * 8 + 6, w, 1);
     }
-    speckle(80, ['#222', '#777']);
+    stains(5, 'rgba(10,12,12,1)', 6, 20, 0.45); speckle(300, ['#151510', '#8a8778'], 0.5);
   });
-  tile('plaza', () => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) fill((x + y) % 2 ? '#8d887c' : '#b3ad9f', x * 8, y * 8, 8, 8); speckle(90, ['#555', '#ccc'], .6); });
-  const facade = (name, wall, trim) => tile(name, () => {
-    fill(wall); speckle(140, ['#000', '#fff'], .08);
-    fill(trim, 0, 0, TS, 3); fill('rgba(0,0,0,.25)', 0, 3, TS, 1);
-    for (const x of [4, 19]) {
-      fill(trim, x - 1, 8, 11, 20); fill('#141414', x, 9, 9, 18); fill('#2c3336', x + 1, 10, 3, 16); fill('#2c3336', x + 5, 10, 3, 16);
-      fill('#1d1b19', x - 2, 26, 13, 3); fill('#3a3632', x - 2, 29, 13, 1); // balcony ledge
+  tile('plaza', () => {
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const v = (x + y) % 2 ? 118 : 150; fill(`rgb(${v + ri(10)},${v - 4},${v - 14})`, x * 16, y * 16, 16, 16); fill('rgba(0,0,0,.35)', x * 16, y * 16, 16, 1); fill('rgba(0,0,0,.35)', x * 16, y * 16, 1, 16); }
+    stains(7, 'rgba(20,20,14,1)', 5, 22, 0.4); speckle(400, ['#3a382f', '#c8c2b0'], 0.35);
+    g.strokeStyle = 'rgba(20,18,12,.5)'; for (let i = 0; i < 3; i++) { g.beginPath(); let x = ri(64), y = ri(64); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += ri(14) - 7; y += ri(14) - 7; g.lineTo(x, y); } g.stroke(); }
+  });
+  // colonial facade, one storey (4 m x 3 m): plaster, moulding, tall window with wooden shutters, iron balcony rail
+  const facade = (name, wall, trim, shutter) => tile(name, () => {
+    fill(wall); stains(10, trim, 8, 30, 0.25);
+    fill(trim, 0, 0, 128, 8); fill('rgba(0,0,0,.35)', 0, 8, 128, 2); fill('rgba(255,255,255,.12)', 0, 0, 128, 2);
+    for (const x of [14, 74]) {
+      fill(trim, x - 5, 18, 50, 6); fill('rgba(0,0,0,.3)', x - 5, 24, 50, 2);                      // lintel
+      fill(trim, x - 3, 24, 46, 62);
+      fill('#0c0c0b', x, 26, 40, 58);                                                                  // dark interior
+      const open = rnd() > 0.45;
+      for (const [sx, sw] of open ? [[x - 14, 12], [x + 42, 12]] : [[x, 20], [x + 20, 20]]) {        // shutters (persianas)
+        fill(shutter, sx, 26, sw, 58); for (let y = 28; y < 84; y += 3) fill('rgba(0,0,0,.35)', sx + 1, y, sw - 2, 1);
+        fill('rgba(0,0,0,.5)', sx + sw - 1, 26, 1, 58);
+      }
+      if (open) { fill('#24292a', x + 3, 29, 15, 52); fill('#24292a', x + 22, 29, 15, 52); fill('#3c4446', x + 4, 30, 4, 20); }
+      fill('#1a1714', x - 8, 84, 56, 4); fill('#4a443c', x - 8, 83, 56, 1);                           // balcony slab
+      for (let bx = x - 7; bx < x + 48; bx += 4) fill('#15130f', bx, 70, 1, 14);                      // iron rail
+      fill('#15130f', x - 8, 69, 56, 2); fill('#15130f', x - 8, 76, 56, 1);
+      drips(6, 'rgba(25,20,12,.9)', 88, 30, 0.5);
     }
-  });
-  facade('facA', '#a4865a', '#c8b48e');
-  facade('facB', '#7f8c8e', '#b8c0bc');
-  facade('facC', '#9a6a5c', '#c4a490');
-  facade('facD', '#8e8a78', '#bab49c');
+    grime();
+  }, 128, 96);
+  facade('facA', '#a18a62', '#c2ae88', '#3f4a36');
+  facade('facB', '#79868a', '#aab4b2', '#4a3a2a');
+  facade('facC', '#93685a', '#bea08a', '#2f3e3a');
+  facade('facD', '#8c8874', '#b5ae96', '#5a3424');
   tile('shop', () => {
-    fill('#6a6258'); speckle(120, ['#000', '#fff'], .1);
-    fill('#2b2a28', 3, 6, 26, 26); for (let y = 7; y < 32; y += 2) fill('#4b4a46', 4, y, 24, 1); // rolling shutter
-    fill('#c8b48e', 0, 0, TS, 4);
+    fill('#5e574c'); fill('#b5a486', 0, 0, 128, 10); fill('rgba(0,0,0,.4)', 0, 10, 128, 2);
+    fill('#242320', 8, 20, 112, 76); for (let y = 21; y < 96; y += 3) fill('#3f3d38', 9, y, 110, 2);  // rolling shutter
+    stains(8, 'rgba(110,50,20,1)', 4, 16, 0.5);                                                       // rust
+    g.lineWidth = 3; g.lineCap = 'round';                                                              // old graffiti scrawl
+    for (let k = 0; k < 2; k++) { g.strokeStyle = ['rgba(150,30,25,.6)', 'rgba(40,60,120,.55)', 'rgba(230,230,220,.35)'][ri(3)]; g.beginPath(); let x = 20 + ri(50), y = 40 + ri(40); g.moveTo(x, y); for (let i = 0; i < 7; i++) { x += ri(18) - 4; y += ri(16) - 8; g.lineTo(x, y); } g.stroke(); }
+    grime();
+  }, 128, 96);
+  tile('stone', () => {
+    fill('#7d776b');
+    for (let y = 0; y < 64; y += 16) { fill('#4f4a42', 0, y, 64, 2); for (let x = (y / 16 % 2) * 16; x < 64; x += 32) fill('#4f4a42', x, y, 2, 16); }
+    for (let y = 0; y < 64; y += 16) for (let x = 0; x < 64; x += 16) fill(`rgba(${ri(2) ? 255 : 0},${ri(2) ? 255 : 0},200,.05)`, x + 2, y + 2, 14, 14);
+    stains(6, 'rgba(40,50,30,1)', 5, 16, 0.5); speckle(600, ['#4a463e', '#9d978a'], 0.6); grime();
   });
-  tile('stone', () => { fill('#8b857a'); for (let y = 0; y < 32; y += 8) { fill('#6c675e', 0, y, TS, 1); for (let x = (y / 8 % 2) * 8; x < 32; x += 16) fill('#6c675e', x, y, 1, 8); } speckle(160, ['#5a564e', '#a9a396']); });
-  tile('door', () => { fill('#8b857a'); fill('#3b2616', 4, 4, 24, 28); fill('#2a190e', 15, 4, 2, 28); for (let y = 8; y < 30; y += 6) fill('#52351f', 5, y, 22, 2); fill('#8b857a', 4, 0, 24, 4); g.fillStyle = '#8b857a'; g.beginPath(); g.moveTo(4, 4); g.lineTo(16, 0); g.lineTo(28, 4); g.fill(); });
-  tile('hole', () => { fill('#8b857a'); fill('#050202', 4, 4, 24, 28); });
-  tile('wood', () => { for (let x = 0; x < 4; x++) { const v = 70 + Math.floor(rnd() * 30); fill(`rgb(${v + 20},${v},${v - 20})`, x * 8, 0, 7, TS); fill('#1c140c', x * 8 + 7, 0, 1, TS); } speckle(60, ['#2a1e12'], .8); });
-  tile('water', () => { fill('#262c2c'); for (let i = 0; i < 18; i++) fill('#3d4646', Math.floor(rnd() * 28), Math.floor(rnd() * 32), 4 + Math.floor(rnd() * 6), 1); });
-  tile('iron', () => { fill('#2e3432'); speckle(100, ['#1c201f', '#48504d']); fill('#3c4441', 0, 0, TS, 2); fill('#3c4441', 0, 16, TS, 2); });
-  tile('roof', () => { fill('#3b3834'); for (let y = 0; y < 32; y += 4) fill('#2f2c29', 0, y, TS, 1); speckle(80, ['#555', '#222']); });
-  tile('rust', () => { fill('#4a1e10'); speckle(400, ['#2a0e06', '#6a2a12', '#7a3a1a', '#1a0602']); for (let i = 0; i < 6; i++) fill('#1b0703', Math.floor(rnd() * 30), 0, 1, TS); });
-  tile('grate', () => { fill('#1a0a06'); for (let i = 0; i < 32; i += 8) { fill('#5a2a14', i, 0, 2, TS); fill('#5a2a14', 0, i, TS, 2); } speckle(90, ['#7a3a1a', '#000']); });
-  tile('fire', () => { fill('#1a0d06'); for (let i = 0; i < 70; i++) { const c = ['#ff9a2a', '#ff5a10', '#ffd060', '#a02006'][Math.floor(rnd() * 4)]; fill(c, Math.floor(rnd() * 30), Math.floor(rnd() * 30), 2, 2); } });
+  tile('door', () => {
+    fill('#7d776b'); speckle(300, ['#4a463e', '#9d978a'], 0.6);
+    g.fillStyle = '#2a1a0f'; g.beginPath(); g.moveTo(8, 64); g.lineTo(8, 16); g.quadraticCurveTo(32, -4, 56, 16); g.lineTo(56, 64); g.fill();
+    fill('#1a0f08', 31, 10, 2, 54);
+    for (let y = 18; y < 62; y += 11) { fill('#3e2816', 11, y, 18, 8); fill('#3e2816', 35, y, 18, 8); }
+    for (let y = 20; y < 62; y += 11) { fill('#8a7a50', 14, y + 2, 2, 2); fill('#8a7a50', 48, y + 2, 2, 2); }
+    grime();
+  });
+  tile('hole', () => { fill('#5a2a16'); g.fillStyle = '#030101'; g.beginPath(); g.moveTo(8, 64); g.lineTo(8, 16); g.quadraticCurveTo(32, -4, 56, 16); g.lineTo(56, 64); g.fill(); stains(8, 'rgba(60,0,0,1)', 4, 14, 0.8); });
+  tile('wood', () => { for (let x = 0; x < 4; x++) { const v = 58 + ri(26); fill(`rgb(${v + 18},${v + 4},${v - 14})`, x * 16, 0, 15, 64); fill('#120c07', x * 16 + 15, 0, 1, 64); for (let k = 0; k < 6; k++) fill('rgba(0,0,0,.25)', x * 16 + ri(14), 0, 1, 64); fill('#0c0805', x * 16 + 7, 4 + ri(8), 2, 2); } stains(6, 'rgba(0,0,0,1)', 5, 18, 0.35); });
+  tile('water', () => { fill('#1d2322'); for (let i = 0; i < 40; i++) fill(rnd() > 0.5 ? '#2f3836' : '#141918', ri(60), ri(64), 3 + ri(10), 1); stains(5, 'rgba(60,70,60,1)', 8, 24, 0.2); });
+  tile('iron', () => { fill('#262b29'); stains(8, 'rgba(110,50,20,1)', 3, 12, 0.5); speckle(300, ['#151918', '#3f4744'], 0.7); fill('#343b38', 0, 0, 64, 3); fill('#343b38', 0, 32, 64, 3); for (let x = 4; x < 64; x += 12) fill('#4a524e', x, 6, 2, 2); });
+  tile('roof', () => { fill('#34312c'); for (let y = 0; y < 64; y += 8) fill('#24221f', 0, y, 64, 2); stains(8, 'rgba(20,30,15,1)', 5, 20, 0.5); speckle(300, ['#4a463f', '#1a1816'], 0.6); });
+  tile('rust', () => {
+    fill('#3e170b'); stains(14, 'rgba(120,50,20,1)', 4, 18, 0.6); stains(10, 'rgba(10,2,0,1)', 4, 20, 0.7);
+    speckle(900, ['#1f0804', '#6a2a12', '#8a4420', '#120402'], 0.7); drips(20, 'rgba(70,0,0,.9)', 0, 64, 0.6);
+    for (let y = 8; y < 64; y += 24) for (let x = 6; x < 64; x += 20) { fill('#1a0603', x, y, 3, 3); fill('#7a3a1a', x, y, 1, 1); } // rivets
+  });
+  tile('grate', () => {
+    fill('#020100'); for (let i = 0; i < 64; i += 11) { fill('#4a1f0e', i, 0, 3, 64); fill('#4a1f0e', 0, i, 64, 3); }
+    speckle(500, ['#7a3a1a', '#1a0603', '#2a0a04'], 0.6); stains(5, 'rgba(90,0,0,1)', 4, 12, 0.6);
+  });
+  tile('fire', () => { fill('#120804'); for (let i = 0; i < 260; i++) { const c = ['#ff9a2a', '#ff5a10', '#ffd060', '#8a1c04', '#2a1008'][ri(5)]; fill(c, ri(62), ri(62), 2 + ri(2), 2); } });
   tile('tree', () => {
-    g.clearRect(0, 0, TS, TS); fill('#3a2c1e', 14, 16, 4, 16);
-    for (let i = 0; i < 260; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 13; fill(['#2c3424', '#3c4630', '#1e2418'][i % 3], Math.floor(16 + Math.cos(a) * r), Math.floor(12 + Math.sin(a) * r * .8), 2, 2); }
+    g.clearRect(0, 0, 64, 64); fill('#2a2016', 29, 30, 6, 34); fill('#1a140e', 33, 30, 2, 34);
+    g.strokeStyle = '#2a2016'; g.lineWidth = 2; for (const [x, y] of [[20, 20], [44, 18], [32, 10], [14, 30], [50, 30]]) { g.beginPath(); g.moveTo(32, 36); g.lineTo(x, y); g.stroke(); }
+    for (let i = 0; i < 700; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 27; if (rnd() < 0.35) continue; fill(['#262c1e', '#343d28', '#191d14', '#3d3a24'][i % 4], Math.floor(32 + Math.cos(a) * r), Math.floor(22 + Math.sin(a) * r * 0.75), 2, 2); }
   });
   tile('palm', () => {
-    g.clearRect(0, 0, TS, TS); fill('#5a4a34', 15, 8, 3, 24);
-    g.strokeStyle = '#38442c'; g.lineWidth = 2;
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; g.beginPath(); g.moveTo(16, 8); g.quadraticCurveTo(16 + Math.cos(a) * 9, 2, 16 + Math.cos(a) * 15, 8 + Math.abs(Math.sin(a)) * 9); g.stroke(); }
+    g.clearRect(0, 0, 64, 64); for (let y = 16; y < 64; y += 3) fill(y % 6 ? '#4a3c2a' : '#3a2e20', 30 - (64 - y) / 24, y, 5, 3);
+    g.strokeStyle = '#2e3822'; g.lineWidth = 3;
+    for (let i = 0; i < 11; i++) { const a = i / 11 * 6.28; g.beginPath(); g.moveTo(32, 16); g.quadraticCurveTo(32 + Math.cos(a) * 18, 2, 32 + Math.cos(a) * 30, 16 + Math.abs(Math.sin(a)) * 20); g.stroke(); }
   });
-  tile('salvo', () => { fill('#a39a86'); for (let y = 2; y < 32; y += 8) for (let x = 2; x < 32; x += 6) fill('#3a3a38', x, y, 3, 5); speckle(100, ['#000', '#fff'], .1); });
-  tile('paper', () => { fill('#e8e0c8'); fill('#a02020', 6, 8, 14, 2); fill('#2040a0', 8, 16, 16, 2); fill('#202020', 5, 24, 20, 1); });
-  tile('blood', () => { g.clearRect(0, 0, TS, TS); for (let i = 0; i < 200; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 14; fill(i % 2 ? '#3a0604' : '#550a06', Math.floor(16 + Math.cos(a) * r), Math.floor(16 + Math.sin(a) * r), 2, 2); } });
-  tile('car', () => { fill('#1a1a1a'); fill('#e0b828', 0, 0, TS, 20); fill('#222', 0, 8, TS, 2); fill('#2a3036', 4, 2, 24, 5); speckle(80, ['#604808', '#000'], .5); });
-  tile('chain', () => { g.clearRect(0, 0, TS, TS); g.strokeStyle = '#3a2418'; for (let i = -32; i < 32; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 32, 32); g.moveTo(i + 32, 0); g.lineTo(i, 32); g.stroke(); } });
-  // street name plates: 64x16, white enamel with blue text (like the real Montevideo plates)
-  const SIGN = {}; let sy = 192, sx = 0;
+  tile('salvo', () => { fill('#958c78'); for (let y = 4; y < 64; y += 16) for (let x = 4; x < 64; x += 12) { fill('#2a2a28', x, y, 6, 10); fill('#b0a68e', x - 1, y + 10, 8, 2); } grime(); });
+  tile('paper', () => { fill('#e0d6ba'); g.strokeStyle = '#a02020'; g.lineWidth = 2; g.strokeRect(12, 30, 20, 22); g.beginPath(); g.moveTo(12, 30); g.lineTo(22, 20); g.lineTo(32, 30); g.stroke(); g.strokeStyle = '#2040a0'; g.strokeRect(36, 24, 10, 28); g.strokeRect(50, 24, 10, 28); stains(4, 'rgba(120,100,60,1)', 4, 12, 0.5); });
+  tile('blood', () => { g.clearRect(0, 0, 64, 64); for (let i = 0; i < 700; i++) { const a = rnd() * 6.28, r = Math.pow(rnd(), 0.7) * 28; fill(['#2a0403', '#4a0805', '#1a0202'][i % 3], Math.floor(32 + Math.cos(a) * r), Math.floor(32 + Math.sin(a) * r * 0.8), 2, 2); } });
+  tile('car', () => { fill('#151515'); fill('#c9a426', 0, 0, 64, 40); fill('#1c1c1c', 0, 18, 64, 3); fill('#20262a', 8, 4, 48, 10); stains(8, 'rgba(60,40,10,1)', 4, 14, 0.6); fill('#888', 2, 30, 8, 5); speckle(200, ['#000'], 0.4); });
+  tile('chain', () => { g.clearRect(0, 0, 64, 64); g.strokeStyle = '#2a1a12'; g.lineWidth = 1; for (let i = -64; i < 64; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 64); g.moveTo(i + 64, 0); g.lineTo(i, 64); g.stroke(); } });
+  // --- characters. Textures wrap around a limb: u = angle (front at u = .5), v = top to bottom.
+  tile('face', () => {
+    fill('#b89078'); const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(40,20,10,.5)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(40,20,10,.5)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    fill('#1c1410', 0, 0, 64, 16); for (let x = 0; x < 64; x++) fill('#1c1410', x, 16, 1, (x < 16 || x > 48) ? 22 + ri(6) : ri(4)); // hair, long at the back
+    fill('#3a2418', 22, 24, 8, 3); fill('#3a2418', 35, 24, 8, 3);                                            // brows
+    fill('#f0e0d0', 23, 28, 6, 3); fill('#f0e0d0', 36, 28, 6, 3); fill('#1a0e08', 25, 28, 3, 3); fill('#1a0e08', 38, 28, 3, 3); // eyes
+    fill('rgba(60,30,20,.5)', 22, 31, 8, 2); fill('rgba(60,30,20,.5)', 35, 31, 8, 2);                       // tired bags
+    fill('#9a705c', 31, 30, 3, 10); fill('#6a4434', 30, 40, 5, 2);                                          // nose
+    fill('#5a2a22', 27, 46, 11, 2); fill('#8a5a48', 27, 48, 11, 1);                                         // mouth
+    speckle(260, ['#4a3a30'], 0.5); fill('rgba(50,40,35,.35)', 18, 42, 28, 16);                             // stubble
+  });
+  tile('jacket', () => {
+    fill('#3b3c2a'); fill('#2b2c1e', 0, 0, 64, 6);                                                          // collar
+    fill('#1a1a12', 31, 6, 2, 58); for (let y = 8; y < 64; y += 3) fill('#6a6a58', 31, y, 2, 1);            // zip
+    fill('#2e2f21', 14, 40, 12, 10); fill('#2e2f21', 38, 40, 12, 10);                                       // pockets
+    g.strokeStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 10; i++) { g.beginPath(); const x = ri(64); g.moveTo(x, 8 + ri(20)); g.lineTo(x + ri(10) - 5, 30 + ri(30)); g.stroke(); } // folds
+    fill('#26271b', 0, 56, 64, 8); stains(5, 'rgba(0,0,0,1)', 4, 14, 0.4); speckle(300, ['#4a4b36', '#222316'], 0.5);
+  });
+  tile('jeans', () => { fill('#2c3648'); for (let i = 0; i < 500; i++) fill(rnd() > 0.5 ? '#384460' : '#222a38', ri(64), ri(64), 1, 2); fill('rgba(255,255,255,.08)', 20, 30, 24, 8); fill('#1c2230', 0, 58, 64, 6); g.strokeStyle = 'rgba(0,0,0,.3)'; for (let i = 0; i < 6; i++) { g.beginPath(); const y = ri(64); g.moveTo(0, y); g.lineTo(64, y + ri(6) - 3); g.stroke(); } });
+  tile('skin', () => { fill('#b08a72'); speckle(300, ['#8a6a58', '#c8a08a'], 0.4); fill('rgba(40,20,10,.3)', 0, 0, 16, 64); fill('rgba(40,20,10,.3)', 48, 0, 16, 64); });
+  tile('dskin', () => { // drowned skin: grey-green, bloated, veins
+    fill('#7d8a80'); stains(12, 'rgba(60,80,90,1)', 4, 16, 0.6); stains(8, 'rgba(120,130,110,1)', 4, 12, 0.4);
+    g.strokeStyle = 'rgba(40,50,70,.6)'; for (let i = 0; i < 12; i++) { g.beginPath(); let x = ri(64), y = ri(64); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += ri(10) - 5; y += ri(12); g.lineTo(x, y); } g.stroke(); }
+    speckle(400, ['#4a5650', '#9aa89c'], 0.4);
+  });
+  tile('dface', () => { // head under a curtain of wet black hair; only a pale chin and a slack mouth show
+    fill('#6e7a72'); fill('#0c0d0c', 0, 0, 64, 64);
+    fill('#7d8a80', 24, 44, 16, 20); fill('#1a0506', 28, 50, 8, 8); fill('#3a1010', 29, 57, 6, 2);
+    for (let x = 0; x < 64; x += 2) { const l = 34 + ri(26); fill(rnd() > 0.5 ? '#151816' : '#060706', x, 0, 2, (x > 22 && x < 42) ? 38 + ri(10) : l + 10); fill('rgba(140,160,150,.25)', x, ri(40), 1, 4); }
+  });
+  tile('rags', () => {
+    fill('#3a3c38'); stains(10, 'rgba(10,12,10,1)', 4, 18, 0.6); stains(6, 'rgba(70,60,40,1)', 4, 14, 0.4);
+    for (let x = 0; x < 64; x += 3) fill('#1a1c1a', x, 48 + ri(14), 3, 64);                                  // torn hem
+    g.strokeStyle = 'rgba(0,0,0,.4)'; for (let i = 0; i < 8; i++) { g.beginPath(); const x = ri(64); g.moveTo(x, 0); g.lineTo(x + ri(8) - 4, 64); g.stroke(); }
+    drips(20, 'rgba(10,20,20,.9)', 0, 64, 0.4);
+  });
+  tile('shoe', () => { fill('#1c1612'); fill('#2e241c', 0, 0, 64, 10); fill('#0a0806', 0, 54, 64, 10); });
+  // street name plates 128x32: white enamel, blue border and text, like Montevideo's
+  const SIGN = {};
   function sign(text) {
     if (SIGN[text]) return SIGN[text];
-    if (sx >= AT) { sx = 0; sy += 16; }
-    g.fillStyle = '#1a2f6a'; g.fillRect(sx, sy, 64, 16); g.fillStyle = '#e8e6de'; g.fillRect(sx + 1, sy + 1, 62, 14);
-    const s = text.toUpperCase(); let size = 1; const w = Pixel.textWidth(s, size);
-    const sc = Math.min(1, 58 / w); g.save(); g.translate(sx + 32 - w * sc / 2, sy + 5); g.scale(sc, 1); Pixel.text(g, s, 0, 0, 1, '#1a2f6a'); g.restore();
-    SIGN[text] = [sx / AT, sy / AT, 64 / AT, 16 / AT]; sx += 64; return SIGN[text];
+    tile('sign:' + text, () => {
+      fill('#1a2f6a'); fill('#e6e2d6', 2, 2, 124, 28); fill('#1a2f6a', 5, 5, 118, 1); fill('#1a2f6a', 5, 26, 118, 1);
+      const s = text.toUpperCase(), w = Pixel.textWidth(s, 2), sc = Math.min(1, 112 / w);
+      g.save(); g.translate(64 - w * sc / 2, 10); g.scale(sc, 1); Pixel.text(g, s, 0, 0, 2, '#1a2f6a'); g.restore();
+      stains(4, 'rgba(90,60,20,1)', 3, 10, 0.5);
+    }, 128, 32);
+    return (SIGN[text] = TILE['sign:' + text]);
   }
 
   // ---------------------------------------------------------------- GL setup
@@ -101,9 +190,11 @@
   const FS = `
   precision mediump float;
   uniform sampler2D tex; uniform vec3 fogc; uniform vec2 fogr; uniform vec3 cam; uniform vec3 lp; uniform vec3 ld;
-  uniform float lon; uniform float amb; uniform float ow; uniform float time; uniform vec4 rust; uniform vec4 grate;
+  uniform float lon; uniform float amb; uniform float ow; uniform float time; uniform vec4 rust; uniform vec4 grate; uniform vec2 scr;
   varying vec3 vuv; varying vec4 vtl; varying vec4 vcol; varying vec3 vwp;
   float hash(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
+  float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
   void main() {
     vec2 uv = fract(vuv.xy / vuv.z);                       // affine (no perspective correction)
     vec4 c = texture2D(tex, vtl.xy + uv * vtl.zw);
@@ -112,15 +203,22 @@
     if (ow > 0.0 && vcol.a > 0.0) {                         // otherworld: rust over everything static, grates on the floor
       vec2 q = vwp.y < 0.05 ? vwp.xz * 0.5 : vec2(vwp.x + vwp.z, vwp.y) * 0.4;
       vec3 r = texture2D(tex, (vwp.y < 0.05 ? grate.xy + fract(q) * grate.zw : rust.xy + fract(q) * rust.zw)).rgb;
-      col = mix(col, r * (0.6 + 0.6 * c.r), ow * 0.8);
+      col = mix(col, r * (1.0 + 0.9 * c.r), ow * 0.8);
     }
+    if (vcol.a != 0.0 && vwp.y > 0.02) col *= mix(0.42, 1.0, clamp(vwp.y / 3.0, 0.0, 1.0));  // grime + occlusion at the foot of walls
+    if (vcol.a != 0.0 && vwp.y > 0.02) col *= 1.0 - 0.35 * clamp((vwp.y - 9.0) / 12.0, 0.0, 1.0) * (1.0 - ow); // upper floors vanish
     vec3 L = vwp - lp; float dl = length(L);
     float cone = smoothstep(0.80, 0.94, dot(L / max(dl, 0.001), ld));
     float fl = lon * cone * clamp(1.0 - dl / (15.0 + ow * 4.0), 0.0, 1.0) * (1.7 + ow * 1.3) + lon * clamp(1.0 - dl / 2.5, 0.0, 1.0) * 0.5;
     col *= amb + fl;
     float d = distance(vwp, cam);
-    float f = smoothstep(fogr.x, fogr.y, d) * (vcol.a < 0.0 ? 0.55 : 1.0);
-    col = mix(col, fogc, f);
+    float drift = vn(vwp.xz * 0.11 + vec2(time * 0.08, time * 0.03)) + 0.5 * vn(vwp.xz * 0.29 - vec2(time * 0.05, 0.0));
+    float f = smoothstep(fogr.x, fogr.y, d * (0.72 + drift * 0.4)) * (vcol.a < 0.0 ? 0.55 : 1.0);
+    col = mix(col, fogc * (0.92 + drift * 0.12), f);
+    float lum = dot(col, vec3(0.3, 0.59, 0.11));
+    col = mix(vec3(lum), col, 0.55 + 0.35 * ow) * mix(vec3(0.98, 1.0, 0.92), vec3(1.1, 0.9, 0.85), ow); // washed-out, greenish grade
+    col = (col - 0.45) * 1.12 + 0.45;
+    vec2 sc = gl_FragCoord.xy / scr - 0.5; col *= 1.0 - dot(sc, sc) * (1.1 + ow * 0.4);                     // vignette
     col += (hash(gl_FragCoord.xy + fract(time) * 97.0) - 0.5) * 0.06;  // film grain
     vec2 fc = mod(gl_FragCoord.xy, 4.0);                  // 4x4 ordered dither down to 5 bits
     float b = mod(fc.x * 4.0 + fc.y * 7.0, 16.0) / 16.0 - 0.5;
@@ -130,7 +228,7 @@
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
-  const U = {}; for (const n of ['vp', 'res', 'tex', 'fogc', 'fogr', 'cam', 'lp', 'ld', 'lon', 'amb', 'ow', 'time', 'rust', 'grate']) U[n] = gl.getUniformLocation(prog, n);
+  const U = {}; for (const n of ['vp', 'res', 'tex', 'fogc', 'fogr', 'cam', 'lp', 'ld', 'lon', 'amb', 'ow', 'time', 'rust', 'grate', 'scr']) U[n] = gl.getUniformLocation(prog, n);
   const A = { p: [3, 0], uv: [2, 3], tl: [4, 5], col: [4, 9] }, STRIDE = 13;
   for (const k in A) A[k].push(gl.getAttribLocation(prog, k));
 
@@ -188,7 +286,7 @@
       const c = MAP[z][x], x0 = x * C, z0 = z * C, x1 = x0 + C, z1 = z0 + C;
       if (c === '.' || c === 'P' || c === 'I' || c === 'M' || c === 'G') {
         const t = c === 'P' || c === 'I' ? TILE.plaza : c === 'M' ? TILE.stone : TILE.cobble;
-        quad(B, [x0, 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0], t, 2, 2, [0.85, 0.85, 0.85, 1]);
+        for (const [qx, qz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) quad(B, [x0 + qx, 0, z0 + qz + 2], [x0 + qx + 2, 0, z0 + qz + 2], [x0 + qx + 2, 0, z0 + qz], [x0 + qx, 0, z0 + qz], t, 1, 1, [0.85, 0.85, 0.85, 1]); // 2 m quads: less affine warp
         // quay walls down to the water
         if (code(x, z + 1) === '~') quad(B, [x0, -1.3, z1], [x1, -1.3, z1], [x1, 0, z1], [x0, 0, z1], TILE.stone, 1, 0.3, mul([1, 1, 1, 1], SH.s));
         if (code(x, z - 1) === '~') quad(B, [x1, -1.3, z0], [x0, -1.3, z0], [x0, 0, z0], [x1, 0, z0], TILE.stone, 1, 0.3, mul([1, 1, 1, 1], SH.n));
@@ -327,51 +425,97 @@
     for (const k in A) { const [n, off, loc] = A[k]; gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, STRIDE * 4, off * 4); }
   }
 
-  // ---------------------------------------------------------------- characters
-  const SKIN = [0.78, 0.62, 0.5], JACKET = [0.32, 0.34, 0.24], JEANS = [0.2, 0.25, 0.36], DARK = [0.12, 0.1, 0.09];
+  // ---------------------------------------------------------------- characters (low-poly, textured, tapered limbs)
+  const LD = [0.45, 0.55, 0.7];
+  function quadUV(B, a, b, c, d, uv, tl, col) { // uv = [u0, u1, vTop, vBottom]
+    const v = [[a, uv[0], uv[3]], [b, uv[1], uv[3]], [c, uv[1], uv[2]], [d, uv[0], uv[2]]];
+    for (const i of [0, 1, 2, 0, 2, 3]) { const [pp, u, w] = v[i]; B.a.push(pp[0], pp[1], pp[2], u, w, tl[0], tl[1], tl[2], tl[3], col[0], col[1], col[2], 0); }
+  }
+  // Tapered prism hanging down from the pivot of m: top radii (ax,az), bottom radii (bx,bz), length len.
+  function seg(B, m, ax, az, bx, bz, len, tl, col = [1, 1, 1], n = 6, capTop = null) {
+    const P = (x, y, z) => [m[0] * x + m[1] * y + m[2] * z + m[3], m[4] * x + m[5] * y + m[6] * z + m[7], m[8] * x + m[9] * y + m[10] * z + m[11]];
+    const top = [], bot = [];
+    for (let i = 0; i <= n; i++) { const t = i / n * 6.2832 + Math.PI; top.push(P(Math.sin(t) * ax, 0, Math.cos(t) * az)); bot.push(P(Math.sin(t) * bx, -len, Math.cos(t) * bz)); }
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n * 6.2832 + Math.PI, nx = Math.sin(t), nz = Math.cos(t);
+      const wx = m[0] * nx + m[2] * nz, wy = m[4] * nx + m[6] * nz, wz = m[8] * nx + m[10] * nz;
+      const k = 0.5 + 0.55 * Math.max(0, wx * LD[0] + wy * LD[1] + wz * LD[2]) + 0.1 * Math.max(0, -wx);
+      quadUV(B, bot[i], bot[i + 1], top[i + 1], top[i], [i / n + 0.002, (i + 1) / n - 0.002, 0.004, 0.996], tl, [col[0] * k, col[1] * k, col[2] * k]);
+    }
+    if (capTop) { const c = P(0, 0, 0); for (let i = 0; i < n; i++) quadUV(B, top[i], top[i + 1], c, c, [0.3, 0.7, 0.1, 0.12], capTop, col); }
+  }
   function drawPlayer(B, p) {
     const base = chain(M.t(p.x, 0, p.z), M.ry(p.yaw));
-    const walk = Math.sin(p.anim * 9) * Math.min(1, p.spd / 2) * 0.7;
-    const bob = Math.abs(Math.sin(p.anim * 9)) * 0.05 * Math.min(1, p.spd / 2);
-    for (const s of [-1, 1]) tbox(B, chain(base, M.t(0.11 * s, 0.9, 0), M.rx(walk * s), M.t(0, -0.45, 0)), 0.17, 0.9, 0.2, JEANS);
-    const torso = chain(base, M.t(0, 0.9 + bob, 0));
-    tbox(B, chain(torso, M.t(0, 0.33, 0)), 0.46, 0.66, 0.26, JACKET);
-    tbox(B, chain(torso, M.t(0, 0.78, 0.02)), 0.22, 0.24, 0.22, SKIN);
-    tbox(B, chain(torso, M.t(0, 0.92, -0.01)), 0.24, 0.07, 0.24, DARK);
-    tbox(B, chain(torso, M.t(0.08, 0.48, 0.14)), 0.08, 0.08, 0.06, p.light ? [1, 0.95, 0.7] : [0.3, 0.3, 0.3]); // flashlight in pocket
+    const ph = p.anim * 9, amt = Math.min(1, p.spd / 2), run = p.spd > 3;
+    const walk = Math.sin(ph) * amt * (run ? 0.8 : 0.55);
+    const bob = Math.abs(Math.cos(ph)) * 0.04 * amt, lean = run ? 0.18 : 0.04;
+    const hip = chain(base, M.t(0, 0.93 + bob, 0));
+    for (const s of [-1, 1]) {
+      const sw = walk * s, knee = Math.max(0, -Math.sin(ph + (s > 0 ? 0 : Math.PI)) ) * amt * 0.9 + 0.05;
+      const thigh = chain(hip, M.t(0.1 * s, 0, 0), M.rx(-sw));
+      seg(B, thigh, 0.085, 0.09, 0.065, 0.07, 0.46, TILE.jeans);
+      const shin = chain(thigh, M.t(0, -0.46, 0), M.rx(knee));
+      seg(B, shin, 0.062, 0.068, 0.05, 0.055, 0.42, TILE.jeans);
+      tbox(B, chain(shin, M.t(0, -0.45, 0.05)), 0.1, 0.07, 0.24, [0.5, 0.45, 0.4], TILE.shoe);
+    }
+    const chest = chain(hip, M.rx(lean), M.ry(-walk * 0.15), M.t(0, 0.6, 0));
+    seg(B, chest, 0.2, 0.12, 0.17, 0.11, 0.66, TILE.jacket, [1, 1, 1], 8, TILE.jacket);
+    seg(B, chain(chest, M.t(0, 0.1, 0.01)), 0.045, 0.045, 0.05, 0.05, 0.1, TILE.skin);
+    const head = chain(chest, M.t(0, 0.34, 0.02), M.rx(-0.05));
+    seg(B, head, 0.085, 0.095, 0.075, 0.085, 0.24, TILE.face, [1, 1, 1], 8, TILE.face);
+    tbox(B, chain(chest, M.t(0.09, -0.12, 0.125)), 0.07, 0.07, 0.04, p.light ? [2.2, 2, 1.5] : [0.3, 0.3, 0.3]);  // flashlight clipped on the jacket
     const sw = p.swing > 0 ? Math.sin((1 - p.swing / 0.45) * Math.PI) : 0;
-    tbox(B, chain(torso, M.t(-0.3, 0.6, 0), M.rx(-walk * 0.8), M.t(0, -0.3, 0)), 0.13, 0.6, 0.13, JACKET);
-    const arm = chain(torso, M.t(0.3, 0.6, 0), M.rx(walk * 0.8 - sw * 2.2), M.rz(-sw * 0.5), M.t(0, -0.3, 0));
-    tbox(B, arm, 0.13, 0.6, 0.13, JACKET);
-    if (p.armed) tbox(B, chain(arm, M.t(0, -0.3, 0.05), M.rx(1.35), M.t(0, -0.0, 0.42)), 0.06, 0.06, 0.9, [0.45, 0.32, 0.22]);
+    for (const s of [-1, 1]) {
+      const right = s > 0, swingArm = right ? sw : 0;
+      const up = chain(chest, M.t(0.24 * s, -0.04, 0), M.rx(walk * s * 0.8 - swingArm * 2.3), M.rz((0.08 + swingArm * 0.4) * s));
+      seg(B, up, 0.058, 0.058, 0.05, 0.05, 0.3, TILE.jacket);
+      const fore = chain(up, M.t(0, -0.3, 0), M.rx(-0.25 - swingArm * 0.5 - amt * 0.2));
+      seg(B, fore, 0.05, 0.05, 0.04, 0.04, 0.27, TILE.jacket);
+      const hand = chain(fore, M.t(0, -0.31, 0));
+      tbox(B, hand, 0.06, 0.09, 0.05, [0.72, 0.56, 0.46], TILE.skin);
+      if (right && p.armed) seg(B, chain(hand, M.rx(1.45), M.t(0, 0.1, 0)), 0.022, 0.022, 0.022, 0.022, 0.95, TILE.iron, [1.2, 1, 0.9], 5);
+    }
   }
   function drawEnemy(B, e, t, ow) {
     const dead = e.state === 'dead';
-    const skin = e.hurt > 0 ? [1, 0.25, 0.2] : ow ? [0.5, 0.3, 0.26] : [0.42, 0.48, 0.44], rag = ow ? [0.18, 0.06, 0.04] : [0.2, 0.22, 0.22];
+    const tint = e.hurt > 0 ? [1.6, 0.5, 0.45] : ow ? [1.05, 0.7, 0.62] : [1, 1, 1];
     let base = chain(M.t(e.x, 0, e.z), M.ry(e.yaw));
-    if (dead) { base = chain(base, M.t(0, 0.15, 0), M.rx(-Math.PI / 2), M.t(0, -0.0, 0)); }
-    const lurch = dead ? 0 : Math.sin(e.wob * 5), tw = dead ? 0 : Math.sin(e.wob * 17 + e.x) * (hash(Math.floor(e.wob * 3), e.z) > 0.8 ? 0.6 : 0.05);
-    for (const s of [-1, 1]) tbox(B, chain(base, M.t(0.12 * s, 0.85, 0), M.rx(lurch * 0.35 * s), M.t(0, -0.42, 0)), 0.16, 0.85, 0.18, rag);
-    const torso = chain(base, M.t(0, 0.85, 0), M.rx(dead ? 0 : 0.45 + lurch * 0.05), M.rz(lurch * 0.1));
-    tbox(B, chain(torso, M.t(0, 0.34, 0)), 0.44, 0.7, 0.26, rag);
-    tbox(B, chain(torso, M.t(0, 0.8, 0.06), M.rz(tw), M.rx(0.3)), 0.2, 0.28, 0.22, skin);       // twitching head
-    tbox(B, chain(torso, M.t(0, 0.78, 0.18), M.rz(tw)), 0.12, 0.05, 0.02, [0.02, 0, 0]);          // no face: a slit
-    for (const s of [-1, 1]) tbox(B, chain(torso, M.t(0.29 * s, 0.62, 0), M.rx(dead ? 0 : -0.5 - lurch * 0.15 * s), M.t(0, -0.42, 0)), 0.11, 0.86, 0.11, skin);
+    if (dead) base = chain(base, M.t(0, 0.14, 0.6), M.rx(Math.PI / 2 - 0.05));
+    const l = dead ? 0 : Math.sin(e.wob * 5), spasm = dead ? 0 : (hash(Math.floor(e.wob * 3), e.z) > 0.82 ? Math.sin(e.wob * 40) * 0.5 : 0);
+    const hip = chain(base, M.t(0, 0.88 + Math.abs(l) * 0.04, 0), M.rz(l * 0.12));
+    for (const s of [-1, 1]) {                                   // thin bare legs, one dragging
+      const thigh = chain(hip, M.t(0.09 * s, 0, 0), M.rx(-l * 0.4 * s + (s > 0 ? 0.1 : -0.15)));
+      seg(B, thigh, 0.07, 0.075, 0.05, 0.055, 0.45, TILE.rags, tint);
+      const shin = chain(thigh, M.t(0, -0.45, 0), M.rx(0.15 + Math.max(0, l * s) * 0.5));
+      seg(B, shin, 0.05, 0.055, 0.035, 0.04, 0.42, TILE.dskin, tint, 5);
+    }
+    const chest = chain(hip, M.rx(dead ? 0 : 0.55 + l * 0.05), M.ry(l * 0.2), M.t(0, 0.62, 0));
+    seg(B, chest, 0.2, 0.15, 0.16, 0.12, 0.66, TILE.rags, tint, 7, TILE.rags);
+    seg(B, chain(chest, M.t(0.02, 0.04, -0.09)), 0.11, 0.08, 0.13, 0.1, 0.22, TILE.rags, tint, 5);                 // hunch
+    const head = chain(chest, M.t(0, 0.18, 0.12), M.rx(0.9 + spasm * 0.3), M.rz(0.35 + spasm));                   // head lolling forward, sideways
+    seg(B, head, 0.085, 0.1, 0.07, 0.09, 0.26, TILE.dface, tint, 7, TILE.dface);
+    for (const s of [-1, 1]) {                                   // arms far too long, hanging to the knees
+      const up = chain(chest, M.t(0.23 * s, -0.06, 0.02), M.rx(dead ? 0 : -0.3 - l * 0.25 * s), M.rz(0.1 * s));
+      seg(B, up, 0.05, 0.05, 0.042, 0.042, 0.42, TILE.dskin, tint, 5);
+      const fore = chain(up, M.t(0, -0.42, 0), M.rx(-0.2));
+      seg(B, fore, 0.042, 0.042, 0.03, 0.03, 0.44, TILE.dskin, tint, 5);
+      for (const f of [-1, 0, 1]) seg(B, chain(fore, M.t(f * 0.02, -0.44, 0), M.rz(f * 0.15)), 0.012, 0.012, 0.006, 0.006, 0.16, TILE.dskin, tint, 3);
+    }
   }
   function drawSpots(B, t, f) {
     for (const s of L.SPOTS) {
       if (!s.item || f[s.flag] || (s.need && !f[s.need])) continue;
       const y = s.id === 'radio' ? 0.56 : s.id === 'key' ? 1.05 : 0.08, blink = Math.sin(t * 6) > 0.6;
-      const col = s.heal ? [0.8, 0.15, 0.12] : s.id === 'pipe' ? [0.45, 0.32, 0.22] : s.id === 'drawing' ? [0.95, 0.92, 0.82] : [0.6, 0.6, 0.55];
+      const col = s.heal ? [0.8, 0.15, 0.12] : s.id === 'pipe' ? [0.45, 0.32, 0.22] : [0.6, 0.6, 0.55];
       const m = chain(M.t(s.x, y, s.z), M.ry(s.id === 'pipe' ? 0.3 : 0));
-      if (s.id === 'pipe') tbox(B, m, 0.9, 0.06, 0.06, col);
+      if (s.id === 'pipe') tbox(B, m, 0.9, 0.05, 0.05, [1, 0.9, 0.8], TILE.iron);
       else if (s.id === 'drawing') tbox(B, m, 0.4, 0.01, 0.3, [1, 1, 1], TILE.paper);
       else tbox(B, m, 0.2, s.heal ? 0.28 : 0.14, 0.12, col);
-      if (blink) tbox(B, chain(M.t(s.x, y + 0.35, s.z), M.ry(t * 3)), 0.08, 0.08, 0.08, [3, 3, 3]); // the PS1 glint
+      if (blink) tbox(B, chain(M.t(s.x, y + 0.35, s.z), M.ry(t * 3)), 0.06, 0.06, 0.06, [3, 3, 3]); // the glint
     }
   }
   function drawBlood(B, e) {
-    quad(B, [e.x - 1, 0.02, e.z + 1], [e.x + 1, 0.02, e.z + 1], [e.x + 1, 0.02, e.z - 1], [e.x - 1, 0.02, e.z - 1], TILE.blood, 1, 1, [1, 1, 1, 0]);
+    quad(B, [e.x - 1.1, 0.02, e.z + 1.6], [e.x + 1.1, 0.02, e.z + 1.6], [e.x + 1.1, 0.02, e.z - 0.6], [e.x - 1.1, 0.02, e.z - 0.6], TILE.blood, 1, 1, [1, 1, 1, 0]);
   }
 
   // ---------------------------------------------------------------- matrices
@@ -580,16 +724,16 @@
     const asp = RW / RH;
     const vp = mm(persp(asp < 1 ? 1.25 : 0.95, asp, 0.1, 120), lookAt(eye, target));
     const dark = ow;
-    const fogc = [0.56 * (1 - dark) + 0.13 * dark, 0.56 * (1 - dark) + 0.03 * dark, 0.54 * (1 - dark) + 0.02 * dark];
+    const fogc = [0.5 * (1 - dark) + 0.13 * dark, 0.5 * (1 - dark) + 0.03 * dark, 0.47 * (1 - dark) + 0.02 * dark];
     gl.clearColor(fogc[0], fogc[1], fogc[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
-    gl.uniformMatrix4fv(U.vp, false, vp); gl.uniform2f(U.res, RW, RH);
-    gl.uniform3fv(U.fogc, fogc); gl.uniform2f(U.fogr, 3 - dark, 26 - dark * 10);
+    gl.uniformMatrix4fv(U.vp, false, vp); gl.uniform2f(U.res, RW, RH); gl.uniform2f(U.scr, RW, RH);
+    gl.uniform3fv(U.fogc, fogc); gl.uniform2f(U.fogr, 1.5 - dark * 0.5, 19 - dark * 4);
     gl.uniform3fv(U.cam, eye);
     const lyaw = titleMode && !S ? 0 : P.yaw;
     gl.uniform3f(U.lp, (P.x || 0) + Math.sin(lyaw) * 0.2, 1.3, (P.z || 0) + Math.cos(lyaw) * 0.2);
     const ld = [Math.sin(lyaw), -0.2, Math.cos(lyaw)], dl = Math.hypot(...ld); gl.uniform3f(U.ld, ld[0] / dl, ld[1] / dl, ld[2] / dl);
-    gl.uniform1f(U.lon, titleMode && !S ? 0 : (P.light ? 1 : 0)); gl.uniform1f(U.amb, 1.0 - 0.7 * dark); gl.uniform1f(U.ow, dark); gl.uniform1f(U.time, t);
+    gl.uniform1f(U.lon, titleMode && !S ? 0 : (P.light ? 1 : 0)); gl.uniform1f(U.amb, 0.82 - 0.48 * dark); gl.uniform1f(U.ow, dark); gl.uniform1f(U.time, t);
     gl.uniform4fv(U.rust, TILE.rust); gl.uniform4fv(U.grate, TILE.grate); gl.uniform1i(U.tex, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, staticVBO); bindAttribs(); gl.drawArrays(gl.TRIANGLES, 0, staticData.length / STRIDE);
     if (!S) return;
